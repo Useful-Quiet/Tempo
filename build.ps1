@@ -6,7 +6,7 @@ try {
     if (!(Test-Path $compiler)) { throw 'Windows .NET Framework compiler not found.' }
     $iconArg = @()
     if (Test-Path Tempo.ico) { $iconArg = @('/win32icon:Tempo.ico') }
-    & $compiler /nologo /target:winexe /optimize+ /out:Tempo.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll @iconArg Tempo.cs Installer.cs GitHubUpdater.cs
+    & $compiler /nologo /target:winexe /optimize+ /out:Tempo.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll /r:Microsoft.CSharp.dll @iconArg Tempo.cs Installer.cs GitHubUpdater.cs
     if ($LASTEXITCODE -ne 0) { throw "Compilation failed: $LASTEXITCODE" }
     Write-Host 'Built Tempo.exe. Launch it manually to test.'
 } finally { Pop-Location }
