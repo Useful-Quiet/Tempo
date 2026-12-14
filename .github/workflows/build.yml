@@ -1,10 +1,13 @@
 name: Build Tempo
 on:
   push:
-    branches: [main]
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a release from main after a successful build
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -41,7 +44,7 @@ jobs:
       version: ${{steps.package.outputs.version}}
   release:
     needs: build
-    if: github.ref_type == 'tag' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.version == '0.2.2')
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
     runs-on: windows-2022
     permissions:
       contents: write
@@ -59,5 +62,5 @@ jobs:
           $tag = "v$env:VERSION"
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) { Write-Host 'Release already exists; not replacing it.'; exit 0 }
-          gh release create $tag "Tempo-$env:VERSION.zip" --target $env:GITHUB_SHA --title "Tempo $env:VERSION" --notes "Windows development preview. Exit any previous portable Tempo instance, extract the ZIP, and double-click Tempo.exe to install. Preferences are retained. Visual refinement: native acrylic backdrop preview, themed account and calendar dialogs, custom color picker. Existing read-only iCloud sync and encrypted cache retained."
+          gh release create $tag "Tempo-$env:VERSION.zip" --target $env:GITHUB_SHA --title "Tempo $env:VERSION" --generate-notes
           if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
