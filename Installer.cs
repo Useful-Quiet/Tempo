@@ -29,8 +29,11 @@ static class Installer {
   }
   string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Tempo");
   Directory.CreateDirectory(menu);
-  // An Internet shortcut with a file URL provides a Start menu entry without COM dependencies.
-  File.WriteAllText(Path.Combine(menu,"Tempo.url"),"[InternetShortcut]\r\nURL="+new Uri(Exe).AbsoluteUri+"\r\nIconFile="+Exe+"\r\nIconIndex=0\r\n");
+  var shellType=Type.GetTypeFromProgID("WScript.Shell");
+  dynamic shell=Activator.CreateInstance(shellType);
+  dynamic shortcut=shell.CreateShortcut(Path.Combine(menu,"Tempo.lnk"));
+  shortcut.TargetPath=Exe;shortcut.WorkingDirectory=Dir;shortcut.IconLocation=Exe+",0";shortcut.Save();
+  string old=Path.Combine(menu,"Tempo.url");if(File.Exists(old))File.Delete(old);
   using(var k=Registry.CurrentUser.OpenSubKey(Run,true)){if(k!=null&&k.GetValue("Tempo")!=null)k.SetValue("Tempo",Quote(Exe));}
   if(!quiet)MessageBox.Show("Tempo is installed. Your existing preferences are preserved.","Tempo",MessageBoxButtons.OK,MessageBoxIcon.Information);
   if(!RunningInstalled)Start(Exe,"--run");
@@ -45,10 +48,11 @@ static class Installer {
  }
  public static void Remove(int parent){
   WaitFor(parent);
+  foreach(var p in Process.GetProcessesByName("Tempo")){using(p){if(p.Id==Process.GetCurrentProcess().Id)continue;try{if(string.Equals(p.MainModule.FileName,Exe,StringComparison.OrdinalIgnoreCase))throw new IOException("Exit Tempo from its system tray menu before uninstalling.");}catch(System.ComponentModel.Win32Exception){}}}
   foreach(string file in new[]{Exe,Exe+".previous",Exe+".new"})if(File.Exists(file))File.Delete(file);
   using(var k=Registry.CurrentUser.OpenSubKey(Run,true))if(k!=null)k.DeleteValue("Tempo",false);
   Registry.CurrentUser.DeleteSubKeyTree(Key,false);
-  string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Tempo","Tempo.url");if(File.Exists(menu))File.Delete(menu);
+  string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Tempo");foreach(string name in new[]{"Tempo.url","Tempo.lnk"}){string file=Path.Combine(menu,name);if(File.Exists(file))File.Delete(file);}if(Directory.Exists(menu)&&Directory.GetFileSystemEntries(menu).Length==0)Directory.Delete(menu);
   if(Directory.Exists(Dir)&&Directory.GetFileSystemEntries(Dir).Length==0)Directory.Delete(Dir);
   MessageBox.Show("Tempo has been uninstalled. Your preferences have been kept.","Tempo");
  }
