@@ -1,0 +1,12 @@
+$ErrorActionPreference = 'Stop'
+Push-Location $PSScriptRoot
+try {
+    $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+    if (!(Test-Path $compiler)) { $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+    if (!(Test-Path $compiler)) { throw 'Windows .NET Framework compiler not found.' }
+    $iconArg = @()
+    if (Test-Path Tempo.ico) { $iconArg = @('/win32icon:Tempo.ico') }
+    & $compiler /nologo /target:winexe /optimize+ /out:Tempo.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll @iconArg Tempo.cs
+    if ($LASTEXITCODE -ne 0) { throw "Compilation failed: $LASTEXITCODE" }
+    Write-Host 'Built Tempo.exe. Launch it manually to test.'
+} finally { Pop-Location }
