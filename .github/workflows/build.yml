@@ -1,0 +1,30 @@
+name: Build Tempo
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Tempo
+        shell: powershell
+        run: .\build.ps1
+      - name: Verify executable and package
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!(Test-Path Tempo.exe)) { throw 'Tempo.exe missing' }
+          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path Tempo.exe).Path).FileVersion
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne ('v' + ($version -replace '\.0$',''))) { throw "Tag does not match executable version $version" }
+          Compress-Archive -Path Tempo.exe,README.md,LICENSE-Cubby.txt -DestinationPath Tempo-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tempo-Windows
+          path: Tempo-Windows.zip
+          if-no-files-found: error
