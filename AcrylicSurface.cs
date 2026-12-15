@@ -25,15 +25,15 @@ sealed class AcrylicSurface : IDisposable {
  public bool Apply(bool enabled,Color tint,double strength,bool sharp,bool light){
   if(!enabled||!host.IsHandleCreated){DisposeBackdrop();return false;}
   try{
-   if(!SystemInformation.IsMenuAnimationEnabled&&SystemInformation.HighContrast){DisposeBackdrop();return false;}
+   if(SystemInformation.HighContrast){DisposeBackdrop();return false;}
    if(!Active){backdrop=new Backdrop();backdrop.Bounds=host.Bounds;backdrop.TopMost=host.TopMost;}
-   int a=(int)Math.Round(255*Math.Max(.35,Math.Min(.88,strength*.76)));
+   int a=(int)Math.Round(255*Math.Max(.35,Math.Min(.96,strength*.94)));
    var policy=new Policy{State=4,Flags=2,Gradient=unchecked((int)((uint)a<<24|(uint)tint.B<<16|(uint)tint.G<<8|tint.R))};
    int size=Marshal.SizeOf(typeof(Policy));IntPtr ptr=Marshal.AllocHGlobal(size);bool ok;
    try{Marshal.StructureToPtr(policy,ptr,false);var data=new Data{Attribute=19,Pointer=ptr,Size=new IntPtr(size)};ok=SetWindowCompositionAttribute(backdrop.Handle,ref data)!=0;}finally{Marshal.FreeHGlobal(ptr);}
    if(!ok){DisposeBackdrop();return false;}
    int corner=sharp?1:2,dark=light?0:1;DwmSetWindowAttribute(backdrop.Handle,33,ref corner,4);DwmSetWindowAttribute(backdrop.Handle,20,ref dark,4);
-   host.Opacity=1;host.TransparencyKey=Key;Align(null,EventArgs.Empty);return true;
+   host.Opacity=1;host.TransparencyKey=Key;Align(null,EventArgs.Empty);backdrop.Invalidate();host.Invalidate();return true;
   }catch{DisposeBackdrop();return false;}
  }
  void Align(object sender,EventArgs e){if(!Active||host.IsDisposed)return;try{if(!host.Visible){backdrop.Hide();return;}if(!backdrop.Visible)backdrop.Show();SetWindowPos(backdrop.Handle,host.Handle,host.Left,host.Top,host.Width,host.Height,0x0010|0x0200);}catch{}}
