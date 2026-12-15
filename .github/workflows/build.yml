@@ -2,6 +2,8 @@ name: Build Tempo
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: ['.github/release-request.txt']
   workflow_dispatch:
     inputs:
       publish:
@@ -25,6 +27,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $v = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path Tempo.exe).Path).Version.ToString(3)
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw 'Tag version mismatch' }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_TYPE -eq 'branch' -and (Get-Content .github/release-request.txt -Raw).Trim() -ne $v) { throw 'Release request version mismatch' }
           Compress-Archive -Path Tempo.exe,README.md,LICENSE-Cubby.txt -DestinationPath "Tempo-$v.zip"
           "version=$v" >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
@@ -44,7 +47,7 @@ jobs:
       version: ${{steps.package.outputs.version}}
   release:
     needs: build
-    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: windows-2022
     permissions:
       contents: write
