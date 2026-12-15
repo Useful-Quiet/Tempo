@@ -1,5 +1,8 @@
 # Tempo — current project context
 
+## 0.2.5 migration candidate
+Authorized paths: dlee0864/Tempo and Useful-Quiet/Tempo; immutable repository ID 1495896171. Candidate updater resolves identity by ID and validates exact authorized asset paths; existing verification and installer retained. Offline updater regression harness added; CI and owner acceptance pending. Candidate release-request push builds without publication; tag trigger removed. 0.3.0 deferred until migration complete. No transfer authorized. Historical links retained; public README release link uses immutable repository ID redirect. Full release asset inventory and destination organization policy still pending.
+
 ## Baseline and evidence
 - Source 0.2.4, application commit [668e489](https://github.com/dlee0864/Tempo/commit/668e489cd80a22c87aa59726b37bf2ad7f0075c6); subsequent documentation commits do not change version.
 - CI [run 30](https://github.com/dlee0864/Tempo/actions/runs/49440767740): compile, package, artifact upload and release jobs successful. Release step can skip existing tag; live release asset metadata not independently retrieved.

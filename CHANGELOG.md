@@ -1,6 +1,9 @@
 # Changelog
 Source milestones with separate owner acceptance and CI evidence.
 
+## 0.2.5 (candidate)
+Migration compatibility only: immutable repository identity, authorized legacy/canonical release paths, offline updater regression checks, candidate-only release request and removal of redundant tag trigger. Compilation and owner acceptance pending. No ownership transfer.
+
 ## 0.2.4
 Solid-only appearance, migrate glass setting, retain dormant acrylic; optional dialog fades/calendar toggle transitions, preview spacing. Owner accepted appearance, animations, disable setting, preview label and preferences. Source 668e489; [CI run 30](https://github.com/dlee0864/Tempo/actions/runs/49440767740) compile/package/release jobs successful.
 

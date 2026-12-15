@@ -11,8 +11,24 @@ using System.Windows.Forms;
 
 static class GitHubUpdater
 {
-    public const string Repository="dlee0864/Tempo";
-    const string Api="https://api.github.com/repos/"+Repository+"/releases/latest";
+    internal const string LegacyRepository="dlee0864/Tempo";
+    internal const string CanonicalRepository="Useful-Quiet/Tempo";
+    internal const long RepositoryId=1495896171;
+    internal sealed class RepositoryInfo { public long id; public string full_name; }
+    internal static bool Authorized(string name) { return string.Equals(name,LegacyRepository,StringComparison.OrdinalIgnoreCase)||string.Equals(name,CanonicalRepository,StringComparison.OrdinalIgnoreCase); }
+    internal static string ValidateRepository(string json) {
+        var info=new JavaScriptSerializer().Deserialize<RepositoryInfo>(json);
+        if(info==null||info.id!=RepositoryId||!Authorized(info.full_name))throw new IOException("Unexpected Tempo repository identity.");
+        return string.Equals(info.full_name,CanonicalRepository,StringComparison.OrdinalIgnoreCase)?CanonicalRepository:LegacyRepository;
+    }
+    internal static bool ValidAssetUrl(string value,string tag,string name) {
+        Uri url;
+        if(!Uri.TryCreate(value,UriKind.Absolute,out url)||url.Scheme!="https"||url.Host!="github.com"||!url.IsDefaultPort||url.UserInfo.Length!=0||url.Query.Length!=0||url.Fragment.Length!=0)return false;
+        foreach(string repo in new[]{LegacyRepository,CanonicalRepository})
+            if(string.Equals(url.AbsolutePath,"/"+repo+"/releases/download/"+Uri.EscapeDataString(tag)+"/"+Uri.EscapeDataString(name),StringComparison.OrdinalIgnoreCase))return true;
+        return false;
+    }
+    const string Api="https://api.github.com/repositories/1495896171";
     internal sealed class Asset { public string name,browser_download_url,digest;public long size; }
     internal sealed class Release { public string tag_name,html_url;public bool draft,prerelease;public Asset[] assets; }
     internal sealed class Update { public Version Version;public Asset Asset; }
@@ -29,8 +45,7 @@ static class GitHubUpdater
         Asset selected=null;
         foreach(var asset in release.assets??new Asset[0])if(asset.name==name){if(selected!=null)throw new IOException("Duplicate update assets.");selected=asset;}
         if(selected==null)throw new IOException("This release has no matching Tempo ZIP asset.");
-        Uri url;
-        if(!Uri.TryCreate(selected.browser_download_url,UriKind.Absolute,out url)||url.Scheme!="https"||url.Host!="github.com"||!url.AbsolutePath.StartsWith("/"+Repository+"/releases/download/",StringComparison.Ordinal))throw new IOException("The update download is outside your Tempo repository.");
+        if(!ValidAssetUrl(selected.browser_download_url,release.tag_name,name))throw new IOException("The update download is outside the authorized Tempo release paths.");
         if(selected.size<=0||selected.size>100*1024*1024)throw new IOException("The update package size is invalid.");
         if(selected.digest==null||!selected.digest.StartsWith("sha256:")||selected.digest.Length!=71)throw new IOException("The release asset must have a GitHub SHA-256 digest.");
         foreach(char c in selected.digest.Substring(7))if(!Uri.IsHexDigit(c))throw new IOException("Invalid release digest.");
@@ -81,11 +96,11 @@ static class GitHubUpdater
             {
                 client.Headers[HttpRequestHeader.UserAgent]="Tempo/"+typeof(GitHubUpdater).Assembly.GetName().Version;
                 client.Headers[HttpRequestHeader.Accept]="application/vnd.github+json";
-                string json; try { json=await WithTimeout(client.DownloadStringTaskAsync(Api),client); } catch(WebException ex) { var response=ex.Response as HttpWebResponse; if(response!=null && response.StatusCode==HttpStatusCode.NotFound) throw new IOException("No accessible published release. Tempo updates require a public release repository."); throw; }
+                string json; string repository; try { repository=ValidateRepository(await WithTimeout(client.DownloadStringTaskAsync(Api),client)); json=await WithTimeout(client.DownloadStringTaskAsync(Api+"/releases/latest"),client); } catch(WebException ex) { var response=ex.Response as HttpWebResponse; if(response!=null && response.StatusCode==HttpStatusCode.NotFound) throw new IOException("No accessible published release. Tempo updates require a public release repository."); throw; }
                 if(!Alive(owner))return;
                 var update=Parse(json,typeof(GitHubUpdater).Assembly.GetName().Version);
                 if(update==null){MessageBox.Show(owner,"You have the latest published Tempo version.","Tempo");return;}
-                if(MessageBox.Show(owner,"Install Tempo "+update.Version+" from "+Repository+"?\n\nYour calendar preferences will be preserved. Tempo will restart during the update.","Tempo update",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
+                if(MessageBox.Show(owner,"Install Tempo "+update.Version+" from "+repository+"?\n\nYour calendar preferences will be preserved. Tempo will restart during the update.","Tempo update",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
                 byte[] bytes=await WithTimeout(client.DownloadDataTaskAsync(update.Asset.browser_download_url),client);
                 if(!Alive(owner))return;
                 string directory=Path.Combine(Path.GetTempPath(),"TempoUpdates",Guid.NewGuid().ToString("N"));
