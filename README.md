@@ -1,17 +1,21 @@
-# Tempo 0.1.0 — development preview
+# Tempo — Windows desktop calendar
+Useful Quiet Windows 11 development-preview widget with read-only iCloud CalDAV synchronization. Currently a floating WinForms tool window, not a native desktop-layer widget.
 
-Independent Windows 11 calendar widget inspired by Cubby 0.5.3. All events are fictional examples. No real iCloud connection yet.
+## Install and update
+Download a versioned ZIP from [GitHub Releases](https://github.com/dlee0864/Tempo/releases), extract and run Tempo.exe for per-user installation. Check for updates in Tempo for subsequent releases. Updater verifies package size, GitHub SHA-256 digest and executable assembly version. Unsigned development previews may produce Windows trust warnings.
 
-## GitHub builds
-Open Actions, select Build Tempo, then download the Tempo-Windows artifact from a successful run. Extract both ZIP layers and launch Tempo.exe. Builds are not automatically published as public releases.
+## Features
+- Month + agenda, month, agenda and week views; event details and multi-day/all-day events.
+- Apple Account and app-specific password; shared calendar discovery and server-expanded recurrence.
+- Calendar visibility, color overrides/reset, manual and automatic sync (1/5/15/30 minutes), last-sync status and encrypted offline cache.
+- Solid Classic/Earth palettes, system/light/dark themes, corner options, optional animations, position/size lock, tray and startup controls.
+- Send behind windows lowers the floating window. Native desktop anchoring, multiple instances and event editing are not implemented. Acrylic is intentionally disabled.
 
-## Local build
-Run build.ps1 with Windows PowerShell. Requires the Windows .NET Framework compiler.
+## Data and privacy
+Executable: `%LOCALAPPDATA%\Programs\Tempo\Tempo.exe`. Settings: `%LOCALAPPDATA%\Tempo\settings.txt`. Credentials (icloud.dat), calendar-cache.dat and calendar-preferences.dat use Windows DPAPI CurrentUser encryption. Disconnect iCloud to clear account/cache data. Updates and uninstall retain local data; uninstall is not data erasure. Never share these files.
 
-## Try it
-Drag the title bar, resize from edges or corners, click dates and navigate months, scroll the agenda. Use the ellipsis or tray menu to switch views, themes, palette, opacity, corners, position locking or hide/show. Settings are stored independently in %LOCALAPPDATA%\Tempo\settings.txt.
-
-See-through currently uses whole-window opacity, not acrylic. Send behind windows lowers the normal tool window, not a true desktop-layer widget. Windows desktop behavior requires manual testing. iCloud integration, multiple instances, installer and updater are future milestones.
+## Build
+Run build.ps1 in Windows PowerShell with the Windows .NET Framework compiler. GitHub Actions packages Tempo-<version>.zip. Ordinary commits do not request builds. Manual dispatch defaults to an unpublished candidate; release-request pushes or version tags can publish after compilation. Use only one trigger per candidate. See PROJECT.md and CHANGELOG.md.
 
 ## Attribution
-Visual conventions adapted from Cubby 0.5.3, which derives from Prysm Folder by Peteboii (MIT). See LICENSE-Cubby.txt.
+See LICENSE and LICENSE-Cubby.txt for original contributions and Cubby/Prysm Folder by Peteboii (MIT) attribution.
