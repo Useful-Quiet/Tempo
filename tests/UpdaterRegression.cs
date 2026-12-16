@@ -18,6 +18,7 @@ static class UpdaterRegression {
    foreach(string repo in new[]{GitHubUpdater.LegacyRepository,GitHubUpdater.CanonicalRepository}){
     Check(GitHubUpdater.ValidateRepository("{\"id\":1495896171,\"full_name\":\""+repo+"\"}")==repo,"repository identity "+repo);
     Check(GitHubUpdater.Parse(Metadata(repo,digest,123),current)!=null,"metadata "+repo);
+    Check(GitHubUpdater.Parse(Metadata(repo,digest,123,tag:"v0.2.6",name:"Tempo-0.2.6.zip"),new Version(0,2,5,0))!=null,"post-migration newer metadata "+repo);
    }
    Reject(()=>GitHubUpdater.ValidateRepository("{\"id\":1,\"full_name\":\"Useful-Quiet/Tempo\"}"),"wrong ID");
    Reject(()=>GitHubUpdater.ValidateRepository("{\"id\":1495896171,\"full_name\":\"other/Tempo\"}"),"wrong owner");
@@ -31,11 +32,14 @@ static class UpdaterRegression {
    Check(GitHubUpdater.Parse(Metadata("Useful-Quiet/Tempo",digest,123),new Version(0,2,5,0))==null,"same version");
    byte[] bytes;using(var m=new MemoryStream()){using(var z=new ZipArchive(m,ZipArchiveMode.Create,true)){var e=z.CreateEntry("Tempo.exe");using(var stream=e.Open()){var exe=File.ReadAllBytes(args[0]);stream.Write(exe,0,exe.Length);}}bytes=m.ToArray();}
    using(var sha=SHA256.Create())digest="sha256:"+BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
-   var update=GitHubUpdater.Parse(Metadata("Useful-Quiet/Tempo",digest,bytes.Length),current);
+   var compiled=AssemblyName.GetAssemblyName(args[0]).Version;
+   var previous=new Version(compiled.Major,compiled.Minor,Math.Max(0,compiled.Build-1),0);
+   var tag="v"+compiled.ToString(3);var name="Tempo-"+compiled.ToString(3)+".zip";
+   var update=GitHubUpdater.Parse(Metadata("Useful-Quiet/Tempo",digest,bytes.Length,tag:tag,name:name),previous);
    Check(File.Exists(GitHubUpdater.Stage(bytes,update,Path.Combine(root,"valid"))),"verified staging");
    Reject(()=>GitHubUpdater.Stage(new byte[0],update,Path.Combine(root,"size")),"size mismatch");
    var corrupt=(byte[])bytes.Clone();corrupt[0]^=1;Reject(()=>GitHubUpdater.Stage(corrupt,update,Path.Combine(root,"digest")),"digest mismatch");
-   update.Version=new Version(0,2,6,0);Reject(()=>GitHubUpdater.Stage(bytes,update,Path.Combine(root,"version")),"assembly version mismatch");
+   update.Version=new Version(compiled.Major,compiled.Minor,compiled.Build+1,0);Reject(()=>GitHubUpdater.Stage(bytes,update,Path.Combine(root,"version")),"assembly version mismatch");
    Console.WriteLine("Passed "+count+" updater regression checks.");return 0;
   }catch(Exception e){Console.Error.WriteLine(e);return 1;}finally{if(Directory.Exists(root))Directory.Delete(root,true);}
  }
