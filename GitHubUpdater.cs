@@ -74,10 +74,22 @@ static class GitHubUpdater
             return output;
         }
     }
-    sealed class Client : WebClient
+    internal class Client : WebClient
     {
         protected override WebRequest GetWebRequest(Uri address)
-        {var request=base.GetWebRequest(address);request.Timeout=20000;return request;}
+        {
+            var request=base.GetWebRequest(address);
+            request.Timeout=20000;
+            // .NET Framework WebClient consumes restricted headers during request creation.
+            // Set them on each actual HTTP request, not once on the reusable client.
+            var http=request as HttpWebRequest;
+            if(http!=null)
+            {
+                http.UserAgent="Tempo/"+typeof(GitHubUpdater).Assembly.GetName().Version;
+                http.Accept="application/vnd.github+json";
+            }
+            return request;
+        }
     }
     static bool Alive(IWin32Window owner)
     {var control=owner as Control;return control==null||(!control.IsDisposed&&!control.Disposing);}
@@ -94,8 +106,6 @@ static class GitHubUpdater
             ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
             using(var client=new Client())
             {
-                client.Headers[HttpRequestHeader.UserAgent]="Tempo/"+typeof(GitHubUpdater).Assembly.GetName().Version;
-                client.Headers[HttpRequestHeader.Accept]="application/vnd.github+json";
                 string json; string repository; try { repository=ValidateRepository(await WithTimeout(client.DownloadStringTaskAsync(Api),client)); json=await WithTimeout(client.DownloadStringTaskAsync(Api+"/releases/latest"),client); } catch(WebException ex) { var response=ex.Response as HttpWebResponse; if(response!=null && response.StatusCode==HttpStatusCode.NotFound) throw new IOException("No accessible published release. Tempo updates require a public release repository."); throw; }
                 if(!Alive(owner))return;
                 var update=Parse(json,typeof(GitHubUpdater).Assembly.GetName().Version);

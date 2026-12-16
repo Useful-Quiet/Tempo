@@ -2,9 +2,13 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Net;
 using System.Security.Cryptography;
 using System.Web.Script.Serialization;
 static class UpdaterRegression {
+ sealed class RequestProbe : GitHubUpdater.Client {
+  public HttpWebRequest Request(string url){return (HttpWebRequest)GetWebRequest(new Uri(url));}
+ }
  static int count;
  static void Check(bool value,string name){if(!value)throw new Exception(name);count++;}
  static void Reject(Action action,string name){try{action();}catch(IOException){count++;return;}throw new Exception("Accepted "+name);}
@@ -14,6 +18,15 @@ static class UpdaterRegression {
  static int Main(string[] args){
   string root=Path.Combine(Path.GetTempPath(),"TempoRegression-"+Guid.NewGuid().ToString("N"));
   try{
+   using(var client=new RequestProbe()){
+    foreach(string url in new[]{"https://api.github.com/repositories/1495896171","https://api.github.com/repositories/1495896171/releases/latest","https://github.com/Useful-Quiet/Tempo/releases/download/v0.2.6/Tempo-0.2.6.zip"}){
+     var request=client.Request(url);
+     Check(request.UserAgent=="Tempo/"+typeof(GitHubUpdater).Assembly.GetName().Version,"User-Agent on "+url);
+     Check(request.Accept=="application/vnd.github+json","Accept on "+url);
+     Check(request.Timeout==20000,"timeout on "+url);
+     request.Abort();
+    }
+   }
    var current=new Version(0,2,4,0);string digest="sha256:"+new string('a',64);
    foreach(string repo in new[]{GitHubUpdater.LegacyRepository,GitHubUpdater.CanonicalRepository}){
     Check(GitHubUpdater.ValidateRepository("{\"id\":1495896171,\"full_name\":\""+repo+"\"}")==repo,"repository identity "+repo);
