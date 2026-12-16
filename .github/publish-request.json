@@ -4,5 +4,6 @@
   "run_id": 49495405832,
   "artifact_id": 16857406692,
   "artifact_digest": "sha256:d3e87ea4f7fca3f4dfcf88c6e656cc941fb5a633f996ca21c452190b64286d0c",
-  "notes": "Repository migration compatibility release. Supports the authorized legacy and Useful Quiet repository locations with permanent repository identity and exact download URL verification. Existing package checks, installation, preferences and iCloud functionality remain unchanged. All 23 updater regression checks passed; installed candidate accepted. Install before repository migration."
+  "notes": "Repository migration compatibility release. Supports the authorized legacy and Useful Quiet repository locations with permanent repository identity and exact download URL verification. Existing package checks, installation, preferences and iCloud functionality remain unchanged. All 23 updater regression checks passed; installed candidate accepted. Install before repository migration.",
+  "package_digest": "sha256:a5c13bf9242554f9ab76e86c87b5c5a4b00566698d9bcca3bc646b28a2ddeafd"
 }
