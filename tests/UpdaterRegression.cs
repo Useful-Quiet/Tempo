@@ -32,6 +32,7 @@ static class UpdaterRegression {
     Check(GitHubUpdater.ValidateRepository("{\"id\":1495896171,\"full_name\":\""+repo+"\"}")==repo,"repository identity "+repo);
     Check(GitHubUpdater.Parse(Metadata(repo,digest,123),current)!=null,"metadata "+repo);
     Check(GitHubUpdater.Parse(Metadata(repo,digest,123,tag:"v0.2.6",name:"Tempo-0.2.6.zip"),new Version(0,2,5,0))!=null,"post-migration newer metadata "+repo);
+    Check(GitHubUpdater.Parse(Metadata(repo,digest,123,tag:"v0.2.7",name:"Tempo-0.2.7.zip"),new Version(0,2,6,0))!=null,"final migration newer metadata "+repo);
    }
    Reject(()=>GitHubUpdater.ValidateRepository("{\"id\":1,\"full_name\":\"Useful-Quiet/Tempo\"}"),"wrong ID");
    Reject(()=>GitHubUpdater.ValidateRepository("{\"id\":1495896171,\"full_name\":\"other/Tempo\"}"),"wrong owner");
