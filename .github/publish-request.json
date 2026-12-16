@@ -1,13 +1,13 @@
 {
-  "version": "0.2.6",
+  "version": "0.2.7",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "35efde634fa43426981900d52eaf67acfb5334fb",
-  "run_id": 49729607498,
-  "artifact_id": 16966069767,
-  "artifact_digest": "sha256:c09e7e456d9f56e8c1efa673c4a85901679e05f718c986d56fbe52719af070c2",
-  "package_digest": "sha256:94f9009f09506b6e76f0d453a0a42866d9cca9eeb06b0e78fd36397b6d76f8cb",
-  "notes": "Migration-validation recovery release. Corrects HTTP 403 on consecutive GitHub API requests by setting request headers per request. Retains existing repository identity and package verification, installer, settings and calendar data. 45 automated checks passed and the exact candidate was installed and accepted. If upgrading from 0.2.5 and Check for Updates fails, exit Tempo and install this verified ZIP manually without uninstalling. 0.2.7 will validate the full automatic update path."
+  "source_sha": "7ce081da90ddc46349ba2e065a1743dda97666d0",
+  "run_id": 49730403602,
+  "artifact_id": 16967218413,
+  "artifact_digest": "sha256:da9344135f6516cc5d9067f3c5dadb0a24ae9f932ed16fea54976b08f17914cc",
+  "package_digest": "sha256:1d8655ce7c37cc08cdf556f679fdb0b3f78ae596dc235b95a907bb2ddc70b88a",
+  "notes": "Final migration-validation release. No application feature changes: version identifiers and two additional offline updater metadata checks. All 47 automated checks passed; owner installed and approved publication. Existing updater security, settings and calendar data behavior are unchanged. Intended to confirm automatic download, verification, installation and restart from 0.2.6 after the repository transfer. Users whose 0.2.5 updater fails should manually install the verified ZIP without uninstalling first."
 }
