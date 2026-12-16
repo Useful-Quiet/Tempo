@@ -33,14 +33,19 @@ repo = os.environ["GH_REPO"]
 require(repo.lower() in ("dlee0864/tempo", "useful-quiet/tempo"), "Wrong repository")
 base = "repos/" + repo
 require(api(base)["id"] == 1495896171, "Wrong repository ID")
+workflow = api(base + "/actions/workflows/build.yml")
+require(request["repository_id"] == 1495896171 and request["accepted"] is True and bool(request["accepted_by"].strip()), "Explicit owner acceptance required")
+require(workflow["id"] == request["workflow_id"], "Workflow ID mismatch")
 run = api(base + "/actions/runs/" + str(run_id))
-require(run["head_sha"] == sha and run["head_branch"] == "main" and run["conclusion"] == "success" and run["name"] == "Build Tempo", "Candidate run mismatch")
+require(run["workflow_id"] == workflow["id"] and run["path"] == ".github/workflows/build.yml" and run["status"] == "completed" and run["event"] in ("push", "workflow_dispatch") and run["head_sha"] == sha and run["head_branch"] == "main" and run["conclusion"] == "success" and run["name"] == "Build Tempo", "Candidate run mismatch")
 jobs = api(base + "/actions/runs/" + str(run_id) + "/jobs")["jobs"]
 build = next(j for j in jobs if j["name"] == "build")
 require(build["conclusion"] == "success", "Build did not succeed")
 steps = {s["name"]: s["conclusion"] for s in build["steps"]}
-for step in ("Compile Tempo", "Updater regression checks", "Verify executable and package"):
+for step in ("Release infrastructure checks", "Compile Tempo", "Updater regression checks", "Verify executable and package", "Verify actual candidate package", "Upload candidate"):
     require(steps.get(step) == "success", "Required check failed: " + step)
+reservation = next(j for j in jobs if j["name"] == "reserve-tag")
+require(reservation["conclusion"] == "success" and any(s["name"] == "Reserve candidate version tag without publication" and s["conclusion"] == "success" for s in reservation["steps"]), "Reservation did not succeed")
 artifact = api(base + "/actions/artifacts/" + str(artifact_id))
 require(artifact["name"] == "Tempo-release-package" and not artifact["expired"] and artifact["workflow_run"]["id"] == run_id and artifact["workflow_run"]["head_sha"] == sha and artifact["digest"] == digest, "Artifact metadata mismatch")
 tag = "v" + version
@@ -59,7 +64,7 @@ with zipfile.ZipFile(io.BytesIO(archive)) as outer:
     require(outer.namelist() == [name], "Unexpected artifact contents")
     package = outer.read(name)
 with zipfile.ZipFile(io.BytesIO(package)) as inner:
-    require(inner.testzip() is None and inner.namelist().count("Tempo.exe") == 1, "Invalid package")
+    require(inner.testzip() is None and sorted(inner.namelist()) == sorted(["Tempo.exe", "README.md", "LICENSE-Cubby.txt"]), "Invalid package")
 with tempfile.TemporaryDirectory() as temp:
     path = pathlib.Path(temp) / name
     path.write_bytes(package)

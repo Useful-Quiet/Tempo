@@ -6,11 +6,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tempo-candidate
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: windows-2022
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release infrastructure checks
+        shell: pwsh
+        run: python .github/test-release.py
       - name: Compile Tempo
         shell: powershell
         run: .\build.ps1
@@ -27,6 +36,9 @@ jobs:
           if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_TYPE -eq 'branch' -and (Get-Content .github/release-request.txt -Raw).Trim() -ne $v) { throw 'Release request version mismatch' }
           Compress-Archive -Path Tempo.exe,README.md,LICENSE-Cubby.txt -DestinationPath "Tempo-$v.zip"
           "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Verify actual candidate package
+        shell: pwsh
+        run: python .github/verify-package.py '${{ steps.package.outputs.version }}'
       - uses: actions/upload-artifact@v4
         with:
           name: Tempo-Windows
@@ -35,10 +47,27 @@ jobs:
             README.md
             LICENSE-Cubby.txt
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - name: Upload candidate
+        uses: actions/upload-artifact@v4
         with:
           name: Tempo-release-package
           path: Tempo-*.zip
           if-no-files-found: error
     outputs:
       version: ${{steps.package.outputs.version}}
+  reserve-tag:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reserve candidate version tag without publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: python3 .github/reserve-tag.py
