@@ -2,7 +2,7 @@
 Useful Quiet Windows 11 development-preview widget with read-only iCloud CalDAV synchronization. Currently a floating WinForms tool window, not a native desktop-layer widget.
 
 ## Install and update
-Download a versioned ZIP from [GitHub Releases](https://github.com/repository/1495896171), extract and run Tempo.exe for per-user installation. Check for updates in Tempo for subsequent releases. Updater verifies package size, GitHub SHA-256 digest and executable assembly version. Unsigned development previews may produce Windows trust warnings.
+Download a versioned ZIP from [GitHub Releases](https://github.com/Useful-Quiet/Tempo/releases), extract and run Tempo.exe for per-user installation. Check for updates in Tempo for subsequent releases. Updater verifies package size, GitHub SHA-256 digest and executable assembly version. Unsigned development previews may produce Windows trust warnings.
 
 ## Features
 - Month + agenda, month, agenda and week views; event details and multi-day/all-day events.

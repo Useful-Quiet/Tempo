@@ -1,6 +1,10 @@
 # Changelog
 Source milestones with separate owner acceptance and CI evidence.
 
+## Repository migration — documentation/verification only
+
+- Owner transferred Tempo to [Useful-Quiet/Tempo](https://github.com/Useful-Quiet/Tempo). Coordinator verified repository ID, pre-transfer source, historical release fingerprints and tag targets unchanged; legacy lookups redirect, latest stable 0.2.5 intact, both workflows active. Canonical documentation updated. No application source/version, build request, tag, release or settings/data change associated with the documentation update. Installed updater and destination build/publication checks remain required (step 12).
+
 ## 0.2.5
 Migration compatibility only: immutable repository identity, authorized legacy/canonical release paths, offline updater regression checks, candidate-only release request and removal of redundant tag trigger. Initial CI run 31 compiled the application; test harness compilation failed on its source path. Corrected Windows path; CI run [32](https://github.com/dlee0864/Tempo/actions/runs/49495405832) passed compilation, all 23 regression checks and packaging; owner accepted installed candidate. Published exact accepted package via [promotion run 49715886961](https://github.com/dlee0864/Tempo/actions/runs/49715886961) after historical-tag HTTP 403 recovery. Tag v0.2.5 points to 4586412da0d3515629464abaf9faf1bc90361059; release ZIP SHA-256 a5c13bf9242554f9ab76e86c87b5c5a4b00566698d9bcca3bc646b28a2ddeafd, 47409 bytes. No rebuild; owner-created tag verified; explicit 404 and package digest checks added. No ownership transfer.
 
