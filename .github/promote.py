@@ -44,9 +44,14 @@ for step in ("Compile Tempo", "Updater regression checks", "Verify executable an
 artifact = api(base + "/actions/artifacts/" + str(artifact_id))
 require(artifact["name"] == "Tempo-release-package" and not artifact["expired"] and artifact["workflow_run"]["id"] == run_id and artifact["workflow_run"]["head_sha"] == sha and artifact["digest"] == digest, "Artifact metadata mismatch")
 tag = "v" + version
-# A successful lookup means the release already exists; never replace it.
-existing = subprocess.run(["gh", "release", "view", tag], capture_output=True)
-require(existing.returncode != 0, "Release already exists")
+# Fail closed on all lookup errors except an explicit HTTP 404.
+existing = subprocess.run(["gh", "api", "--include", base + "/releases/tags/" + tag], capture_output=True, text=True)
+status = re.match(r"HTTP/\S+\s+(\d{3})\b", existing.stdout)
+require(existing.returncode != 0 and status is not None and status.group(1) == "404", "Release exists or absence could not be confirmed")
+def verify_tag():
+    ref = api(base + "/git/ref/tags/" + tag)
+    require(ref["ref"] == "refs/tags/" + tag and ref["object"]["type"] == "commit" and ref["object"]["sha"] == sha, "Tag does not point directly to accepted source")
+verify_tag()
 archive = gh("api", base + "/actions/artifacts/" + str(artifact_id) + "/zip")
 require("sha256:" + hashlib.sha256(archive).hexdigest() == digest, "Artifact digest mismatch")
 name = "Tempo-" + version + ".zip"
@@ -60,8 +65,12 @@ with tempfile.TemporaryDirectory() as temp:
     path.write_bytes(package)
     checksum = "sha256:" + hashlib.sha256(package).hexdigest()
     print("Accepted package digest:", checksum, flush=True)
-    subprocess.run(["gh", "release", "create", tag, str(path), "--target", sha, "--title", "Tempo " + version, "--notes", request["notes"], "--latest"], check=True)
+    require(checksum == request["package_digest"], "Accepted inner package digest mismatch")
+    verify_tag()
+    subprocess.run(["gh", "release", "create", tag, str(path), "--verify-tag", "--title", "Tempo " + version, "--notes", request["notes"], "--latest"], check=True)
     release = api(base + "/releases/tags/" + tag)
     matches = [a for a in release["assets"] if a["name"] == name]
     require(len(matches) == 1 and matches[0]["digest"] == checksum and matches[0]["size"] == len(package), "Published asset verification failed")
+    verify_tag()
+    require(not release["draft"] and not release["prerelease"] and release["tag_name"] == tag, "Unexpected release state")
     print("Published and verified", tag, release["html_url"])
