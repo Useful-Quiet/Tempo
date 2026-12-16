@@ -2,7 +2,7 @@
 Source milestones with separate owner acceptance and CI evidence.
 
 ## 0.2.5 (candidate)
-Migration compatibility only: immutable repository identity, authorized legacy/canonical release paths, offline updater regression checks, candidate-only release request and removal of redundant tag trigger. Initial CI run 31 compiled the application; test harness compilation failed on its source path. Corrected Windows path; CI run [32](https://github.com/dlee0864/Tempo/actions/runs/49495405832) passed compilation, all 23 regression checks and packaging; owner accepted installed candidate. Publication pending. No ownership transfer.
+Migration compatibility only: immutable repository identity, authorized legacy/canonical release paths, offline updater regression checks, candidate-only release request and removal of redundant tag trigger. Initial CI run 31 compiled the application; test harness compilation failed on its source path. Corrected Windows path; CI run [32](https://github.com/dlee0864/Tempo/actions/runs/49495405832) passed compilation, all 23 regression checks and packaging; owner accepted installed candidate. Publication authorized; exact-artifact promotion requested, result pending. No ownership transfer.
 
 ## 0.2.4
 Solid-only appearance, migrate glass setting, retain dormant acrylic; optional dialog fades/calendar toggle transitions, preview spacing. Owner accepted appearance, animations, disable setting, preview label and preferences. Source 668e489; [CI run 30](https://github.com/dlee0864/Tempo/actions/runs/49440767740) compile/package/release jobs successful.

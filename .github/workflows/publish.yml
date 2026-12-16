@@ -1,0 +1,27 @@
+name: Publish accepted Tempo artifact
+on:
+  push:
+    branches: [main]
+    paths: ['.github/publish-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tempo-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify accepted candidate and publish unchanged package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/promote.py
