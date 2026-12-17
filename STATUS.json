@@ -2,13 +2,13 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2026-12-16",
-  "stage": "publishing",
-  "active_version": "0.4.1",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.4.1",
-  "installed_evidence": "Owner reported all installed acceptance checks passed and approved publication.",
-  "objective": "Publish accepted 0.4.1 multi-monitor/DPI candidate unchanged",
-  "next_action": "Verify exact-artifact promotion, then record closure",
-  "owner_action": null,
-  "candidate_run_id": 49968519516,
-  "proposed": false
+  "installed_evidence": "Owner reported all installed acceptance checks passed and approved publication on 2026-12-16 Central.",
+  "objective": "Agree scope for proposed 0.5.0 multiple independent widgets",
+  "next_action": "Review issue #1 and propose narrow scope and acceptance criteria in a new release-cycle chat",
+  "owner_action": "Approve next release scope",
+  "candidate_run_id": null,
+  "proposed": true
 }
