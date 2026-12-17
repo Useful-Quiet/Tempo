@@ -1,13 +1,13 @@
 {
-  "version": "0.2.7",
+  "version": "0.3.0",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "7ce081da90ddc46349ba2e065a1743dda97666d0",
-  "run_id": 49730403602,
-  "artifact_id": 16967218413,
-  "artifact_digest": "sha256:da9344135f6516cc5d9067f3c5dadb0a24ae9f932ed16fea54976b08f17914cc",
-  "package_digest": "sha256:1d8655ce7c37cc08cdf556f679fdb0b3f78ae596dc235b95a907bb2ddc70b88a",
-  "notes": "Final migration-validation release. No application feature changes: version identifiers and two additional offline updater metadata checks. All 47 automated checks passed; owner installed and approved publication. Existing updater security, settings and calendar data behavior are unchanged. Intended to confirm automatic download, verification, installation and restart from 0.2.6 after the repository transfer. Users whose 0.2.5 updater fails should manually install the verified ZIP without uninstalling first."
+  "source_sha": "7a00d1d67013d194341afef4ad20d5df868ac4aa",
+  "run_id": 49943488598,
+  "artifact_id": 17065522672,
+  "artifact_digest": "sha256:ec45993fef4af97d338e84f61f80d1f59ff71a9a60f0b2e248020913d86c6279",
+  "package_digest": "sha256:1dff844ec0dfefc7a0c19c30d03a533d859c64a2fa67f15e33eafa8daec72484",
+  "notes": "Tempo 0.3.0 adds read-only calendar subscriptions for published Microsoft 365/Outlook ICS and other HTTPS/webcal feeds, alongside iCloud. Add up to eight named calendars, personalize visibility and color, refresh automatically every five minutes or individually, and retain encrypted last-good cached events. Supports common recurrence, exceptions and time zones; unsupported formats retain the prior cache. No Microsoft account credentials or write access. Published links must be permitted by organizational policy and kept private. All 105 automated checks passed; owner reported all installed acceptance checks passed and approved publication."
 }
