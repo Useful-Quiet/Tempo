@@ -2,20 +2,13 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2026-12-16",
-  "stage": "publishing",
-  "active_version": "0.5.0",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.5.0",
-  "installed_evidence": "Owner reported all installed 0.5.0 acceptance checks passed on 2026-12-16 Central, with a brief flash during check 8 (Win+D / Explorer recovery). Prior version behavior not confirmed. Source comparison shows both 0.4.1 and 0.5.0 restore then re-anchor; multiple windows may expose a transient redraw. Owner explicitly approved publication of 0.5.0 on 2026-12-16 Central and accepted the brief recovery flash for future investigation. No fix scope approved.",
-  "objective": "Multiple independently named, configured and positioned widgets with per-widget calendar selection and existing views; one tray, shared iCloud/ICS connections, sync and encrypted cache; retain startup/updater and migrate existing widget configuration.",
-  "next_action": "Verify exact-artifact promotion run, published asset digest and tag; close cycle",
-  "owner_action": null,
-  "candidate_run_id": 49973956123,
-  "proposed": false,
-  "approved_scope": {
-    "version": "0.5.0",
-    "summary": "Multiple independently named, configured and positioned widgets with per-widget calendar selection and existing views; one tray, shared iCloud/ICS connections, sync and encrypted cache; retain startup/updater and migrate existing widget configuration.",
-    "scope_ref": "docs/scope/0.5.0.md",
-    "acceptance_ref": "docs/scope/0.5.0.md#acceptance-criteria",
-    "approval_evidence": "Owner explicitly approved proposed 0.5.0 scope and acceptance criteria on 2026-12-16 Central."
-  }
+  "installed_evidence": "Owner reported all installed acceptance checks passed, accepted brief shell-recovery flash as a known cosmetic limitation and explicitly approved publication on 2026-12-16 Central.",
+  "objective": "Agree scope for proposed 0.6.0 configurable widget layouts",
+  "next_action": "Review issue #2 and propose narrow scope and acceptance criteria in a new release-cycle chat",
+  "owner_action": "Approve next release scope",
+  "candidate_run_id": null,
+  "proposed": true
 }
