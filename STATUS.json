@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "app": "Tempo",
+  "recorded_date": "2026-12-16",
+  "stage": "publishing",
+  "active_version": "0.4.1",
+  "installed_version": "0.4.1",
+  "installed_evidence": "Owner reported all installed acceptance checks passed and approved publication.",
+  "objective": "Publish accepted 0.4.1 multi-monitor/DPI candidate unchanged",
+  "next_action": "Verify exact-artifact promotion, then record closure",
+  "owner_action": null,
+  "candidate_run_id": 49968519516,
+  "proposed": false
+}

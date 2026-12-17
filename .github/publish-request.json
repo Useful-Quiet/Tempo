@@ -1,13 +1,13 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "9bd17277910a1fb733c4e57af277ad89ee1f5d1e",
-  "run_id": 49966509033,
-  "artifact_id": 17076596594,
-  "artifact_digest": "sha256:522bd8e40e22997312c4e8a43c66afac50b3c71c655b65407247ea95b3b4a0cc",
-  "package_digest": "sha256:4e9052f64bf35b9302c77729957c6132397f556fbc96c4d9847e71e92bdc38f3",
-  "notes": "Tempo 0.4.0 introduces shell-aware desktop positioning, Show Desktop support and automatic Explorer rediscovery while retaining an independent floating window. Switch desktop/floating mode in Widget settings or tray Placement; placement and normal bounds persist. Existing calendar, privacy, sync and updater features are unchanged. Desktop integration uses z-order anchoring rather than cross-process parenting. All 132 automated checks passed; owner confirmed all installed acceptance checks and approved publication."
+  "source_sha": "17472ecfdaf4a6e12f923cfa83fe2e19b5d1c540",
+  "run_id": 49968519516,
+  "artifact_id": 17076128980,
+  "artifact_digest": "sha256:69554919b5277dfb0cdab7a09477b034101ba50f834fc75d565a8e92b4cd0599",
+  "package_digest": "sha256:41ad6ac28b2ec367f2b7dd513f02b6c32e4d501fac71c527246d8948d05f441a",
+  "notes": "Tempo 0.4.1 improves mixed-DPI and multi-monitor compatibility: per-monitor awareness, scaled widget rendering, hit testing and resize handles, adaptive dialogs, monitor-relative saved geometry and reachable-window recovery after display changes. Existing desktop/floating modes, calendar connections, data, preferences and updater security are preserved. Dialog scale may be capped to fit the available work area. All 149 automated checks passed; owner reported all installed acceptance checks passed and explicitly approved publication. Unsigned development-preview Windows package."
 }
