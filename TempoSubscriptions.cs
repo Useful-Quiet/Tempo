@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 partial class Tempo {
- readonly string subscriptionDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tempo");
- List<CalendarSubscription> subscriptions=new List<CalendarSubscription>();
- readonly Dictionary<string,DateTime> subscriptionNext=new Dictionary<string,DateTime>();
- readonly Dictionary<string,DateTime> subscriptionRanges=new Dictionary<string,DateTime>();
- readonly Dictionary<string,string> subscriptionStatus=new Dictionary<string,string>();
- readonly HashSet<string> subscriptionBusy=new HashSet<string>();
- bool subscriptionsUnavailable;
+ static readonly string subscriptionDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tempo");
+ static List<CalendarSubscription> subscriptions=new List<CalendarSubscription>();
+ static readonly Dictionary<string,DateTime> subscriptionNext=new Dictionary<string,DateTime>();
+ static readonly Dictionary<string,Tuple<DateTime,DateTime>> subscriptionRanges=new Dictionary<string,Tuple<DateTime,DateTime>>();
+ static readonly Dictionary<string,string> subscriptionStatus=new Dictionary<string,string>();
+ static readonly HashSet<string> subscriptionBusy=new HashSet<string>();
+ static bool subscriptionsUnavailable;
  static readonly Color SubscriptionDefault=Color.FromArgb(155,180,125);
  void LoadSubscriptions(){
   try{subscriptions=SubscriptionStore.Read(subscriptionDir);foreach(var f in subscriptions)subscriptionStatus[f.Id]=f.Snapshot==null?"Not synced":"Cached | "+f.Snapshot.LastSync.ToString("MMM d, h:mm tt");}
@@ -21,18 +21,19 @@ partial class Tempo {
  }
  bool SaveSubscriptions(){
   if(subscriptionsUnavailable){MessageBox.Show(this,"Subscription storage could not be read. Existing data was not changed.","Tempo");return false;}
-  try{SubscriptionStore.Save(subscriptionDir,subscriptions);Invalidate();return true;}
+  try{SubscriptionStore.Save(subscriptionDir,subscriptions);InvalidateWidgets();return true;}
   catch{MessageBox.Show(this,"Subscription settings could not be saved. Existing data was kept.","Tempo");return false;}
  }
  CalendarSubscription FindSubscription(string id){return subscriptions.FirstOrDefault(f=>f.Id==id);}
  List<CloudCalendar> AllCalendars(){
   return calendars.Concat(subscriptions.Select(f=>new CloudCalendar{Id=f.Id,Name=f.Name,Argb=SubscriptionDefault.ToArgb()})).ToList();
  }
- bool CalendarVisible(string id){var f=FindSubscription(id);return f!=null?!f.Hidden:cloudPrefs.Visible(id);}
+ bool CalendarVisible(string id){var f=FindSubscription(id);return Profile.Visible(id,f!=null?!f.Hidden:cloudPrefs.Visible(id));}
  Color CalendarColor(string id,Color original){var f=FindSubscription(id);return f!=null?Color.FromArgb(f.Argb):cloudPrefs.ColorFor(id,original);}
  bool SetCalendarVisibility(string id,bool visible){
-  var f=FindSubscription(id);if(f==null){cloudPrefs.Hidden[id]=!visible;SaveCloudPreferences();return true;}
-  bool old=f.Hidden;f.Hidden=!visible;if(SaveSubscriptions())return true;f.Hidden=old;return false;
+  bool prior;bool had=Profile.Visibility.TryGetValue(id,out prior);Profile.Visibility[id]=visible;
+  if(WidgetContext.Current.Save()){Invalidate();return true;}
+  if(had)Profile.Visibility[id]=prior;else Profile.Visibility.Remove(id);return false;
  }
  bool SetCalendarColor(string id,Color value){
   var f=FindSubscription(id);if(f==null){cloudPrefs.Colors[id]=value.ToArgb();SaveCloudPreferences();return true;}
@@ -49,31 +50,31 @@ partial class Tempo {
  }
  string GetSubscriptionStatus(CalendarSubscription f){string value;return subscriptionStatus.TryGetValue(f.Id,out value)?value:"Not synced";}
  void SyncSubscriptions(bool force){
-  if(subscriptionsUnavailable||IsDisposed||Disposing)return;
-  var start=new DateTime(selected.Year,selected.Month,1).AddMonths(-1);var end=start.AddMonths(4);
+  if(subscriptionsUnavailable||WidgetContext.Current==null)return;
+  var range=WidgetContext.Current.Horizon();var start=range.Item1;var end=range.Item2;
   foreach(var f in subscriptions.ToArray()){
-   DateTime due,lastRange;bool newRange=!subscriptionRanges.TryGetValue(f.Id,out lastRange)||lastRange!=start;
+   DateTime due;Tuple<DateTime,DateTime> lastRange;bool newRange=!subscriptionRanges.TryGetValue(f.Id,out lastRange)||!WidgetStore.Covers(lastRange.Item1,lastRange.Item2,range);
    if(force||newRange||!subscriptionNext.TryGetValue(f.Id,out due)||DateTime.Now>=due)RefreshSubscription(f,start,end);
   }
  }
  async void RefreshSubscription(CalendarSubscription feed,DateTime start,DateTime end){
   if(!subscriptions.Contains(feed)||!subscriptionBusy.Add(feed.Id))return;
-  subscriptionRanges[feed.Id]=start;subscriptionStatus[feed.Id]="Refreshing...";Invalidate();
+  subscriptionRanges[feed.Id]=Tuple.Create(start,end);subscriptionStatus[feed.Id]="Refreshing...";InvalidateWidgets();
   string url=feed.Url;var copy=new CalendarSubscription{Id=feed.Id,Name=feed.Name,Argb=feed.Argb,Url=url};
   try{
    var result=await Task.Run(()=>SubscriptionCalendar.Parse(SubscriptionDownload.Fetch(url),copy,start,end));
-   if(IsDisposed||Disposing||!subscriptions.Contains(feed)||feed.Url!=url)return;
+   if(WidgetContext.Current==null||!subscriptions.Contains(feed)||feed.Url!=url)return;
    var old=feed.Snapshot;feed.Snapshot=result;
    try{SubscriptionStore.Save(subscriptionDir,subscriptions);subscriptionStatus[feed.Id]="Synced | "+result.LastSync.ToString("MMM d, h:mm tt");}
    catch{feed.Snapshot=old;subscriptionStatus[feed.Id]="Refresh failed | cache could not be saved";}
   }catch{
-   if(!IsDisposed&&!Disposing&&subscriptions.Contains(feed))subscriptionStatus[feed.Id]=feed.Snapshot==null?"Refresh failed | check calendar link":"Offline | "+feed.Snapshot.LastSync.ToString("MMM d, h:mm tt");
+   if(WidgetContext.Current!=null&&subscriptions.Contains(feed))subscriptionStatus[feed.Id]=feed.Snapshot==null?"Refresh failed | check calendar link":"Offline | "+feed.Snapshot.LastSync.ToString("MMM d, h:mm tt");
   }finally{
-   subscriptionBusy.Remove(feed.Id);if(!IsDisposed&&!Disposing&&subscriptions.Contains(feed)){subscriptionNext[feed.Id]=DateTime.Now.AddMinutes(5);Invalidate();}
+   subscriptionBusy.Remove(feed.Id);if(WidgetContext.Current!=null&&subscriptions.Contains(feed)){subscriptionNext[feed.Id]=DateTime.Now.AddMinutes(5);InvalidateWidgets();}
   }
  }
  void RefreshSubscription(CalendarSubscription feed){
-  var start=new DateTime(selected.Year,selected.Month,1).AddMonths(-1);RefreshSubscription(feed,start,start.AddMonths(4));
+  var range=WidgetContext.Current.Horizon();RefreshSubscription(feed,range.Item1,range.Item2);
  }
  void AddSubscription(IWin32Window owner){
   if(subscriptions.Count>=SubscriptionStore.MaxFeeds){MessageBox.Show(owner,"Tempo supports up to eight subscriptions.","Tempo");return;}

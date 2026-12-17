@@ -1,7 +1,7 @@
 # Tempo — current project context
 
 ## Current checkpoint — 2026-12-16 Central
-Source version, latest stable release and owner-tested installed version: **0.4.1**. 0.4.1 release cycle closed; 0.5.0 approved cycle active; no candidate yet. Owner previously reported all installed acceptance checks passed and explicitly approved publication. Current approved milestone: 0.5.0 multiple widgets; see [approved scope](docs/scope/0.5.0.md). See [ROADMAP.md](ROADMAP.md), [STATUS.json](STATUS.json) and [issue #1](https://github.com/Useful-Quiet/Tempo/issues/1).
+Source version: **0.5.0** candidate request; latest stable release and owner-tested installed version: **0.4.1**. 0.4.1 release cycle closed; 0.5.0 approved cycle active; candidate CI pending. Owner previously reported all installed acceptance checks passed and explicitly approved publication. Current approved milestone: 0.5.0 multiple widgets; see [approved scope](docs/scope/0.5.0.md). See [ROADMAP.md](ROADMAP.md), [STATUS.json](STATUS.json) and [issue #1](https://github.com/Useful-Quiet/Tempo/issues/1).
 
 0.4.1 adds per-monitor DPI awareness (v2 where available), logical widget rendering/hit testing, scaled resize handles and dialogs, monitor-relative position/size recovery and legacy settings support. Dialogs may scale down to fit the work area; recovery prioritizes reachable bounds rather than automatically returning to a disconnected monitor. Existing desktop/floating behavior, calendar data and updater security are retained. Actual Windows visual/interaction testing was owner-reported; hosted checks do not establish interactive behavior.
 
@@ -18,5 +18,8 @@ Source version, latest stable release and owner-tested installed version: **0.4.
 - Solid Classic/Earth palettes, light/dark/system theme, custom headers, optional subtle animations. Glass is dormant until shared rendering is validated and explicitly approved. Preserve upstream attribution, settings and calendar data.
 - Release-request pushes candidate-only CI; explicit publish-request.json publishes accepted exact artifact without rebuilding. Guarded reservation after required checks and upload at unchanged main HEAD; tag is immutable. Owner installed acceptance required. Never combine build and publication triggers, weaken updater checks, or build for documentation alone. Refer to shared RELEASE.md/PROMOTION.md.
 
+## 0.5.0 implementation
+One process and single tray context manage independent named window profiles, encrypted DPAPI widget settings and per-widget visibility; global colors, credentials, provider configuration and calendar caches remain shared. Shared refresh coordinator combines each widget's date horizon and avoids redundant overlapping requests; existing provider/parser limits apply to widely separated views. Legacy settings.txt remains unchanged after first import. Up to twelve widgets; hidden state persists. Added synthetic widget storage, migration, isolation and range checks to the existing desktop regression gate. Local shell unavailable; no local Windows compilation or interactive checks claimed.
+
 ## Next action
-Implement the [approved 0.5.0 scope and acceptance criteria](docs/scope/0.5.0.md) (owner approved 2026-12-16 Central); preserve existing settings, providers, updater and release gates. No candidate yet. Configurable layouts (#2) remain proposed.
+Verify CI and test the [approved 0.5.0 scope and acceptance criteria](docs/scope/0.5.0.md) (owner approved 2026-12-16 Central); preserve existing settings, providers, updater and release gates. Candidate request prepared; wait for Windows CI and owner acceptance. Configurable layouts (#2) remain proposed.

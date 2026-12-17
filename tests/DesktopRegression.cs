@@ -1,5 +1,7 @@
 using System;
 using System.Drawing;
+using System.IO;
+using System.Collections.Generic;
 
 // Deterministic placement decisions only: interactive Explorer/Win+D is an
 // installed-app acceptance gate, not something the hosted runner can prove.
@@ -56,6 +58,41 @@ static class DesktopRegression {
   Check(DpiSupport.Restore(new Rectangle(1800,700,360,560),primaryArea,new Rectangle(0,0,1280,720),96,96,true)==new Rectangle(920,160,360,560),"resolution reduction");
   Check(DpiSupport.DialogDpi(new Size(388,660),new Rectangle(0,0,1920,1040),192)==151,"tall dialog fits work area");
   Check(DpiSupport.DialogDpi(new Size(388,660),new Rectangle(0,0,3840,2120),192)==192,"full dpi when room available");
-  Console.WriteLine("Passed "+count+" desktop placement and DPI regression checks.");
+  WidgetChecks();
+  Console.WriteLine("Passed "+count+" desktop placement, DPI and widget regression checks.");
+ }
+ static void WidgetChecks(){
+  string dir=Path.Combine(Path.GetTempPath(),"Tempo-Widgets-"+Guid.NewGuid().ToString("N"));
+  Directory.CreateDirectory(dir);
+  try{
+   string legacy=Path.Combine(dir,"settings.txt");
+   File.WriteAllLines(legacy,new[]{"x=-1200","w=420","theme=Dark","placement=floating","view=Week"});
+   var list=WidgetStore.Read(dir);
+   Check(list.Count==1&&list[0].Settings["x"]=="-1200"&&list[0].Settings["view"]=="Week","legacy settings import");
+   var first=list[0];var second=WidgetStore.Create("Work");
+   Check(first.Id!=second.Id&&first.Settings!=second.Settings&&first.Visibility!=second.Visibility,"distinct widget identities and data");
+   first.Visibility["synthetic:work"]=false;second.Visibility["synthetic:work"]=true;
+   Check(!first.Visible("synthetic:work",true)&&second.Visible("synthetic:work",false),"independent calendar selection");
+   Check(!second.Visible("legacy-hidden",false)&&second.Visible("legacy-visible",true),"legacy visibility fallback");
+   first.Hidden=true;second.Settings["theme"]="Light";second.Settings["x"]="100";
+   list.Add(second);WidgetStore.Save(dir,list);
+   var bytes=File.ReadAllBytes(Path.Combine(dir,"widgets.dat"));
+   Check(!System.Text.Encoding.UTF8.GetString(bytes).Contains("synthetic:work"),"widget identifiers not plaintext");
+   var loaded=WidgetStore.Read(dir);
+   Check(loaded.Count==2&&loaded[0].Id==first.Id&&loaded[1].Id==second.Id,"stable IDs across restart");
+   Check(loaded[0].Hidden&&!loaded[1].Hidden&&loaded[0].Settings["theme"]=="Dark"&&loaded[1].Settings["theme"]=="Light","independent hidden state and theme");
+   Check(!loaded[0].Visible("synthetic:work",true)&&loaded[1].Visible("synthetic:work",false),"independent filter persistence");
+   loaded.RemoveAt(0);WidgetStore.Save(dir,loaded);
+   Check(WidgetStore.Read(dir).Count==1&&WidgetStore.Read(dir)[0].Id==second.Id,"remove only selected widget");
+   loaded.Clear();WidgetStore.Save(dir,loaded);Check(WidgetStore.Read(dir).Count==0,"empty collection persists without remigration");
+   Check(File.ReadAllLines(legacy)[0]=="x=-1200","legacy file preserved");
+   var range=WidgetStore.Horizon(new[]{new DateTime(2026,1,23),new DateTime(2026,3,1)});
+   Check(range.Item1==new DateTime(2025,12,1)&&range.Item2==new DateTime(2026,6,1),"combined widget calendar horizon");
+   Check(WidgetStore.Covers(range.Item1,range.Item2,WidgetStore.Horizon(new[]{new DateTime(2026,2,1)})),"reuse covering shared request");
+   Check(!WidgetStore.Covers(range.Item1,range.Item2,WidgetStore.Horizon(new[]{new DateTime(2026,8,1)})),"new horizon needs refresh");
+   string path=Path.Combine(dir,"widgets.dat");File.WriteAllText(path,"bad");
+   bool rejected=false;try{WidgetStore.Read(dir);}catch{rejected=true;}Check(rejected&&File.ReadAllText(path)=="bad","corrupt widget storage fails closed");
+   var dupe=new List<WidgetProfile>{first,first};rejected=false;try{WidgetStore.Validate(dupe);}catch{rejected=true;}Check(rejected,"duplicate identity rejected");
+  }finally{Directory.Delete(dir,true);}
  }
 }

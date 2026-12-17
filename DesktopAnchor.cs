@@ -95,6 +95,8 @@ internal sealed class DesktopAnchor {
   // The widget stays beneath ordinary windows and above the desktop itself.
   IntPtr previous=GetWindow(host,GW_HWNDPREV);
   if(previous==widget)return true;
+  // Avoid rotating widgets already in the contiguous desktop widget band.
+  if(WidgetContext.Current!=null){IntPtr peer=previous;while(peer!=IntPtr.Zero&&WidgetContext.Current.DesktopWindow(peer)){if(peer==widget)return true;peer=GetWindow(peer,GW_HWNDPREV);}}
   if(previous!=IntPtr.Zero&&!IsWindow(previous))return false;
   bool topmost=previous!=IntPtr.Zero&&(GetWindowLong(previous,GWL_EXSTYLE)&WS_EX_TOPMOST)!=0;
   return SetWindowPos(widget,DesktopPlacement.InsertAfter(previous,topmost),0,0,0,0,PlaceFlags);
@@ -131,9 +133,10 @@ partial class Tempo {
   desktopStatus=value?"Waiting for desktop":"Floating mode";
   BuildMenu();QueueSave();UpdateDesktopPlacement();Invalidate();
  }
- void HideWidget(){widgetHidden=true;Hide();}
- void RevealWidget(){
-  widgetHidden=false;
+ internal void HideWidget(){CaptureWidgetBounds();widgetHidden=true;Profile.Hidden=true;Hide();SavePrefs();}
+ internal void RestoreHidden(){widgetHidden=true;Hide();}
+ internal void RevealWidget(){
+  widgetHidden=false;Profile.Hidden=false;SavePrefs();
   if(WindowState==FormWindowState.Minimized)WindowState=FormWindowState.Normal;
   Show();Activate();
   // Tray reveal is intentional; let the user interact before re-anchoring.

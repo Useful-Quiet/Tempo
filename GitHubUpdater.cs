@@ -98,7 +98,13 @@ static class GitHubUpdater
         if(await Task.WhenAny(task,Task.Delay(20000))!=task){client.CancelAsync();throw new IOException("GitHub did not respond within 20 seconds. Try again later.");}
         return await task;
     }
+    static bool checking;
     public static async Task CheckAsync(IWin32Window owner)
+    {
+        if(checking){MessageBox.Show(owner,"An update check is already running.","Tempo");return;}
+        checking=true;try{await CheckCoreAsync(owner);}finally{checking=false;}
+    }
+    static async Task CheckCoreAsync(IWin32Window owner)
     {
         if(!Installer.IsInstalled){MessageBox.Show(owner,"Install Tempo first to use in-place updates.","Tempo");return;}
         try
