@@ -2,13 +2,20 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2026-12-16",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "developing",
+  "active_version": "0.6.0",
   "installed_version": "0.5.0",
   "installed_evidence": "Owner reported all installed acceptance checks passed, accepted brief shell-recovery flash as a known cosmetic limitation and explicitly approved publication on 2026-12-16 Central.",
-  "objective": "Agree scope for proposed 0.6.0 configurable widget layouts",
-  "next_action": "Owner review proposed per-widget layout and density options and acceptance criteria for 0.6.0 (#2)",
-  "owner_action": "Approve or revise proposed 0.6.0 scope and acceptance criteria",
+  "objective": "Implement approved configurable widget layouts",
+  "next_action": "Implement, review, and build exact candidate",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.6.0",
+    "summary": "Per-widget stacked/side-by-side/automatic Month + agenda layout, standard/compact agenda density, responsive sizing and backward compatibility; versioned artifacts",
+    "scope_ref": "docs/scope/0.6.0.md",
+    "acceptance_ref": "docs/scope/0.6.0.md",
+    "approval_evidence": "Owner explicitly approved proposed scope and acceptance criteria on 2026-12-16 Central."
+  }
 }
