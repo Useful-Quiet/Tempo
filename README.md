@@ -1,5 +1,5 @@
 # Tempo — Windows desktop calendar
-Useful Quiet Windows 11 development-preview widget with read-only iCloud CalDAV synchronization and HTTPS iCalendar subscriptions. Currently a floating WinForms tool window, not a native desktop-layer widget.
+Useful Quiet Windows 11 development-preview widget with read-only iCloud CalDAV synchronization and HTTPS iCalendar subscriptions. Desktop mode anchors the independent WinForms tool window in the Windows shell z-order; floating mode remains available.
 
 ## Install and update
 Download a versioned ZIP from [GitHub Releases](https://github.com/Useful-Quiet/Tempo/releases), extract and run Tempo.exe for per-user installation. Check for updates in Tempo for subsequent releases. Updater verifies package size, GitHub SHA-256 digest and executable assembly version. Unsigned development previews may produce Windows trust warnings.
@@ -9,7 +9,8 @@ Download a versioned ZIP from [GitHub Releases](https://github.com/Useful-Quiet/
 - Apple Account and app-specific password; shared calendar discovery and server-expanded recurrence.
 - Calendar visibility, color overrides/reset, manual and automatic sync (1/5/15/30 minutes), last-sync status and encrypted offline cache.
 - Solid Classic/Earth palettes, system/light/dark themes, corner options, optional animations, position/size lock, tray and startup controls.
-- Send behind windows lowers the floating window. Native desktop anchoring, multiple instances and event editing are not implemented. Acrylic is intentionally disabled.
+- Desktop mode places Tempo just above the verified Explorer desktop icon host and below ordinary windows; it retries after shell restart and restores shell-hidden/minimized widgets only when the desktop is foreground. Floating mode preserves ordinary window behavior. Switch modes under Settings > Widget or tray > Placement. Hide widget is intentional until Show Tempo or tray double-click. Placement and normal bounds persist. Multiple instances, full per-monitor DPI and event editing are not implemented. Acrylic is intentionally disabled.
+- Desktop mode uses shell-aware top-level z-order rather than cross-process SetParent; it never changes Explorer or other windows. If the host is unavailable or placement fails, Tempo stays independent. Win+D and Explorer recovery depend on the shell implementation and must be tested on supported Windows versions.
 
 ## Calendar subscriptions (Outlook / Microsoft 365 and other ICS feeds)
 In Outlook on the web, open Settings > Calendar > Shared calendars > Publish a calendar, if your organization allows external publishing. Choose only the permitted detail level, publish, and copy the **ICS** link (not the HTML link). Anyone with the link may be able to read the shared calendar. Keep it private; do not publish work data against policy.

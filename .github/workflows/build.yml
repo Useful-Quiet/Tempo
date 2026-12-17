@@ -29,6 +29,9 @@ jobs:
       - name: Calendar subscription regression checks
         shell: powershell
         run: .\test-subscriptions.ps1
+      - name: Desktop placement regression checks
+        shell: powershell
+        run: .\test-desktop.ps1
       - name: Verify executable and package
         id: package
         shell: powershell
