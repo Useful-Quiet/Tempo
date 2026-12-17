@@ -2,13 +2,20 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2026-12-16",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "developing",
+  "active_version": "0.5.0",
   "installed_version": "0.4.1",
   "installed_evidence": "Owner reported all installed acceptance checks passed and approved publication on 2026-12-16 Central.",
-  "objective": "Agree scope for proposed 0.5.0 multiple independent widgets",
-  "next_action": "Review issue #1 and propose narrow scope and acceptance criteria in a new release-cycle chat",
-  "owner_action": "Approve next release scope",
+  "objective": "Multiple independently named, configured and positioned widgets with per-widget calendar selection and existing views; one tray, shared iCloud/ICS connections, sync and encrypted cache; retain startup/updater and migrate existing widget configuration.",
+  "next_action": "Implement approved scope and regression tests, then prepare candidate",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.5.0",
+    "summary": "Multiple independently named, configured and positioned widgets with per-widget calendar selection and existing views; one tray, shared iCloud/ICS connections, sync and encrypted cache; retain startup/updater and migrate existing widget configuration.",
+    "scope_ref": "docs/scope/0.5.0.md",
+    "acceptance_ref": "docs/scope/0.5.0.md#acceptance-criteria",
+    "approval_evidence": "Owner explicitly approved proposed 0.5.0 scope and acceptance criteria on 2026-12-16 Central."
+  }
 }

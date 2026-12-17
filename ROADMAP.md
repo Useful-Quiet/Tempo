@@ -3,14 +3,13 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-None.
+**0.5.0 — Multiple independent widgets** ([#1](https://github.com/Useful-Quiet/Tempo/issues/1)); [scope and acceptance criteria](docs/scope/0.5.0.md), explicitly owner-approved 2026-12-16 Central.
 
 ## Up next
 None approved.
 
 ## Planned
-1. **0.5.0 — Multiple independent widgets** ([#1](https://github.com/Useful-Quiet/Tempo/issues/1)). Independent widget placement/settings, shared calendar access, preserve existing data/startup/updater. Obtain scope and acceptance criteria first.
-2. **0.6.0 — Configurable widget layouts** ([#2](https://github.com/Useful-Quiet/Tempo/issues/2)).
+1. **0.6.0 — Configurable widget layouts** ([#2](https://github.com/Useful-Quiet/Tempo/issues/2)).
 ## Backlog
 - Calendar/provider refinements as needed; explicitly authorized event editing only, shared acrylic after rendering validation, and stable 1.0 after validation. Microsoft 365 authenticated access deferred unless needed and permitted; no work calendar write access planned.
 

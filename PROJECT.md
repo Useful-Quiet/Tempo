@@ -1,7 +1,7 @@
 # Tempo — current project context
 
 ## Current checkpoint — 2026-12-16 Central
-Source version, latest stable release and owner-tested installed version: **0.4.1**. Release cycle closed; no active candidate. Owner reported all installed acceptance checks passed and explicitly approved publication. Next proposed milestone: 0.5.0 multiple widgets; scope not yet approved. See [ROADMAP.md](ROADMAP.md), [STATUS.json](STATUS.json) and [issue #1](https://github.com/Useful-Quiet/Tempo/issues/1).
+Source version, latest stable release and owner-tested installed version: **0.4.1**. 0.4.1 release cycle closed; 0.5.0 approved cycle active; no candidate yet. Owner previously reported all installed acceptance checks passed and explicitly approved publication. Current approved milestone: 0.5.0 multiple widgets; see [approved scope](docs/scope/0.5.0.md). See [ROADMAP.md](ROADMAP.md), [STATUS.json](STATUS.json) and [issue #1](https://github.com/Useful-Quiet/Tempo/issues/1).
 
 0.4.1 adds per-monitor DPI awareness (v2 where available), logical widget rendering/hit testing, scaled resize handles and dialogs, monitor-relative position/size recovery and legacy settings support. Dialogs may scale down to fit the work area; recovery prioritizes reachable bounds rather than automatically returning to a disconnected monitor. Existing desktop/floating behavior, calendar data and updater security are retained. Actual Windows visual/interaction testing was owner-reported; hosted checks do not establish interactive behavior.
 
@@ -19,4 +19,4 @@ Source version, latest stable release and owner-tested installed version: **0.4.
 - Release-request pushes candidate-only CI; explicit publish-request.json publishes accepted exact artifact without rebuilding. Guarded reservation after required checks and upload at unchanged main HEAD; tag is immutable. Owner installed acceptance required. Never combine build and publication triggers, weaken updater checks, or build for documentation alone. Refer to shared RELEASE.md/PROMOTION.md.
 
 ## Next action
-Review and approve a narrow 0.5.0 multiple-widget scope before implementation; issue #1 tracks independent per-widget settings/layout, shared calendar access and safe migration of existing single-widget data without breaking startup/updater behavior. Configurable layouts (#2) and regression coverage (#3) remain proposed. Read shared/local AGENTS.md, STATUS.json, relevant roadmap/issues and standards at the beginning of the next meaningful release cycle. No 0.5.0 build or scope approval yet.
+Implement the [approved 0.5.0 scope and acceptance criteria](docs/scope/0.5.0.md) (owner approved 2026-12-16 Central); preserve existing settings, providers, updater and release gates. No candidate yet. Configurable layouts (#2) remain proposed.
