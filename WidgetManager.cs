@@ -99,7 +99,7 @@ internal sealed class WidgetContext : ApplicationContext {
  }
  internal void AddWidget(){
   if(profiles.Count>=WidgetStore.MaxWidgets){MessageBox.Show("Tempo supports up to twelve widgets.","Tempo");return;}
-  int n=2;while(profiles.Any(p=>String.Equals(p.Name,"Tempo "+n,StringComparison.OrdinalIgnoreCase)))n++;
+  int n=2;while(profiles.Any(profile=>String.Equals(profile.Name,"Tempo "+n,StringComparison.OrdinalIgnoreCase)))n++;
   var p=WidgetStore.Create(profiles.Count==0?"Tempo":"Tempo "+n);
   // Offset new widgets within the current monitor work area.
   var area=Screen.PrimaryScreen.WorkingArea;int dpi=DpiSupport.MonitorDpi(Screen.PrimaryScreen);
