@@ -1,6 +1,9 @@
 # Changelog
 Source milestones with separate owner acceptance and CI evidence.
 
+## 0.4.1
+Per-monitor DPI awareness, scaled widget painting, hit testing and resize handles; dialogs/settings adapt to monitor scale and available work area. Monitor-aware persisted bounds, recovery after topology or resolution changes, legacy settings retained. Expanded deterministic desktop/DPI checks. Candidate build and owner acceptance pending; no publication yet.
+
 ## 0.4.0
 Desktop mode with verified shell icon-host z-order anchoring, best-effort Show desktop restoration and Explorer rediscovery without cross-process SetParent. Explicit floating fallback, persisted placement and normal bounds; intentional hide, modal and active-window safeguards. Calendar functionality unchanged. Add desktop placement regression checks and require them for promotion. [Candidate run 49966509033](https://github.com/Useful-Quiet/Tempo/actions/runs/49966509033) succeeded: Windows compilation, 11 infrastructure, 37 updater, 57 subscription, 27 desktop checks (132 total), verified ZIP/upload and guarded tag reservation. v0.4.0 points to 9bd17277910a1fb733c4e57af277ad89ee1f5d1e; artifact 17076596594, inner SHA-256 4e9052f64bf35b9302c77729957c6132397f556fbc96c4d9847e71e92bdc38f3. Owner reported all installed acceptance checks passed and explicitly approved publication. Published exact accepted package via [promotion run 49967899402](https://github.com/Useful-Quiet/Tempo/actions/runs/49967899402), successful without rebuild. Latest stable release 485790697, asset 893787047, 68012-byte ZIP with matching accepted SHA-256; exact lightweight tag independently verified.
 

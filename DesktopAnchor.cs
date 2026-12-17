@@ -117,13 +117,13 @@ partial class Tempo {
  }
  void StartDesktopPlacement(){
   desktopTimer.Interval=1000;
-  desktopTimer.Tick+=(s,e)=>UpdateDesktopPlacement();
+  desktopTimer.Tick+=(s,e)=>{RecoverDisplay();UpdateDesktopPlacement();};
   desktopApplyPending=desktopMode;
   UpdateDesktopPlacement();
   desktopTimer.Start();
  }
  void CaptureWidgetBounds(){
-  if(ready)lastWidgetBounds=DesktopPlacement.RememberBounds(lastWidgetBounds,Bounds,WindowState==FormWindowState.Normal&&!widgetHidden);
+  if(ready&&!changingDisplay&&(movingWidget||displaySignature==DisplaySignature())&&WindowState==FormWindowState.Normal&&!widgetHidden){lastWidgetBounds=DesktopPlacement.RememberBounds(lastWidgetBounds,Bounds,true);RememberDisplay(Screen.FromRectangle(lastWidgetBounds));}
  }
  void SetDesktopMode(bool value){
   if(desktopMode==value)return;

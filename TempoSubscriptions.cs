@@ -109,16 +109,16 @@ partial class Tempo {
    var statusLabels=new Dictionary<string,Label>();
    Action rebuild=null;rebuild=()=>{
     foreach(Control control in list.Controls.Cast<Control>().ToArray())control.Dispose();list.Controls.Clear();statusLabels.Clear();
-    if(subscriptionsUnavailable){list.Controls.Add(new Label{Text="Subscription storage unavailable.\nExisting data has been preserved.",ForeColor=fg,BackColor=panel,AutoSize=true});return;}
-    if(subscriptions.Count==0){list.Controls.Add(new Label{Text="No subscriptions yet.",ForeColor=dim,BackColor=panel,AutoSize=true});return;}
+    if(subscriptionsUnavailable){var empty=new Label{Text="Subscription storage unavailable.\nExisting data has been preserved.",ForeColor=fg,BackColor=panel,AutoSize=true,Font=normal};dialog.ScaleNew(empty);list.Controls.Add(empty);return;}
+    if(subscriptions.Count==0){var empty=new Label{Text="No subscriptions yet.",ForeColor=dim,BackColor=panel,AutoSize=true,Font=normal};dialog.ScaleNew(empty);list.Controls.Add(empty);return;}
     foreach(var feed in subscriptions){
-     var row=new Panel{Width=376,Height=86,BackColor=card,Margin=new Padding(0,0,0,6)};
+     var row=new Panel{Width=376,Height=86,BackColor=card,Font=normal,Margin=new Padding(0,0,0,6)};
      var name=new Label{Text=feed.Name,Bounds=new Rectangle(10,6,350,22),AutoEllipsis=true,ForeColor=fg,BackColor=card};
      var state=new Label{Text=GetSubscriptionStatus(feed),Bounds=new Rectangle(10,30,350,20),AutoEllipsis=true,ForeColor=dim,BackColor=card};statusLabels[feed.Id]=state;
      var rename=dialog.MakeButton("Rename",10,54,108,26,line);var refresh=dialog.MakeButton("Refresh",128,54,108,26,line);var remove=dialog.MakeButton("Remove",246,54,120,26,line);rename.BackColor=refresh.BackColor=remove.BackColor=card;
      rename.Click+=(a,b)=>{RenameSubscription(dialog,feed);name.Text=feed.Name;};refresh.Click+=(a,b)=>{RefreshSubscription(feed);state.Text=GetSubscriptionStatus(feed);};
      remove.Click+=(a,b)=>{if(MessageBox.Show(dialog,"Remove this calendar link and its cached events?","Tempo",MessageBoxButtons.YesNo)==DialogResult.Yes){int i=subscriptions.IndexOf(feed);subscriptions.Remove(feed);if(SaveSubscriptions()){subscriptionNext.Remove(feed.Id);subscriptionRanges.Remove(feed.Id);subscriptionStatus.Remove(feed.Id);rebuild();}else subscriptions.Insert(i,feed);}};
-     row.Controls.AddRange(new Control[]{name,state,rename,refresh,remove});list.Controls.Add(row);
+     row.Controls.AddRange(new Control[]{name,state,rename,refresh,remove});dialog.ScaleNew(row);list.Controls.Add(row);
     }
    };
    // Rebuild only on explicit changes; timer updates status labels without disturbing keyboard focus.
