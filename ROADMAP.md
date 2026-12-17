@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-**0.5.0 — Multiple independent widgets** ([#1](https://github.com/Useful-Quiet/Tempo/issues/1)); [scope and acceptance criteria](docs/scope/0.5.0.md), explicitly owner-approved 2026-12-16 Central. Verified candidate [run 49973956123](https://github.com/Useful-Quiet/Tempo/actions/runs/49973956123); awaiting owner installed acceptance.
+**0.5.0 — Multiple independent widgets** ([#1](https://github.com/Useful-Quiet/Tempo/issues/1)); [scope and acceptance criteria](docs/scope/0.5.0.md), explicitly owner-approved 2026-12-16 Central. Verified candidate [run 49973956123](https://github.com/Useful-Quiet/Tempo/actions/runs/49973956123); owner reported installed checks passed with brief shell-recovery flash; awaiting explicit publication decision.
 
 ## Up next
 None approved.
