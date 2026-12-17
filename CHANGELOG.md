@@ -1,6 +1,9 @@
 # Changelog
 Source milestones with separate owner acceptance and CI evidence.
 
+## 0.3.0 (candidate; not published)
+Read-only HTTPS/webcal subscription links alongside iCloud, initially for published Microsoft 365/Outlook ICS calendars. Separate DPAPI-encrypted feed settings and event cache, multiple named feeds with independent status/refresh/remove, shared color and visibility, automatic five-minute refresh, last-good snapshot on failure. Bounded parser handles common recurrence, cancellations/exceptions, all-day and timezone conversion; unsupported rules/zones retain previous cache. No OAuth/writes or new credentials. Synthetic subscription regression harness added and required for promotion. Windows compilation, automated checks and installed acceptance pending.
+
 ## Repository migration — documentation/verification only
 
 - Owner transferred Tempo to [Useful-Quiet/Tempo](https://github.com/Useful-Quiet/Tempo). Coordinator verified repository ID, pre-transfer source, historical release fingerprints and tag targets unchanged; legacy lookups redirect, latest stable 0.2.5 intact, both workflows active. Canonical documentation updated. No application source/version, build request, tag, release or settings/data change associated with the documentation update. Installed updater and destination build/publication checks remain required (step 12).

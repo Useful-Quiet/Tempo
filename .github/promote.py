@@ -42,7 +42,7 @@ jobs = api(base + "/actions/runs/" + str(run_id) + "/jobs")["jobs"]
 build = next(j for j in jobs if j["name"] == "build")
 require(build["conclusion"] == "success", "Build did not succeed")
 steps = {s["name"]: s["conclusion"] for s in build["steps"]}
-for step in ("Release infrastructure checks", "Compile Tempo", "Updater regression checks", "Verify executable and package", "Verify actual candidate package", "Upload candidate"):
+for step in ("Release infrastructure checks", "Compile Tempo", "Updater regression checks", "Calendar subscription regression checks", "Verify executable and package", "Verify actual candidate package", "Upload candidate"):
     require(steps.get(step) == "success", "Required check failed: " + step)
 reservation = next(j for j in jobs if j["name"] == "reserve-tag")
 require(reservation["conclusion"] == "success" and any(s["name"] == "Reserve candidate version tag without publication" and s["conclusion"] == "success" for s in reservation["steps"]), "Reservation did not succeed")

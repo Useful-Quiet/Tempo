@@ -10,9 +10,9 @@ using System.Windows.Forms;
 public class CloudCalendar {public string Id{get;set;}public string Name{get;set;}public int Argb{get;set;}}
 public class CloudEvent {
  public DateTime Start{get;set;} public DateTime End{get;set;} public bool AllDay{get;set;}
- public string Title{get;set;} public string Calendar{get;set;} public string CalendarId{get;set;} public string Location{get;set;} public string Notes{get;set;} public int Argb{get;set;}
- internal static CloudEvent FromEntry(Entry e){return new CloudEvent{Start=e.Start,End=e.End,AllDay=e.AllDay,Title=e.Title,Calendar=e.Calendar,CalendarId=e.CalendarId,Location=e.Location,Notes=e.Notes,Argb=e.Color.ToArgb()};}
- internal Entry ToEntry(){return new Entry(Start,Title,Calendar,Color.FromArgb(Argb)){End=End,AllDay=AllDay,CalendarId=CalendarId,Location=Location,Notes=Notes};}
+ public string EventId{get;set;} public string Title{get;set;} public string Calendar{get;set;} public string CalendarId{get;set;} public string Location{get;set;} public string Notes{get;set;} public int Argb{get;set;}
+ internal static CloudEvent FromEntry(Entry e){return new CloudEvent{Start=e.Start,End=e.End,EventId=e.EventId,AllDay=e.AllDay,Title=e.Title,Calendar=e.Calendar,CalendarId=e.CalendarId,Location=e.Location,Notes=e.Notes,Argb=e.Color.ToArgb()};}
+ internal Entry ToEntry(){return new Entry(Start,Title,Calendar,Color.FromArgb(Argb)){End=End,EventId=EventId??"",AllDay=AllDay,CalendarId=CalendarId,Location=Location,Notes=Notes};}
 }
 public class CloudSnapshot {
  public List<CloudEvent> Events{get;set;} public List<CloudCalendar> Calendars{get;set;}
@@ -35,3 +35,4 @@ static class CloudStore{
  public static void SavePreferences(CloudPreferences p){Write("calendar-preferences.dat",p);}
  public static void Clear(){foreach(string n in new[]{"calendar-cache.dat","calendar-cache.dat.new","calendar-preferences.dat","calendar-preferences.dat.new"}){string path=Path.Combine(Dir,n);if(File.Exists(path))File.Delete(path);}}
 }
+

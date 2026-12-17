@@ -26,6 +26,9 @@ jobs:
       - name: Updater regression checks
         shell: powershell
         run: .\test-updater.ps1
+      - name: Calendar subscription regression checks
+        shell: powershell
+        run: .\test-subscriptions.ps1
       - name: Verify executable and package
         id: package
         shell: powershell
@@ -71,3 +74,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
         run: python3 .github/reserve-tag.py
+
