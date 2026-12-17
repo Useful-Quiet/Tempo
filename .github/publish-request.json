@@ -1,13 +1,13 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "7a00d1d67013d194341afef4ad20d5df868ac4aa",
-  "run_id": 49943488598,
-  "artifact_id": 17065522672,
-  "artifact_digest": "sha256:ec45993fef4af97d338e84f61f80d1f59ff71a9a60f0b2e248020913d86c6279",
-  "package_digest": "sha256:1dff844ec0dfefc7a0c19c30d03a533d859c64a2fa67f15e33eafa8daec72484",
-  "notes": "Tempo 0.3.0 adds read-only calendar subscriptions for published Microsoft 365/Outlook ICS and other HTTPS/webcal feeds, alongside iCloud. Add up to eight named calendars, personalize visibility and color, refresh automatically every five minutes or individually, and retain encrypted last-good cached events. Supports common recurrence, exceptions and time zones; unsupported formats retain the prior cache. No Microsoft account credentials or write access. Published links must be permitted by organizational policy and kept private. All 105 automated checks passed; owner reported all installed acceptance checks passed and approved publication."
+  "source_sha": "9bd17277910a1fb733c4e57af277ad89ee1f5d1e",
+  "run_id": 49966509033,
+  "artifact_id": 17076596594,
+  "artifact_digest": "sha256:522bd8e40e22997312c4e8a43c66afac50b3c71c655b65407247ea95b3b4a0cc",
+  "package_digest": "sha256:4e9052f64bf35b9302c77729957c6132397f556fbc96c4d9847e71e92bdc38f3",
+  "notes": "Tempo 0.4.0 introduces shell-aware desktop positioning, Show Desktop support and automatic Explorer rediscovery while retaining an independent floating window. Switch desktop/floating mode in Widget settings or tray Placement; placement and normal bounds persist. Existing calendar, privacy, sync and updater features are unchanged. Desktop integration uses z-order anchoring rather than cross-process parenting. All 132 automated checks passed; owner confirmed all installed acceptance checks and approved publication."
 }
