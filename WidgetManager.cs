@@ -64,7 +64,7 @@ internal sealed class WidgetContext : ApplicationContext {
   // Commit the legacy import before opening windows. Never overwrite unreadable storage.
   WidgetStore.Save(WidgetStore.DirectoryPath,profiles);
   Current=this;
-  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text="Tempo 0.5.0 (preview)",Visible=true,ContextMenuStrip=trayMenu};
+  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text="Tempo 0.6.0 (preview)",Visible=true,ContextMenuStrip=trayMenu};
   trayMenu.Opening+=(s,e)=>BuildTrayMenu();
   tray.DoubleClick+=(s,e)=>{if(Widgets.Count==0)AddWidget();else foreach(var widget in Widgets.ToArray())widget.RevealWidget();};
   foreach(var p in profiles)Widgets.Add(new Tempo(p));
@@ -120,3 +120,30 @@ internal sealed class WidgetContext : ApplicationContext {
   base.Dispose(disposing);
  }
 }
+
+ // All layout decisions use 96-DPI logical coordinates, never persisted pixels.
+ internal sealed class WidgetLayout {
+  internal Rectangle Month,Agenda;
+  internal static string Arrangement(string value){return value=="Side-by-side"||value=="Automatic"?value:"Stacked";}
+  internal static string Density(string value){return value=="Compact"?"Compact":"Standard";}
+  internal static int EventRow(string density){return Density(density)=="Compact"?35:43;}
+  internal static int DayRow(string density){return Density(density)=="Compact"?20:23;}
+  internal static Rectangle ClipHit(Rectangle row,Rectangle viewport){return Rectangle.Intersect(row,viewport);}
+  internal static WidgetLayout Calculate(string view,string arrangement,int width,int height){
+   var result=new WidgetLayout();int w=Math.Max(0,width-24),h=Math.Max(0,height-81);
+   if(w==0||h==0)return result;
+   var body=new Rectangle(12,51,w,h);
+   if(view=="Month"){result.Month=new Rectangle(body.X,body.Y,body.Width,Math.Min(h,Math.Max(230,height-90)));return result;}
+   if(view!="Month + agenda"){result.Agenda=body;return result;}
+   string mode=Arrangement(arrangement);
+   bool side=mode!="Stacked"&&w>=616&&h>=205&&(mode=="Side-by-side"||width>=height);
+   if(side){int left=(w-12)/2;result.Month=new Rectangle(body.X,body.Y,left,h);result.Agenda=new Rectangle(body.X+left+12,body.Y,w-left-12,h);}
+   else{
+    int cal=Math.Min(Math.Min(260,Math.Max(205,(height-110)/2)),Math.Max(0,h-12-68));
+    if(cal<125){cal=Math.Min(h,Math.Max(0,(h-12)/2));}
+    result.Month=new Rectangle(body.X,body.Y,w,cal);
+    int offset=Math.Min(h,cal+12);result.Agenda=new Rectangle(body.X,body.Y+offset,w,h-offset);
+   }
+   return result;
+  }
+ }

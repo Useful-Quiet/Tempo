@@ -30,3 +30,10 @@ def source_tag(base, version, sha):
     ref = api(base + "/git/ref/tags/v" + version)
     require(ref["ref"] == "refs/tags/v" + version and ref["object"]["type"] == "commit" and ref["object"]["sha"] == sha, "Tag must directly match accepted source")
 
+
+def candidate_package_name(version):
+    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Invalid candidate version")
+    return "Tempo-" + version + "-release-package"
+
+def require_package_artifact_name(artifact, version):
+    require(artifact["name"] == candidate_package_name(version), "Artifact name/version mismatch")

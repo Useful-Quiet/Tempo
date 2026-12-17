@@ -59,7 +59,34 @@ static class DesktopRegression {
   Check(DpiSupport.DialogDpi(new Size(388,660),new Rectangle(0,0,1920,1040),192)==151,"tall dialog fits work area");
   Check(DpiSupport.DialogDpi(new Size(388,660),new Rectangle(0,0,3840,2120),192)==192,"full dpi when room available");
   WidgetChecks();
+  LayoutChecks();
   Console.WriteLine("Passed "+count+" desktop placement, DPI and widget regression checks.");
+ }
+ static void LayoutChecks(){
+  Check(WidgetLayout.Arrangement(null)=="Stacked"&&WidgetLayout.Arrangement("invalid")=="Stacked","legacy arrangement defaults");
+  Check(WidgetLayout.Density(null)=="Standard"&&WidgetLayout.Density("invalid")=="Standard","legacy density defaults");
+  Check(WidgetLayout.EventRow("Compact")<WidgetLayout.EventRow("Standard")&&WidgetLayout.DayRow("Compact")<WidgetLayout.DayRow("Standard"),"compact spacing");
+  var legacy=WidgetLayout.Calculate("Month + agenda","Stacked",360,560);
+  Check(legacy.Month==new Rectangle(12,51,336,225)&&legacy.Agenda.Top==288,"preserve normal stacked geometry");
+  var wide=WidgetLayout.Calculate("Month + agenda","Side-by-side",800,560);
+  Check(wide.Month.Top==wide.Agenda.Top&&wide.Month.Right+12==wide.Agenda.Left,"side by side gutter");
+  Check(WidgetLayout.Calculate("Month + agenda","Side-by-side",639,560).Agenda.Top>51,"narrow fallback");
+  Check(WidgetLayout.Calculate("Month + agenda","Automatic",800,560).Agenda.Top==51,"wide automatic");
+  Check(WidgetLayout.Calculate("Month + agenda","Automatic",800,950).Agenda.Top>51,"portrait automatic");
+  Check(WidgetLayout.Calculate("Month + agenda","Stacked",800,560).Agenda.Top>51,"explicit stack remains stacked");
+  Check(WidgetLayout.Calculate("Month","Side-by-side",800,560).Agenda.IsEmpty,"month only");
+  Check(WidgetLayout.Calculate("Agenda","Side-by-side",800,560).Month.IsEmpty&&WidgetLayout.Calculate("Week","Automatic",800,560).Month.IsEmpty,"agenda and week only");
+  foreach(int w in new[]{200,320,360,639,640,800,1600})foreach(int h in new[]{150,300,420,560,950})foreach(string mode in new[]{"Stacked","Side-by-side","Automatic"}){
+   var l=WidgetLayout.Calculate("Month + agenda",mode,w,h);
+   var body=new Rectangle(12,51,w-24,h-81);
+   if(!body.Contains(l.Month)||!body.Contains(l.Agenda)||l.Month.IntersectsWith(l.Agenda))throw new Exception("layout overlap or outside viewport");
+  }
+  Check(true,"105 responsive combinations bounded and non-overlapping");
+  int logical=DpiSupport.Scale(1200,144,96);
+  Check(WidgetLayout.Calculate("Month + agenda","Automatic",logical,DpiSupport.Scale(840,144,96)).Month==wide.Month,"mixed DPI uses logical bounds");
+  var viewport=new Rectangle(400,100,300,160);
+  Check(WidgetLayout.ClipHit(new Rectangle(401,85,298,39),viewport)==new Rectangle(401,100,298,24),"partially visible row clipped");
+  Check(WidgetLayout.ClipHit(new Rectangle(20,100,300,39),viewport).IsEmpty,"no hit outside agenda pane");
  }
  static void WidgetChecks(){
   string dir=Path.Combine(Path.GetTempPath(),"Tempo-Widgets-"+Guid.NewGuid().ToString("N"));
@@ -74,7 +101,7 @@ static class DesktopRegression {
    first.Visibility["synthetic:work"]=false;second.Visibility["synthetic:work"]=true;
    Check(!first.Visible("synthetic:work",true)&&second.Visible("synthetic:work",false),"independent calendar selection");
    Check(!second.Visible("legacy-hidden",false)&&second.Visible("legacy-visible",true),"legacy visibility fallback");
-   first.Hidden=true;second.Settings["theme"]="Light";second.Settings["x"]="100";
+   first.Hidden=true; first.Settings["arrangement"]="Side-by-side";first.Settings["density"]="Compact";second.Settings["arrangement"]="Automatic";second.Settings["density"]="Standard";second.Settings["theme"]="Light";second.Settings["x"]="100";
    list.Add(second);WidgetStore.Save(dir,list);
    var bytes=File.ReadAllBytes(Path.Combine(dir,"widgets.dat"));
    Check(!System.Text.Encoding.UTF8.GetString(bytes).Contains("synthetic:work"),"widget identifiers not plaintext");
@@ -82,6 +109,7 @@ static class DesktopRegression {
    Check(loaded.Count==2&&loaded[0].Id==first.Id&&loaded[1].Id==second.Id,"stable IDs across restart");
    Check(loaded[0].Hidden&&!loaded[1].Hidden&&loaded[0].Settings["theme"]=="Dark"&&loaded[1].Settings["theme"]=="Light","independent hidden state and theme");
    Check(!loaded[0].Visible("synthetic:work",true)&&loaded[1].Visible("synthetic:work",false),"independent filter persistence");
+   Check(loaded[0].Settings["arrangement"]=="Side-by-side"&&loaded[1].Settings["arrangement"]=="Automatic"&&loaded[0].Settings["density"]=="Compact"&&loaded[1].Settings["density"]=="Standard","independent layout preferences persist");
    loaded.RemoveAt(0);WidgetStore.Save(dir,loaded);
    Check(WidgetStore.Read(dir).Count==1&&WidgetStore.Read(dir)[0].Id==second.Id,"remove only selected widget");
    loaded.Clear();WidgetStore.Save(dir,loaded);Check(WidgetStore.Read(dir).Count==0,"empty collection persists without remigration");

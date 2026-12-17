@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import zipfile
+from release_common import require_package_artifact_name
 
 def gh(*args):
     return subprocess.check_output(["gh", *args])
@@ -47,7 +48,8 @@ for step in ("Release infrastructure checks", "Compile Tempo", "Updater regressi
 reservation = next(j for j in jobs if j["name"] == "reserve-tag")
 require(reservation["conclusion"] == "success" and any(s["name"] == "Reserve candidate version tag without publication" and s["conclusion"] == "success" for s in reservation["steps"]), "Reservation did not succeed")
 artifact = api(base + "/actions/artifacts/" + str(artifact_id))
-require(artifact["name"] == "Tempo-release-package" and not artifact["expired"] and artifact["workflow_run"]["id"] == run_id and artifact["workflow_run"]["head_sha"] == sha and artifact["digest"] == digest, "Artifact metadata mismatch")
+require_package_artifact_name(artifact, version)
+require(not artifact["expired"] and artifact["workflow_run"]["id"] == run_id and artifact["workflow_run"]["head_sha"] == sha and artifact["digest"] == digest, "Artifact metadata mismatch")
 tag = "v" + version
 # Fail closed on all lookup errors except an explicit HTTP 404.
 existing = subprocess.run(["gh", "api", "--include", base + "/releases/tags/" + tag], capture_output=True, text=True)

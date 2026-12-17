@@ -61,5 +61,15 @@ class Checks(unittest.TestCase):
             with self.assertRaises(RuntimeError): r.reserve("repos/test","0.2.6",SHA)
             post.assert_not_called()
 
+    def test_versioned_candidate_name(self):
+        self.assertEqual(c.candidate_package_name("0.6.0"), "Tempo-0.6.0-release-package")
+        c.require_package_artifact_name({"name":"Tempo-0.6.0-release-package"}, "0.6.0")
+    def test_candidate_name_rejects_wrong_kind_version_or_legacy(self):
+        for name in ("Tempo-0.5.0-release-package", "Tempo-release-package", "Tempo-0.6.0-Windows", "Cubby-0.6.0-release-package"):
+            with self.assertRaises(RuntimeError): c.require_package_artifact_name({"name":name}, "0.6.0")
+    def test_candidate_name_rejects_invalid_version(self):
+        for version in ("v0.6.0", "0.6", "../0.6.0"):
+            with self.assertRaises(RuntimeError): c.candidate_package_name(version)
+
 if __name__ == "__main__":
     unittest.main()
