@@ -2,20 +2,14 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2026-12-16",
-  "stage": "publishing",
-  "active_version": "0.6.0",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.6.0",
   "installed_evidence": "Owner reported all 0.6.0 installed acceptance checks passed and explicitly approved publication on 2026-12-16 Central.",
-  "objective": "Implement approved configurable widget layouts",
-  "next_action": "Verify exact-artifact promotion and stable release metadata",
-  "owner_action": null,
-  "candidate_run_id": 49980016325,
-  "proposed": false,
-  "approved_scope": {
-    "version": "0.6.0",
-    "summary": "Per-widget stacked/side-by-side/automatic Month + agenda layout, standard/compact agenda density, responsive sizing and backward compatibility; versioned artifacts",
-    "scope_ref": "docs/scope/0.6.0.md",
-    "acceptance_ref": "docs/scope/0.6.0.md",
-    "approval_evidence": "Owner explicitly approved proposed scope and acceptance criteria on 2026-12-16 Central."
-  }
+  "objective": "Agree scope for proposed 0.7.0 upgraded Month view showing appointments in date cells",
+  "next_action": "Review issue #6 and propose narrow Month view scope and installed acceptance criteria in new release-cycle chat",
+  "owner_action": "Approve next release scope",
+  "candidate_run_id": null,
+  "proposed": true,
+  "approved_scope": null
 }
