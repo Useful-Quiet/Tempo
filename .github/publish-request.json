@@ -1,13 +1,13 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "17472ecfdaf4a6e12f923cfa83fe2e19b5d1c540",
-  "run_id": 49968519516,
-  "artifact_id": 17076128980,
-  "artifact_digest": "sha256:69554919b5277dfb0cdab7a09477b034101ba50f834fc75d565a8e92b4cd0599",
-  "package_digest": "sha256:41ad6ac28b2ec367f2b7dd513f02b6c32e4d501fac71c527246d8948d05f441a",
-  "notes": "Tempo 0.4.1 improves mixed-DPI and multi-monitor compatibility: per-monitor awareness, scaled widget rendering, hit testing and resize handles, adaptive dialogs, monitor-relative saved geometry and reachable-window recovery after display changes. Existing desktop/floating modes, calendar connections, data, preferences and updater security are preserved. Dialog scale may be capped to fit the available work area. All 149 automated checks passed; owner reported all installed acceptance checks passed and explicitly approved publication. Unsigned development-preview Windows package."
+  "source_sha": "28c4c3ebbcdf5fab682f002ed42a51029458a734",
+  "run_id": 49973956123,
+  "artifact_id": 17079473814,
+  "artifact_digest": "sha256:fd4b55c1c90246cd09c2a496259d68836e1b9afc3319220d6ec636855317eb89",
+  "package_digest": "sha256:865de3beeac2b08b9a1593630d616101aa5d4673985b6058b7605da9c7881118",
+  "notes": "Tempo 0.5.0 adds independently named widgets with per-widget views, appearance, calendar selection, monitor placement and persistence in one process and tray. Calendar connections, colors, refresh and encrypted caches are shared; legacy configuration is imported and retained. All 165 automated checks passed; owner reported all installed checks passed and explicitly approved publication. Known limitation: a brief flash may occur during Show Desktop/Explorer recovery; prior-version behavior unconfirmed, investigation deferred. Unsigned development-preview Windows package."
 }
