@@ -47,9 +47,10 @@ static class UpdaterRegression {
    byte[] bytes;using(var m=new MemoryStream()){using(var z=new ZipArchive(m,ZipArchiveMode.Create,true)){var e=z.CreateEntry("Tempo.exe");using(var stream=e.Open()){var exe=File.ReadAllBytes(args[0]);stream.Write(exe,0,exe.Length);}}bytes=m.ToArray();}
    using(var sha=SHA256.Create())digest="sha256:"+BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
    var compiled=AssemblyName.GetAssemblyName(args[0]).Version;
-   var previous=new Version(compiled.Major,compiled.Minor,Math.Max(0,compiled.Build-1),0);
+   var previous=new Version(0,0,0,0); // Staging fixture must also support minor/major releases.
    var tag="v"+compiled.ToString(3);var name="Tempo-"+compiled.ToString(3)+".zip";
    var update=GitHubUpdater.Parse(Metadata("Useful-Quiet/Tempo",digest,bytes.Length,tag:tag,name:name),previous);
+   Check(update!=null,"compiled candidate is newer");
    Check(File.Exists(GitHubUpdater.Stage(bytes,update,Path.Combine(root,"valid"))),"verified staging");
    Reject(()=>GitHubUpdater.Stage(new byte[0],update,Path.Combine(root,"size")),"size mismatch");
    var corrupt=(byte[])bytes.Clone();corrupt[0]^=1;Reject(()=>GitHubUpdater.Stage(corrupt,update,Path.Combine(root,"digest")),"digest mismatch");

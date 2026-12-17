@@ -2,7 +2,7 @@
 Source milestones with separate owner acceptance and CI evidence.
 
 ## 0.3.0 (candidate; not published)
-Read-only HTTPS/webcal subscription links alongside iCloud, initially for published Microsoft 365/Outlook ICS calendars. Separate DPAPI-encrypted feed settings and event cache, multiple named feeds with independent status/refresh/remove, shared color and visibility, automatic five-minute refresh, last-good snapshot on failure. Bounded parser handles common recurrence, cancellations/exceptions, all-day and timezone conversion; unsupported rules/zones retain previous cache. No OAuth/writes or new credentials. Synthetic subscription regression harness added and required for promotion. Windows compilation, automated checks and installed acceptance pending.
+Read-only HTTPS/webcal subscription links alongside iCloud, initially for published Microsoft 365/Outlook ICS calendars. Separate DPAPI-encrypted feed settings and event cache, multiple named feeds with independent status/refresh/remove, shared color and visibility, automatic five-minute refresh, last-good snapshot on failure. Bounded parser handles common recurrence, cancellations/exceptions, all-day and timezone conversion; unsupported rules/zones retain previous cache. No OAuth/writes or new credentials. Synthetic subscription regression harness added and required for promotion. Initial run 49943334856 compiled but existing updater fixture failed for patch-zero version. Corrected baseline and added non-null check; retry pending, package/tag skipped. Installed acceptance pending.
 
 ## Repository migration — documentation/verification only
 
