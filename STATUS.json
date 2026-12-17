@@ -7,8 +7,8 @@
   "installed_version": "0.5.0",
   "installed_evidence": "Owner reported all installed acceptance checks passed, accepted brief shell-recovery flash as a known cosmetic limitation and explicitly approved publication on 2026-12-16 Central.",
   "objective": "Agree scope for proposed 0.6.0 configurable widget layouts",
-  "next_action": "Review issue #2 and propose narrow scope and acceptance criteria in a new release-cycle chat",
-  "owner_action": "Approve next release scope",
+  "next_action": "Owner review proposed per-widget layout and density options and acceptance criteria for 0.6.0 (#2)",
+  "owner_action": "Approve or revise proposed 0.6.0 scope and acceptance criteria",
   "candidate_run_id": null,
   "proposed": true
 }
