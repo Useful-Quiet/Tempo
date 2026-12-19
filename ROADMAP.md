@@ -10,6 +10,8 @@ None approved.
 
 ## Planned
 1. **0.7.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6)); provisional, scope not approved.
+2. **Ambient botanical vine — gentle breeze animation along the left and bottom window edges** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); version TBD, optional per-widget decoration, scope not approved.
+
 ## Backlog
 - [#5](https://github.com/Useful-Quiet/Tempo/issues/5): investigate brief widget flash during Show Desktop / Explorer recovery (cosmetic; owner deferred, not approved for implementation).
 - Calendar/provider refinements as needed; explicitly authorized event editing only, shared acrylic after rendering validation, and stable 1.0 after validation. Microsoft 365 authenticated access deferred unless needed and permitted; no work calendar write access planned.
