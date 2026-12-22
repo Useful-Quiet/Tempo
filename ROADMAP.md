@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.7.1 — Rooted Canopy visual refinement and independently tintable frosted glass backing** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); 0.7.0 candidate visually rejected by owner; replacement within approved scope, Windows candidate verified, accepted by owner, publication authorized; [correction and acceptance](docs/scope/0.7.1.md).
+None.
 
 ## Up next
 None approved.
@@ -20,6 +20,7 @@ None approved.
 - Maintain single explicit candidate trigger, immutable tags, exact-artifact promotion and owner acceptance. No builds for documentation alone.
 
 ## Completed
+- 0.7.1: optional Rooted Canopy exterior ambient vines, broad overlapping foliage and opaque independently tintable frosted glass backplate. Visual correction accepted by owner and exact verified artifact published; 0.7.0 preview rejected and unpublished.
 - 0.6.0: configurable widget layouts and agenda density, responsive sizing and versioned candidate artifact names. Owner accepted; published exact verified artifact.
 - 0.5.0: multiple independent widgets, shared calendar connections and refresh, encrypted per-widget configuration. Owner accepted and published exact candidate; brief shell-recovery flash deferred.
 - 0.2.x: iCloud/calendar foundation, solid appearance, updater and repository migration validation.
