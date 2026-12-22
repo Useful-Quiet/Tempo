@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.7.0 — Rooted Canopy and independently tintable frosted glass backing** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); scope approved 2026-12-21 Central, [scope and acceptance](docs/scope/0.7.0.md).
+- **0.7.0 — Rooted Canopy and independently tintable frosted glass backing** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); scope approved 2026-12-21 Central; Windows candidate verified, awaiting installed acceptance; [scope and acceptance](docs/scope/0.7.0.md).
 
 ## Up next
 None approved.
