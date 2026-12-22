@@ -10,6 +10,7 @@ using System.Windows.Forms;
 // Pure, deterministic GDI+ scene. A single rooted stem follows the glass
 // edge; only its offshoots and blades bend. All pixels inside the widget
 // rectangle are excluded, including the rounded-corner cutouts.
+// Curated native botanical composition based on the approved Rooted Canopy.
 internal static class BotanicalScene {
  internal static readonly Color DefaultTint=Color.FromArgb(117,135,100);
  internal static Color ReadTint(string value){
@@ -19,12 +20,13 @@ internal static class BotanicalScene {
   return DefaultTint;
  }
  internal static string WriteTint(Color c){return "#"+c.R.ToString("X2")+c.G.ToString("X2")+c.B.ToString("X2");}
+ // This is overlay extent only: the owner client rectangle is never resized.
  internal static Rectangle Frame(Size owner,int dpi){
-  return new Rectangle(DpiSupport.Scale(85,96,dpi),DpiSupport.Scale(8,96,dpi),owner.Width,owner.Height);
+  return new Rectangle(DpiSupport.Scale(145,96,dpi),DpiSupport.Scale(38,96,dpi),owner.Width,owner.Height);
  }
  internal static Size Canvas(Size owner,int dpi){
-  var face=Frame(owner,dpi);
-  return new Size(face.Right+DpiSupport.Scale(10,96,dpi),face.Bottom+DpiSupport.Scale(80,96,dpi));
+  Rectangle face=Frame(owner,dpi);
+  return new Size(face.Right+DpiSupport.Scale(43,96,dpi),face.Bottom+DpiSupport.Scale(116,96,dpi));
  }
  internal static bool Supported(Size size){return size.Width>0&&size.Height>0&&size.Width<=4096&&size.Height<=4096&&(long)size.Width*size.Height<=4500000;}
  static Color Mix(Color a,Color b,float t){return Color.FromArgb((int)(a.R+(b.R-a.R)*t),(int)(a.G+(b.G-a.G)*t),(int)(a.B+(b.B-a.B)*t));}
@@ -37,50 +39,179 @@ internal static class BotanicalScene {
  }
  static PointF Pt(float x,float y){return new PointF(x,y);}
  static PointF Add(PointF p,float angle,float length){double a=angle*Math.PI/180;return Pt(p.X+(float)Math.Cos(a)*length,p.Y+(float)Math.Sin(a)*length);}
- static readonly Color[] Greens={Color.FromArgb(110,145,62),Color.FromArgb(77,112,57),Color.FromArgb(148,171,78),Color.FromArgb(181,190,96),Color.FromArgb(96,131,76),Color.FromArgb(67,101,61),Color.FromArgb(164,178,107)};
- static void Leaf(Graphics g,PointF stem,float angle,float length,float width,int variant){
+ static readonly Color[] Greens={
+  Color.FromArgb(132,165,73),Color.FromArgb(75,117,64),Color.FromArgb(173,189,99),
+  Color.FromArgb(101,144,64),Color.FromArgb(198,205,119),Color.FromArgb(63,105,63),
+  Color.FromArgb(153,178,104),Color.FromArgb(114,150,83),Color.FromArgb(104,133,58)
+ };
+ // Broad ovate and soft heart-shaped silhouettes: the approved design uses
+ // large blades with distinct shoulders rather than thin lanceolate leaves.
+ static void Leaf(Graphics g,PointF stem,float angle,float length,float breadth,int variant){
   var state=g.Save();g.TranslateTransform(stem.X,stem.Y);g.RotateTransform(angle);
-  float bend=(variant%3-1)*width*.17f;Color c=Greens[variant%Greens.Length];
+  float L=length,B=breadth*.5f, bend=((variant%5)-2)*B*.13f;
+  float shoulder=variant%3==0?-.12f:-.045f;
+  Color c=Greens[variant%Greens.Length];
   using(var p=new GraphicsPath()){
-   p.AddBezier(0,0,length*.18f,-width*.76f,length*.68f,-width*.55f,length,bend);
-   p.AddBezier(length,bend,length*.69f,width*.25f+bend,length*.33f,width*.86f,0,0);p.CloseFigure();
-   using(var br=new LinearGradientBrush(new RectangleF(0,-width,length,width*2),Mix(c,Color.FromArgb(235,231,175),.30f),Mix(c,Color.FromArgb(30,52,36),.42f),76f)){g.FillPath(br,p);}
-   Stroke(g,p,Color.FromArgb(95,Mix(c,Color.FromArgb(43,63,40),.4f)),.6f);
-   // Split blade, a fine central vein, and softly tapered lateral veins.
+   p.AddBezier(0,0,L*shoulder,-B*.55f,L*.13f,-B*1.10f,L*.33f,-B*.94f);
+   p.AddBezier(L*.33f,-B*.94f,L*.63f,-B*.94f,L*.86f,-B*.31f,L,bend);
+   p.AddBezier(L,bend,L*.79f,B*.29f+bend,L*.62f,B*1.02f,L*.32f,B*.87f);
+   p.AddBezier(L*.32f,B*.87f,L*.085f,B*1.02f,L*shoulder,B*.45f,0,0);
+   p.CloseFigure();
+   // Gentle contact shadow, shaded blade and an asymmetrically lit fold.
+   var shadow=g.Save();g.TranslateTransform(1.5f,2.1f);
+   using(var b=new SolidBrush(Color.FromArgb(48,14,25,13)))g.FillPath(b,p);
+   g.Restore(shadow);
+   using(var br=new LinearGradientBrush(new RectangleF(-L*.16f,-B*1.1f,L*1.22f,B*2.25f),
+    Mix(c,Color.FromArgb(240,239,176),.32f),Mix(c,Color.FromArgb(32,62,38),.32f),38f+variant%4*10f)){
+    var blend=new ColorBlend(3);
+    blend.Colors=new[]{Mix(c,Color.FromArgb(244,240,184),.36f),c,Mix(c,Color.FromArgb(36,68,41),.30f)};
+    blend.Positions=new[]{0f,.48f,1f};br.InterpolationColors=blend;g.FillPath(br,p);
+   }
+   var clipped=g.Save();g.SetClip(p,CombineMode.Intersect);
    using(var fold=new GraphicsPath()){
-    fold.AddBezier(0,0,length*.36f,-width*.14f,length*.72f,-width*.08f,length,bend);
-    fold.AddBezier(length,bend,length*.69f,width*.25f+bend,length*.33f,width*.86f,0,0);fold.CloseFigure();
-    using(var br=new SolidBrush(Color.FromArgb(34,23,48,31)))g.FillPath(br,fold);
+    fold.AddBezier(0,0,L*.30f,-B*.13f,L*.71f,B*.08f,L,bend);
+    fold.AddBezier(L,bend,L*.79f,B*.29f+bend,L*.62f,B*1.02f,L*.32f,B*.87f);
+    fold.AddBezier(L*.32f,B*.87f,L*.085f,B*1.02f,L*shoulder,B*.45f,0,0);fold.CloseFigure();
+    using(var brush=new LinearGradientBrush(new RectangleF(0,-B,L,B*2.1f),Color.FromArgb(8,19,44,20),Color.FromArgb(53,19,44,20),90f))g.FillPath(brush,fold);
    }
-   using(var pen=new Pen(Color.FromArgb(130,Mix(c,Color.FromArgb(238,235,178),.48f)),.65f)){
-    g.DrawBezier(pen,0,0,length*.36f,-width*.14f,length*.72f,-width*.08f,length,bend);
-    for(int j=1;j<=3;j++){float x=length*(.18f+j*.16f);float reach=width*(.42f-j*.07f);
-     g.DrawLine(pen,x,0,x+length*.13f,-reach);g.DrawLine(pen,x,0,x+length*.12f,reach);}
+   using(var vein=new Pen(Color.FromArgb(127,Mix(c,Color.FromArgb(232,237,181),.42f)),.88f)){
+    vein.StartCap=LineCap.Round;vein.EndCap=LineCap.Round;
+    g.DrawBezier(vein,0,0,L*.28f,-B*.09f,L*.71f,B*.08f,L,bend);
    }
+   using(var vein=new Pen(Color.FromArgb(59,Mix(c,Color.FromArgb(224,231,169),.48f)),.56f)){
+    for(int j=0;j<3;j++){
+     float x=L*(.19f+j*.18f),r=B*(.71f-j*.15f);
+     g.DrawBezier(vein,x,0,x+L*.10f,-r*.2f,x+L*.12f,-r*.72f,x+L*.18f,-r);
+     g.DrawBezier(vein,x,0,x+L*.09f,r*.20f,x+L*.12f,r*.62f,x+L*.19f,r);
+    }
+   }
+   g.Restore(clipped);
+   // Deliberately no bright outline around the blade.
+   Stroke(g,p,Color.FromArgb(65,38,64,29),.45f);
   }
   g.Restore(state);
  }
- static void Branch(Graphics g,PointF root,float angle,float reach,float length,float width,int variant,double phase,bool moving){
-  float sway=moving?(float)(Math.Sin(phase+variant*1.61)*5.5+Math.Sin(phase*.53+variant*.73)*2.2):0;
-  PointF tip=Add(root,angle+sway,reach);PointF control=Add(root,angle+22,reach*.55f);
+ static float Sway(int variant,double phase,bool moving){
+  return moving?(float)(Math.Sin(phase+variant*1.63)*4.3+Math.Sin(phase*.57+variant*.81)*1.8):0;
+ }
+ // An attached twig, with a separately articulated petiole and a leaf.
+ // Adjacent branches share nodes, producing natural overlapping clusters.
+ static PointF Twig(Graphics g,PointF from,float angle,float reach,float scale,int v,double phase,bool moving){
+  float sway=Sway(v,phase,moving)*.52f;PointF tip=Add(from,angle+sway,reach*scale);
   using(var p=new GraphicsPath()){
-   p.AddBezier(root,control,Add(tip,angle+145,reach*.24f),tip);
-   Stroke(g,p,Color.FromArgb(84,105,45),1.45f);Stroke(g,p,Color.FromArgb(171,177,96),.62f);
+   p.AddBezier(from,Add(from,angle+27,reach*scale*.39f),Add(tip,angle+161,reach*scale*.30f),tip);
+   Stroke(g,p,Color.FromArgb(60,79,34),1.8f*scale);Stroke(g,p,Color.FromArgb(137,154,73),.87f*scale);
   }
-  Leaf(g,tip,angle+sway+((variant%3)-1)*14,length,width,variant);
-  if(variant%4==1){
-   PointF secondary=Add(root,angle-35+sway*.75f,reach*.65f);
-   using(var p=new GraphicsPath()){p.AddBezier(root,Add(root,angle-15,reach*.24f),secondary,secondary);Stroke(g,p,Color.FromArgb(114,137,62),1);}
-   Leaf(g,secondary,angle-51+sway, length*.63f,width*.74f,variant+2);
+  return tip;
+ }
+ static void Blade(Graphics g,PointF root,float twigAngle,float reach,float bladeAngle,float length,float breadth,float scale,int v,double phase,bool moving){
+  PointF petiole=Twig(g,root,twigAngle,reach,scale,v,phase,moving);
+  Leaf(g,petiole,bladeAngle+Sway(v,phase,moving),length*scale,breadth*scale,v);
+ }
+ static void Tendril(Graphics g,PointF root,bool bottom,int v){
+  float x=root.X,y=root.Y;float d=v%2==0?1:-1;
+  using(var p=new GraphicsPath()){
+   if(bottom){
+    p.AddBezier(x,y,x+7*d,y-11,x+19*d,y-13,x+20*d,y-6);
+    p.AddBezier(x+20*d,y-6,x+20*d,y-1,x+13*d,y-1,x+14*d,y-5);
+   }else{
+    p.AddBezier(x,y,x+9,y-9*d,x+14,y-2*d,x+9,y+5*d);
+    p.AddBezier(x+9,y+5*d,x+5,y+8*d,x+3,y+3*d,x+7,y+2*d);
+   }
+   Stroke(g,p,Color.FromArgb(62,78,33),1.75f);Stroke(g,p,Color.FromArgb(153,169,85),.78f);
   }
  }
- static void Tendril(Graphics g,PointF root,bool bottom,int variant){
-  using(var p=new GraphicsPath()){
-   float x=root.X,y=root.Y;
-   if(bottom)p.AddBezier(x,y,x+5,y-12,x+18,y-14,x+16,y-3);
-   else p.AddBezier(x,y,x+10,y-5,x+13,y+7,x+3,y+7);
-   Stroke(g,p,Color.FromArgb(91,100,48),1.6f);Stroke(g,p,Color.FromArgb(172,177,101),.7f);
+ static void Glass(Graphics g,float w,float h,Color tint){
+  // Dense smoky satin glass. The user-selected tint informs the hue, not
+  // the calendar palette. One soft edge highlight, no nested linework.
+  RectangleF plate=new RectangleF(-22,8,w+22,h+12);
+  Color dark=Mix(tint,Color.FromArgb(23,30,24),.60f);
+  Color mid=Mix(tint,Color.FromArgb(33,42,31),.42f);
+  using(var shadow=Round(new RectangleF(-24,10,w+25,h+15),21))
+   using(var b=new SolidBrush(Color.FromArgb(96,12,19,13)))g.FillPath(b,shadow);
+  using(var edge=Round(plate,20)){
+   using(var b=new LinearGradientBrush(plate,Mix(tint,Color.FromArgb(208,219,195),.22f),dark,135f)){
+    var gradient=new ColorBlend(4);
+    gradient.Colors=new[]{Mix(tint,Color.FromArgb(222,228,203),.28f),Mix(tint,mid,.48f),mid,dark};
+    gradient.Positions=new[]{0f,.10f,.58f,1f};b.InterpolationColors=gradient;
+    g.FillPath(b,edge);
+   }
+   Stroke(g,edge,Color.FromArgb(138,Mix(tint,Color.FromArgb(210,223,193),.36f)),.8f);
   }
+  // Broad inner satin face covers most of the bevel in a single filled shape.
+  RectangleF inset=new RectangleF(-18,10,w+18,h+7);
+  using(var p=Round(inset,18))
+   using(var b=new LinearGradientBrush(inset,Mix(mid,tint,.12f),dark,110f))g.FillPath(b,p);
+  using(var contact=Round(new RectangleF(-4,2,w+3,h+5),14))
+   using(var b=new SolidBrush(Color.FromArgb(57,16,24,18)))g.FillPath(b,contact);
+ }
+ static float Clamp(float n,float min,float max){return Math.Max(min,Math.Min(max,n));}
+ static void LeftCanopy(Graphics g,PointF[] a,float s,double phase,bool motion){
+  // A designed sequence of asymmetric nodes, not regularly repeated sprigs.
+  PointF t=Twig(g,a[0],230,24,s,4,phase,motion);
+  Blade(g,t,250,15,323,16,10,s,4,phase,motion);
+  Blade(g,t,169,15,176,24,13,s,7,phase,motion);
+  Blade(g,a[0],208,11,215,33,22,s,2,phase,motion);
+  Blade(g,t,54,7,68,27,23,s,6,phase,motion);
+
+  Blade(g,a[1],181,16,174,38,27,s,1,phase,motion);
+  Blade(g,a[1],146,9,125,39,32,s,0,phase,motion);
+  Blade(g,a[1],119,16,91,34,27,s,2,phase,motion);
+
+  t=Twig(g,a[3],188,26,s,8,phase,motion);
+  Blade(g,t,206,8,195,33,21,s,2,phase,motion);
+  Blade(g,t,133,10,141,29,23,s,7,phase,motion);
+  Blade(g,a[3],155,22,123,39,29,s,1,phase,motion);
+  Blade(g,a[3],164,11,147,42,33,s,3,phase,motion);
+
+  Blade(g,a[4],160,12,177,43,33,s,0,phase,motion);
+  Blade(g,a[4],130,15,111,30,23,s,1,phase,motion);
+
+  t=Twig(g,a[5],204,45,s,6,phase,motion);
+  Blade(g,t,207,10,198,29,19,s,4,phase,motion);
+  Blade(g,t,151,14,140,35,26,s,6,phase,motion);
+  Blade(g,t,111,14,102,19,13,s,2,phase,motion);
+  Blade(g,a[5],166,20,157,41,34,s,3,phase,motion);
+  Blade(g,a[5],137,9,114,36,28,s,4,phase,motion);
+  Blade(g,a[5],206,13,225,27,21,s,7,phase,motion);
+
+  Blade(g,a[6],168,12,168,42,34,s,2,phase,motion);
+  Blade(g,a[6],147,6,124,34,28,s,8,phase,motion);
+
+  t=Twig(g,a[7],179,24,s,1,phase,motion);
+  Blade(g,t,208,6,190,32,21,s,6,phase,motion);
+  Blade(g,t,129,8,129,36,27,s,7,phase,motion);
+  Blade(g,a[7],151,10,123,37,29,s,0,phase,motion);
+
+  Blade(g,a[8],197,12,188,40,28,s,5,phase,motion);
+  Blade(g,a[8],151,20,132,40,32,s,2,phase,motion);
+  t=Twig(g,a[9],141,23,s,5,phase,motion);
+  Blade(g,t,164,7,153,30,22,s,3,phase,motion);
+  Blade(g,t,92,11,83,29,20,s,4,phase,motion);
+  Blade(g,a[9],199,10,179,34,24,s,1,phase,motion);
+ }
+ static void BottomCanopy(Graphics g,PointF[] b,float s,double phase,bool motion){
+  PointF t=Twig(g,b[0],119,16,s,5,phase,motion);
+  Blade(g,t,128,7,118,41,32,s,0,phase,motion);
+  Blade(g,b[1],101,13,89,35,28,s,2,phase,motion);
+  Blade(g,b[1],47,12,44,42,33,s,3,phase,motion);
+  Blade(g,b[1],136,22,144,29,23,s,1,phase,motion);
+
+  t=Twig(g,b[2],106,22,s,6,phase,motion);
+  Blade(g,t,115,9,121,38,27,s,7,phase,motion);
+  Blade(g,b[2],143,10,148,35,25,s,8,phase,motion);
+  Blade(g,b[3],90,10,91,45,35,s,2,phase,motion);
+  Blade(g,b[3],45,19,37,31,22,s,4,phase,motion);
+
+  Blade(g,b[4],119,13,128,41,31,s,5,phase,motion);
+  Blade(g,b[4],77,22,68,35,26,s,6,phase,motion);
+  Blade(g,b[5],101,14,93,39,28,s,0,phase,motion);
+  Blade(g,b[5],34,13,28,38,29,s,1,phase,motion);
+  Blade(g,b[5],137,8,150,31,24,s,3,phase,motion);
+
+  t=Twig(g,b[6],46,14,s,2,phase,motion);
+  Blade(g,t,25,10,17,22,15,s,4,phase,motion);
+  Blade(g,b[6],103,17,108,28,19,s,2,phase,motion);
  }
  internal static void Render(Graphics g,Size owner,int dpi,Color tint,double phase,bool moving){
   Rectangle face=Frame(owner,dpi);g.CompositingMode=CompositingMode.SourceCopy;g.Clear(Color.Transparent);g.CompositingMode=CompositingMode.SourceOver;
@@ -88,44 +219,29 @@ internal static class BotanicalScene {
   float scale=DpiSupport.Valid(dpi)/96f;g.TranslateTransform(face.X,face.Y);g.ScaleTransform(scale,scale);
   float w=owner.Width/scale,h=owner.Height/scale;
   if(w<40||h<40){g.Restore(state);return;}
-  // Opaque satin glass, not desktop blur. Contrast and highlights derive
-  // from the selected tint; the calendar palette is never modified.
-  RectangleF plate=new RectangleF(-25,9,w+24,h+17);
-  using(var sh=Round(new RectangleF(-27,11,w+29,h+20),23))
-   using(var b=new SolidBrush(Color.FromArgb(85,10,16,12)))g.FillPath(b,sh);
-  using(var p=Round(plate,22)){
-   using(var b=new LinearGradientBrush(plate,Mix(tint,Color.FromArgb(240,239,224),.30f),Mix(tint,Color.FromArgb(26,36,28),.30f),110f))g.FillPath(b,p);
-   Stroke(g,p,Mix(tint,Color.FromArgb(237,240,221),.50f),1.15f);
-  }
-  using(var p=Round(new RectangleF(-22,12,w+18,h+10),19))Stroke(g,p,Color.FromArgb(105,240,244,226),.75f);
-  using(var p=Round(new RectangleF(-6,3,w+6,h+8),14))Stroke(g,p,Color.FromArgb(90,24,31,25),3);
-  // Irregular central stem with contact points on glass, rounded lower bend.
-  var anchors=new System.Collections.Generic.List<PointF>();
-  int n=Math.Max(4,(int)(h/49));
-  for(int i=0;i<=n;i++){float f=i/(float)n;anchors.Add(Pt(-12+(float)Math.Sin(i*1.73)*3.2f,23+f*(h-37)));}
-  anchors.Add(Pt(-10,h+8));anchors.Add(Pt(5,h+14));
-  int m=Math.Max(3,(int)(w/47));
-  for(int i=1;i<=m;i++){float f=i/(float)m;anchors.Add(Pt(5+f*(w-25),h+14+(float)Math.Sin(i*1.83)*3));}
+  Glass(g,w,h,tint);
+
+  // Deliberately shaped stem with varying depth against the glass plane.
+  // Geometry tracks owner dimensions; blade scale stays within a bounded
+  // range so a large calendar does not produce an oversized illustration.
+  float ls=Clamp(h/480f,.86f,1.11f),bs=Clamp(w/360f,.86f,1.15f);
+  var a=new[]{Pt(-10,23),Pt(-13,h*.129f),Pt(-10,h*.218f),Pt(-15,h*.319f),Pt(-9,h*.427f),
+   Pt(-13,h*.525f),Pt(-16,h*.653f),Pt(-9,h*.759f),Pt(-14,h*.875f),Pt(-13,h-16)};
+  var b=new[]{Pt(12,h+12),Pt(w*.18f,h+14),Pt(w*.33f,h+10),Pt(w*.48f,h+13),
+   Pt(w*.64f,h+9),Pt(w*.79f,h+13),Pt(w-14,h+10)};
+  var anchors=new System.Collections.Generic.List<PointF>(a);
+  anchors.Add(Pt(-12,h+1));anchors.Add(Pt(-4,h+11));anchors.AddRange(b);
   using(var p=new GraphicsPath()){
-   p.AddCurve(anchors.ToArray(),.41f);Stroke(g,p,Color.FromArgb(88,30,42,21),5.2f);Stroke(g,p,Color.FromArgb(66,84,36),3.2f);Stroke(g,p,Color.FromArgb(153,168,77),1.4f);
+   p.AddCurve(anchors.ToArray(),.39f);
+   var shade=g.Save();g.TranslateTransform(1.7f,1.4f);Stroke(g,p,Color.FromArgb(105,20,32,16),5.1f);g.Restore(shade);
+   Stroke(g,p,Color.FromArgb(60,78,34),3.25f);Stroke(g,p,Color.FromArgb(129,150,66),1.65f);
   }
-  for(int i=0;i<=n;i++){
-   PointF a=anchors[i];int v=i*3+1;
-   float angle=159+(i%4)*19;float reach=8+(i*7%19);float len=15+(i*13%21);
-   if(i==0){angle=220;reach=12;len=23;}
-   Branch(g,a,angle,reach,len,7+(i*5%9),v,phase,moving);
-   if(i%3==1)Tendril(g,a,false,v);
-   if(i%3==2)Branch(g,a,127,11,25,11,v+1,phase,moving);
-  }
-  Branch(g,Pt(-5,h+11),132,18,30,11,8,phase,moving);
-  for(int i=0;i<=m;i++){
-   PointF a=i==0?Pt(5,h+14):anchors[n+2+i];
-   if(i==m){Branch(g,a,39,9,18,7,7,phase,moving);continue;}
-   Branch(g,a,57+(i*31%58),9+(i*5%15),19+(i*11%19),8+(i*3%8),i*5+3,phase,moving);
-   if(i%3==1)Tendril(g,a,true,i);
-  }
+  Tendril(g,a[2],false,0);Tendril(g,a[4],false,1);Tendril(g,a[6],false,2);Tendril(g,a[8],false,3);
+  Tendril(g,b[0],true,0);Tendril(g,b[2],true,0);Tendril(g,b[4],true,0);Tendril(g,b[6],true,1);
+  LeftCanopy(g,a,ls,phase,moving);
+  BottomCanopy(g,b,bs,phase,moving);
   g.Restore(state);
-  // Clear the complete untransformed face again as a hard alpha invariant.
+  // Hard alpha invariant, independent of paths, shadows or animation.
   g.CompositingMode=CompositingMode.SourceCopy;
   g.SmoothingMode=SmoothingMode.None;
   g.PixelOffsetMode=PixelOffsetMode.None;

@@ -28,22 +28,72 @@ static class DesktopRegression {
     using(var g=Graphics.FromImage(b))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,false);
     using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,rust,2.5,true);
     bool clear=true,stable=true,different=false,opaque=false;
+    int leftFoliage=0,bottomFoliage=0;
+    int leftLimit=face.Left-DpiSupport.Scale(39,96,dpi),bottomLimit=face.Bottom+DpiSupport.Scale(32,96,dpi);
     for(int y=0;y<canvas.Height;y++)for(int x=0;x<canvas.Width;x++){
      Color p=a.GetPixel(x,y),q=b.GetPixel(x,y),r=c.GetPixel(x,y);
      if(face.Contains(x,y)){if(p.A!=0||q.A!=0||r.A!=0)clear=false;}
-     else {if(p.ToArgb()!=q.ToArgb())stable=false;if(p.ToArgb()!=r.ToArgb())different=true;if(p.A==255)opaque=true;}
+     else {if(p.ToArgb()!=q.ToArgb())stable=false;if(p.ToArgb()!=r.ToArgb())different=true;if(p.A==255)opaque=true;if(p.A>=220&&x<leftLimit&&y>=face.Top&&y<face.Bottom)leftFoliage++;if(p.A>=220&&y>bottomLimit&&x>=face.Left&&x<face.Right)bottomFoliage++;}
     }
     Check(clear,"calendar alpha fully clear at DPI "+dpi);
     Check(stable,"reduced motion deterministic at DPI "+dpi);
     Check(different&&opaque,"opaque tint visibly different at DPI "+dpi);
+    int coverage=DpiSupport.Scale(16,96,dpi)*DpiSupport.Scale(16,96,dpi);
+    Check(leftFoliage>=coverage,"broad foliage extends beyond left glass at DPI "+dpi);
+    Check(bottomFoliage>=coverage,"broad foliage extends below glass at DPI "+dpi);
     using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,true);
     bool motion=false;for(int y=0;y<canvas.Height&&!motion;y+=2)for(int x=0;x<canvas.Width&&!motion;x+=2)if(!face.Contains(x,y)&&a.GetPixel(x,y).ToArgb()!=c.GetPixel(x,y).ToArgb())motion=true;
     Check(motion,"free leaves move independently at DPI "+dpi);
    }
   }
  }
+ // CI-only diagnostic image of the actual GDI+ scene, with a synthetic
+ // calendar silhouette for scale. Never uses installed calendar data.
+ static void BotanicalVisualEvidence(){
+  if(Environment.GetEnvironmentVariable("GITHUB_ACTIONS")!="true")return;
+  Size owner=new Size(360,480),canvas=BotanicalScene.Canvas(owner,96);
+  Rectangle face=BotanicalScene.Frame(owner,96);
+  using(var art=new Bitmap(canvas.Width,canvas.Height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+  using(var proof=new Bitmap(canvas.Width,canvas.Height,System.Drawing.Imaging.PixelFormat.Format24bppRgb))
+  using(var ms=new MemoryStream()){
+   using(var g=Graphics.FromImage(art))BotanicalScene.Render(g,owner,96,BotanicalScene.DefaultTint,0,false);
+   using(var g=Graphics.FromImage(proof)){
+    g.Clear(Color.FromArgb(29,32,29));g.DrawImageUnscaled(art,0,0);
+    g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+    using(var p=new System.Drawing.Drawing2D.GraphicsPath()){
+     int d=26;
+     p.AddArc(face.Left,face.Top,d,d,180,90);p.AddArc(face.Right-d,face.Top,d,d,270,90);
+     p.AddArc(face.Right-d,face.Bottom-d,d,d,0,90);p.AddArc(face.Left,face.Bottom-d,d,d,90,90);p.CloseFigure();
+     using(var brush=new SolidBrush(Color.FromArgb(34,38,32)))g.FillPath(brush,p);
+     using(var pen=new Pen(Color.FromArgb(58,64,54)))g.DrawPath(pen,p);
+    }
+    using(var fg=new SolidBrush(Color.FromArgb(235,237,230)))
+    using(var panel=new SolidBrush(Color.FromArgb(47,52,44)))
+    using(var muted=new SolidBrush(Color.FromArgb(162,173,154)))
+    using(var accent=new SolidBrush(Color.FromArgb(152,175,112)))
+    using(var title=new Font("Segoe UI",15,FontStyle.Bold))
+    using(var label=new Font("Segoe UI",10,FontStyle.Bold))
+    using(var small=new Font("Segoe UI",9)){
+     g.DrawString("Tempo",title,fg,face.X+14,face.Y+9);
+     g.FillRectangle(panel,face.X+12,face.Y+49,face.Width-24,219);
+     g.DrawString("December 2026",label,fg,face.X+23,face.Y+60);
+     for(int i=0;i<7;i++)g.DrawString("SMTWTFS".Substring(i,1),small,muted,face.X+29+i*46,face.Y+97);
+     for(int i=0;i<31;i++){int x=face.X+26+((i+2)%7)*46,y=face.Y+123+((i+2)/7)*26;
+      g.DrawString((i+1).ToString(),small,fg,x,y);if(i%3==0)g.FillEllipse(accent,x+7,y+19,3,3);}
+     g.DrawString("Upcoming",label,fg,face.X+14,face.Y+281);
+     for(int i=0;i<3;i++){int y=face.Y+306+i*45;g.FillRectangle(panel,face.X+12,y,face.Width-24,39);g.FillRectangle(accent,face.X+17,y+6,3,27);g.DrawString(new[]{"Coffee","Dinner","Office"}[i],small,fg,face.X+25,y+6);}
+     g.DrawString("Synthetic visual test",small,muted,face.X+14,face.Bottom-24);
+    }
+   }
+   proof.Save(ms,System.Drawing.Imaging.ImageFormat.Jpeg);
+   string encoded=Convert.ToBase64String(ms.ToArray());
+   // Small, bounded text chunks; no change to promotion package or artifacts.
+   for(int i=0;i<encoded.Length;i+=1800)Console.WriteLine("BOTANICAL_PREVIEW "+encoded.Substring(i,Math.Min(1800,encoded.Length-i)));
+  }
+ }
  static void Main(){
   BotanicalChecks();
+  BotanicalVisualEvidence();
   Check(DesktopPlacement.ReadMode(null),"legacy default desktop");
   Check(DesktopPlacement.ReadMode("desktop"),"desktop preference");
   Check(!DesktopPlacement.ReadMode("floating"),"floating preference");
