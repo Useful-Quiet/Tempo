@@ -1,13 +1,13 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.1",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "ce381e206ff42022bb8e1642f823a4a29fbfbef7",
-  "run_id": 49980016325,
-  "artifact_id": 17082391825,
-  "artifact_digest": "sha256:6af74d1ea5a7171aed1e42a7418e0b42ed45e5148948888b92c00cdde21c025f",
-  "package_digest": "sha256:7112aaf9e92ddff7c303b42a6a84fb856321f367df572350e7cf6adb072adfdc",
-  "notes": "Tempo 0.6.0 adds independently configurable stacked, side-by-side and automatic Month + agenda layouts, standard/compact agenda density and responsive logical-coordinate sizing. Existing widgets default to stacked/standard, filters and shared provider data remain intact. All 184 automated checks passed; owner reported all installed acceptance checks passed and explicitly approved publication. Versioned CI artifact names are verified. Known limitation: the previously observed brief desktop recovery flash remains deferred; no fix claimed. Unsigned development-preview Windows package."
+  "source_sha": "bad8143fe01bb02336703c5a42f10b7b5243c51a",
+  "run_id": 50941196222,
+  "artifact_id": 17497756839,
+  "artifact_digest": "sha256:f7c3a3d21062e965627c0627bdbf608826f5db3640d0187123f349942a5e4ff8",
+  "package_digest": "sha256:d83d194ab2fd19863711e0dbd567d820bf309b71a65561795768c9efe9391088",
+  "notes": "Tempo 0.7.1 introduces optional Rooted Canopy exterior foliage with a gently moving, naturally attached vine, broad overlapping leaves and varied greens, and a muted simulated frosted-glass backing. Each widget has an independent glass color selector with presets, custom RGB/hex, and reset; the solid calendar face and layout stay unchanged. Motion honors existing animations and system preferences. This corrected candidate replaces the unpublished 0.7.0 visual preview. All 202 automated checks passed, and the owner accepted the corrected candidate and explicitly approved publication. The backplate is opaque simulated glass rather than wallpaper blur. Exterior foliage can be cropped at screen edges. The prior desktop recovery flash remains deferred. Unsigned development-preview Windows package."
 }
