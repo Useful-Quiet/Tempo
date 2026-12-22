@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "app": "Tempo",
-  "recorded_date": "2026-12-16",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "recorded_date": "2026-12-21",
+  "stage": "candidate_building",
+  "active_version": "0.7.0",
   "installed_version": "0.6.0",
   "installed_evidence": "Owner reported all 0.6.0 installed acceptance checks passed and explicitly approved publication on 2026-12-16 Central.",
-  "objective": "Agree scope for proposed 0.7.0 upgraded Month view showing appointments in date cells",
-  "next_action": "Review issue #6 and propose narrow Month view scope and installed acceptance criteria in new release-cycle chat",
-  "owner_action": "Approve next release scope",
+  "objective": "Rooted Canopy exterior vine and independently selectable opaque frosted glass backing",
+  "next_action": "Build and verify the 0.7.0 Windows candidate; record exact artifact identity and then request installed acceptance",
+  "owner_action": "None until candidate is verified",
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null
+  "proposed": false,
+  "approved_scope": "docs/scope/0.7.0.md",
+  "published_version": "0.6.0"
 }

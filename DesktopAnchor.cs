@@ -119,7 +119,7 @@ partial class Tempo {
  }
  void StartDesktopPlacement(){
   desktopTimer.Interval=1000;
-  desktopTimer.Tick+=(s,e)=>{RecoverDisplay();UpdateDesktopPlacement();};
+  desktopTimer.Tick+=(s,e)=>{RecoverDisplay();UpdateDesktopPlacement();SyncDecoration();};
   desktopApplyPending=desktopMode;
   UpdateDesktopPlacement();
   desktopTimer.Start();

@@ -79,7 +79,7 @@ internal sealed class WidgetContext : ApplicationContext {
  }
  internal void InvalidateAll(){foreach(var widget in Widgets.ToArray())if(!widget.IsDisposed)widget.Invalidate();}
  internal Tuple<DateTime,DateTime> Horizon(){return WidgetStore.Horizon(Widgets.Select(w=>w.SelectedDate));}
- internal bool DesktopWindow(IntPtr hwnd){return Widgets.Any(w=>w.IsDesktopWidget&&w.IsHandleCreated&&w.Handle==hwnd);}
+ internal bool DesktopWindow(IntPtr hwnd){return Widgets.Any(w=>w.IsDesktopWidget&&w.IsHandleCreated&&(w.Handle==hwnd||w.OwnsDecoration(hwnd)));}
  void BuildTrayMenu(){
   foreach(ToolStripItem item in trayMenu.Items.Cast<ToolStripItem>().ToArray())item.Dispose();trayMenu.Items.Clear();
   trayMenu.Items.Add("New widget",null,(s,e)=>AddWidget()).Enabled=profiles.Count<WidgetStore.MaxWidgets;

@@ -11,7 +11,39 @@ static class DesktopRegression {
  static DesktopPlacement.Action Decide(bool desktop=true,bool hidden=false,bool modal=false,bool shell=true,bool desktopForeground=false,bool visible=true,bool minimized=false,bool widgetForeground=false,bool pending=false){
   return DesktopPlacement.Decide(desktop,hidden,modal,shell,desktopForeground,visible,minimized,widgetForeground,pending);
  }
+ static void BotanicalChecks(){
+  Check(BotanicalScene.ReadTint(null)==BotanicalScene.DefaultTint,"legacy glass tint default");
+  Check(BotanicalScene.ReadTint("#notrgb")==BotanicalScene.DefaultTint,"invalid tint fallback");
+  var rust=Color.FromArgb(172,107,76);
+  Check(BotanicalScene.ReadTint(BotanicalScene.WriteTint(rust)).ToArgb()==rust.ToArgb(),"independent tint round trip");
+  Check(!BotanicalScene.Supported(new Size(4096,4096)),"bounded surface allocation");
+  foreach(int dpi in new[]{96,144}){
+   Size owner=new Size(DpiSupport.Scale(360,96,dpi),DpiSupport.Scale(420,96,dpi));
+   Size canvas=BotanicalScene.Canvas(owner,dpi);Rectangle face=BotanicalScene.Frame(owner,dpi);
+   Check(canvas.Width>owner.Width&&canvas.Height>owner.Height&&face.X>0,"exterior frame at DPI "+dpi);
+   using(var a=new Bitmap(canvas.Width,canvas.Height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+   using(var b=new Bitmap(canvas.Width,canvas.Height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+   using(var c=new Bitmap(canvas.Width,canvas.Height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb)){
+    using(var g=Graphics.FromImage(a))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,0,false);
+    using(var g=Graphics.FromImage(b))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,false);
+    using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,rust,2.5,true);
+    bool clear=true,stable=true,different=false,opaque=false;
+    for(int y=0;y<canvas.Height;y++)for(int x=0;x<canvas.Width;x++){
+     Color p=a.GetPixel(x,y),q=b.GetPixel(x,y),r=c.GetPixel(x,y);
+     if(face.Contains(x,y)){if(p.A!=0||q.A!=0||r.A!=0)clear=false;}
+     else {if(p.ToArgb()!=q.ToArgb())stable=false;if(p.ToArgb()!=r.ToArgb())different=true;if(p.A==255)opaque=true;}
+    }
+    Check(clear,"calendar alpha fully clear at DPI "+dpi);
+    Check(stable,"reduced motion deterministic at DPI "+dpi);
+    Check(different&&opaque,"opaque tint visibly different at DPI "+dpi);
+    using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,true);
+    bool motion=false;for(int y=0;y<canvas.Height&&!motion;y+=2)for(int x=0;x<canvas.Width&&!motion;x+=2)if(!face.Contains(x,y)&&a.GetPixel(x,y).ToArgb()!=c.GetPixel(x,y).ToArgb())motion=true;
+    Check(motion,"free leaves move independently at DPI "+dpi);
+   }
+  }
+ }
  static void Main(){
+  BotanicalChecks();
   Check(DesktopPlacement.ReadMode(null),"legacy default desktop");
   Check(DesktopPlacement.ReadMode("desktop"),"desktop preference");
   Check(!DesktopPlacement.ReadMode("floating"),"floating preference");

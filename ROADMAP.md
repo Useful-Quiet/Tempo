@@ -3,14 +3,13 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-None.
+- **0.7.0 — Rooted Canopy and independently tintable frosted glass backing** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); scope approved 2026-12-21 Central, [scope and acceptance](docs/scope/0.7.0.md).
 
 ## Up next
 None approved.
 
 ## Planned
-1. **0.7.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6)); provisional, scope not approved.
-2. **Ambient botanical vine — gentle breeze animation along the left and bottom window edges** ([#7](https://github.com/Useful-Quiet/Tempo/issues/7)); version TBD, optional per-widget decoration, scope not approved.
+1. **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6)); provisional, scope not approved.
 
 ## Backlog
 - [#5](https://github.com/Useful-Quiet/Tempo/issues/5): investigate brief widget flash during Show Desktop / Explorer recovery (cosmetic; owner deferred, not approved for implementation).
