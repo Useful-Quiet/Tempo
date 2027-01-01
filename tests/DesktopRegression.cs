@@ -29,12 +29,18 @@ static class DesktopRegression {
     using(var g=Graphics.FromImage(b))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,false);
     using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,rust,2.5,true);
     bool clear=true,stable=true,different=false,opaque=false;
-    int leftFoliage=0,bottomFoliage=0;
+    int leftFoliage=0,bottomFoliage=0,darkGreen=0,golden=0,pale=0;
     int leftLimit=face.Left-DpiSupport.Scale(39,96,dpi),bottomLimit=face.Bottom+DpiSupport.Scale(32,96,dpi);
     for(int y=0;y<canvas.Height;y++)for(int x=0;x<canvas.Width;x++){
      Color p=a.GetPixel(x,y),q=b.GetPixel(x,y),r=c.GetPixel(x,y);
      if(face.Contains(x,y)){if(p.A!=0||q.A!=0||r.A!=0)clear=false;}
-     else {if(p.ToArgb()!=q.ToArgb())stable=false;if(p.ToArgb()!=r.ToArgb())different=true;if(p.A==255)opaque=true;if(p.A>=220&&x<leftLimit&&y>=face.Top&&y<face.Bottom)leftFoliage++;if(p.A>=220&&y>bottomLimit&&x>=face.Left&&x<face.Right)bottomFoliage++;}
+     else {if(p.ToArgb()!=q.ToArgb())stable=false;if(p.ToArgb()!=r.ToArgb())different=true;if(p.A==255)opaque=true;if(p.A>=220&&x<leftLimit&&y>=face.Top&&y<face.Bottom)leftFoliage++;if(p.A>=220&&y>bottomLimit&&x>=face.Left&&x<face.Right)bottomFoliage++;
+       if(p.A>=245&&((x<leftLimit&&y>=face.Top&&y<face.Bottom)||(y>bottomLimit&&x>=face.Left&&x<face.Right))){
+        if(p.G>=p.R+9&&p.G>=p.B+16&&p.G<=145)darkGreen++;
+        if(p.R>=p.G-8&&p.R>=115&&p.G>=95&&p.G>=p.B+38)golden++;
+        if(p.R>160&&p.G>175&&p.B>100)pale++;
+       }
+      }
     }
     Check(clear,"calendar alpha fully clear at DPI "+dpi);
     Check(stable,"reduced motion deterministic at DPI "+dpi);
@@ -42,6 +48,18 @@ static class DesktopRegression {
     int coverage=DpiSupport.Scale(16,96,dpi)*DpiSupport.Scale(16,96,dpi);
     Check(leftFoliage>=coverage,"broad foliage extends beyond left glass at DPI "+dpi);
     Check(bottomFoliage>=coverage,"broad foliage extends below glass at DPI "+dpi);
+     int total=leftFoliage+bottomFoliage;
+     Check(darkGreen>total*.42f,"rich dark green predominates in foliage at DPI "+dpi);
+     Check(golden>total*.035f&&golden<total*.38f,"restrained warm golden variegation at DPI "+dpi);
+     Check(pale<total*.025f,"avoid washed-out pale foliage at DPI "+dpi);
+     using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,rust,0,false);
+     bool sameLeaves=true,glassChanged=false;
+     for(int y=0;y<canvas.Height;y++)for(int x=0;x<canvas.Width;x++){
+      if((x<leftLimit&&y>=face.Top&&y<face.Bottom)||(y>bottomLimit&&x>=face.Left&&x<face.Right)){
+       if(a.GetPixel(x,y).ToArgb()!=c.GetPixel(x,y).ToArgb())sameLeaves=false;
+      }else if(!face.Contains(x,y)&&a.GetPixel(x,y).ToArgb()!=c.GetPixel(x,y).ToArgb())glassChanged=true;
+     }
+     Check(sameLeaves&&glassChanged,"glass tint independent of exterior foliage at DPI "+dpi);
     using(var g=Graphics.FromImage(c))BotanicalScene.Render(g,owner,dpi,BotanicalScene.DefaultTint,2.5,true);
     bool motion=false;for(int y=0;y<canvas.Height&&!motion;y+=2)for(int x=0;x<canvas.Width&&!motion;x+=2)if(!face.Contains(x,y)&&a.GetPixel(x,y).ToArgb()!=c.GetPixel(x,y).ToArgb())motion=true;
     Check(motion,"free leaves move independently at DPI "+dpi);
