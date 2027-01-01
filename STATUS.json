@@ -2,21 +2,15 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2027-01-01",
-  "stage": "accepted_pending_publication",
-  "active_version": "0.9.1",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.9.1",
   "installed_evidence": "Owner reported all installed 0.9.1 checks passed and corrected vines look much better on 2027-01-01 Central; explicit installed acceptance and publication authorization. Owner-reported, not independently observed.",
-  "objective": "Golden pothos variegation correction",
-  "next_action": "Promote the exact accepted 0.9.1 candidate artifact 18419371998 without rebuilding and verify publication; close records.",
-  "owner_action": null,
-  "candidate_run_id": 53184775676,
+  "objective": "Select and agree next Tempo milestone",
+  "next_action": "0.9.1 successfully published; no approved or planned next milestone. Ask owner to select next priority; deferred shell recovery flash and regression coverage remain.",
+  "owner_action": "Select next priority or approve proposed scope",
+  "candidate_run_id": null,
   "proposed": false,
-  "approved_scope": {
-    "version": "0.9.1",
-    "summary": "Correct 0.9.0 blotchy variegation with elongated natural marbling; unchanged approved functional scope",
-    "scope_ref": "docs/scope/0.9.1.md",
-    "acceptance_ref": "docs/scope/0.9.1.md#installed-acceptance",
-    "approval_evidence": "Owner reported 0.9.0 checks passed and explicitly requested visual correction on 2027-01-01 Central."
-  },
-  "published_version": "0.8.1"
+  "approved_scope": null,
+  "published_version": "0.9.1"
 }
