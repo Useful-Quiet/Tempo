@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6), [approved scope and acceptance](docs/scope/0.8.0.md)); owner approved 2027-01-01 Central; candidate requested.
+- **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6), [approved scope and acceptance](docs/scope/0.8.0.md)); owner approved 2027-01-01 Central; candidate built and verified; awaiting installed acceptance.
 
 ## Up next
 None approved.
