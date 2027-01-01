@@ -20,7 +20,7 @@ None.
 - Maintain single explicit candidate trigger, immutable tags, exact-artifact promotion and owner acceptance. No builds for documentation alone.
 
 ## Completed
-- 0.8.1: correct stale Settings version label; centralized assembly-derived display labels and added five regression checks. Exact verified artifact published under one-time owner-authorized direct-publication exception; installed confirmation remains a follow-up.
+- 0.8.1: correct stale Settings version label; centralized assembly-derived display labels and added five regression checks. Exact verified artifact published under one-time owner-authorized direct-publication exception; owner subsequently confirmed successful update and correct version display.
 - 0.8.0: enhanced standalone Month view with calendar-colored appointments, direct details, overflow/day list, responsive compact fallback and preserved per-widget filters. Owner accepted all checks and exact verified artifact published.
 - 0.7.1: optional Rooted Canopy exterior ambient vines, broad overlapping foliage and opaque independently tintable frosted glass backplate. Visual correction accepted by owner and exact verified artifact published; 0.7.0 preview rejected and unpublished.
 - 0.6.0: configurable widget layouts and agenda density, responsive sizing and versioned candidate artifact names. Owner accepted; published exact verified artifact.
