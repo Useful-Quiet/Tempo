@@ -1,13 +1,14 @@
 {
-  "version": "0.8.0",
+  "version": "0.8.1",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "ed6fb1f6ee49cd1ee8357a039fae7940d22fa542",
-  "run_id": 53105833449,
-  "artifact_id": 18387054899,
-  "artifact_digest": "sha256:f2e28471f4587784bd66a4f9d4d37e65c7ffb1853fec4b04876364b7364530b7",
-  "package_digest": "sha256:984c44dc5e790781d6a7c3f676811bfcd537e4ade345c887f04086ad362f3513",
-  "notes": "Tempo 0.8.0 upgrades the standalone Month view with calendar-colored appointment rows, titles and times, direct event details, all-day and multi-day occurrences, overflow indicators and a scrollable daily appointment list. Enlarge the widget for detailed rows; smaller sizes use colored dots with day-list access. Month + agenda stays compact. Existing views, per-widget filters, calendar colors, encrypted settings, themes and decoration are preserved. All 222 automated checks passed, and the owner confirmed installed acceptance and authorized publication. Calendar providers remain read-only. Unsigned development-preview Windows package."
+  "source_sha": "9a0be783fca2e3f1e441e08393b76b5662da8900",
+  "run_id": 53107880333,
+  "artifact_id": 18389181708,
+  "artifact_digest": "sha256:80e0881b586eb07a9255c4591d16effb89c6f0ccea39e5985a2dd33c3f455171",
+  "package_digest": "sha256:e6b1c5092c31159d75782fd30653c3d4b01463eee45f324d2f2e2702fc8bd507",
+  "notes": "Tempo 0.8.1 corrects the stale Settings version label in 0.8.0. Settings, right-click menu, tray and Windows registered display version now derive from the same compiled assembly version. No calendar, widget, settings or updater behavior changes. All 227 automated checks passed, including new runtime and source-contract version display checks. The owner authorized direct publication after CI for this hotfix only; installed verification remains a follow-up. Unsigned development-preview Windows package.",
+  "acceptance_mode": "Owner explicitly authorized hotfix publication after successful automated verification, without separate installed acceptance for 0.8.1 only."
 }
