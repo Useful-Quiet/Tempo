@@ -2,21 +2,15 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2027-01-01",
-  "stage": "publishing",
-  "active_version": "0.8.0",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.8.0",
   "installed_evidence": "Owner confirmed all ten installed acceptance checks for 0.8.0 on 2027-01-01 Central and separately explicitly authorized publication. Owner-reported installed acceptance, not independently observed.",
-  "objective": "Enhanced standalone Month with calendar-colored appointment rows, overflow and compact fallback",
-  "next_action": "Promote exact accepted 0.8.0 candidate, verify stable release metadata/digest/tag, close cycle",
-  "owner_action": null,
-  "candidate_run_id": 53105833449,
+  "objective": "Select and agree the next Tempo milestone",
+  "next_action": "No approved or planned milestone; ask owner to select next priority or propose scope from backlog. Deferred shell recovery flash and calendar regression coverage remain unresolved.",
+  "owner_action": "Select next priority or approve a newly proposed scope",
+  "candidate_run_id": null,
   "proposed": false,
-  "approved_scope": {
-    "version": "0.8.0",
-    "summary": "Enhanced standalone Month view; preserve other views, providers and settings",
-    "scope_ref": "docs/scope/0.8.0.md",
-    "acceptance_ref": "docs/scope/0.8.0.md#installed-acceptance",
-    "approval_evidence": "Owner explicitly approved proposed scope and acceptance criteria on 2027-01-01 Central."
-  },
-  "published_version": "0.7.1"
+  "approved_scope": null,
+  "published_version": "0.8.0"
 }

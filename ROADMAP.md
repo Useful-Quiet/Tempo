@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6), [approved scope and acceptance](docs/scope/0.8.0.md)); owner approved 2027-01-01 Central; candidate built, owner accepted and publication explicitly authorized; exact-artifact promotion requested.
+None.
 
 ## Up next
 None approved.
@@ -20,6 +20,7 @@ None.
 - Maintain single explicit candidate trigger, immutable tags, exact-artifact promotion and owner acceptance. No builds for documentation alone.
 
 ## Completed
+- 0.8.0: enhanced standalone Month view with calendar-colored appointments, direct details, overflow/day list, responsive compact fallback and preserved per-widget filters. Owner accepted all checks and exact verified artifact published.
 - 0.7.1: optional Rooted Canopy exterior ambient vines, broad overlapping foliage and opaque independently tintable frosted glass backplate. Visual correction accepted by owner and exact verified artifact published; 0.7.0 preview rejected and unpublished.
 - 0.6.0: configurable widget layouts and agenda density, responsive sizing and versioned candidate artifact names. Owner accepted; published exact verified artifact.
 - 0.5.0: multiple independent widgets, shared calendar connections and refresh, encrypted per-widget configuration. Owner accepted and published exact candidate; brief shell-recovery flash deferred.
