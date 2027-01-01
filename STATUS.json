@@ -6,11 +6,11 @@
   "active_version": null,
   "installed_version": "0.8.1",
   "installed_evidence": "On 2027-01-01 Central, owner reported that the 0.8.1 update succeeded and the displayed version number is now correct. Owner-reported post-publication update and hotfix confirmation; no independent observation or broader manual checklist claimed. One-time direct-publication exception was recorded before release.",
-  "objective": "Select and agree next Tempo milestone",
-  "next_action": "No approved or planned milestone. Ask owner to select next priority or propose scope from backlog; deferred shell recovery flash and calendar regression coverage remain unresolved.",
-  "owner_action": "Select next priority or approve a newly proposed scope",
+  "objective": "Golden pothos vine palette refinement (provisional 0.9.0)",
+  "next_action": "Present/confirm the proposed scope and acceptance criteria in issue #9 before implementation; owner requested this as the next planned milestone.",
+  "owner_action": "Approve proposed 0.9.0 palette-refinement scope and acceptance criteria",
   "candidate_run_id": null,
-  "proposed": false,
+  "proposed": true,
   "approved_scope": null,
   "published_version": "0.8.1"
 }
