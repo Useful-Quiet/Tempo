@@ -44,39 +44,48 @@ internal static class BotanicalScene {
   Color.FromArgb(48,84,18),Color.FromArgb(91,119,31),Color.FromArgb(31,62,20),
   Color.FromArgb(63,96,25),Color.FromArgb(43,78,27),Color.FromArgb(81,108,27)
  };
- // Golden pothos has irregular, asymmetric yellow-green sectors within
- // predominantly dark blades. Curves are leaf-local and variant-stable, so
- // the pattern bends with each blade without changing between animation ticks.
+ // Pothos variegation is marbled along the blade, not freestanding spots.
+ // Each ribbon tapers along the length, and follows a curved leaf-local
+ // path from shoulder toward tip. Muted olive underpainting and narrower
+ // golden grain create feathered transitions instead of hard round blotches.
+ static void MarbleRibbon(Graphics g,float L,float B,float start,float end,float y0,float y1,float y2,float width,Color light,Color shade,int variant){
+  float span=end-start,mid=start+span*.47f,jag=((variant%5)-2)*width*.10f;
+  using(var p=new GraphicsPath()){
+   p.AddBezier(L*start,B*y0,L*(start+span*.12f),B*(y0-width*.58f),L*(start+span*.24f),B*(y1-width*1.06f),L*mid,B*(y1-width*.73f+jag));
+   p.AddBezier(L*mid,B*(y1-width*.73f+jag),L*(mid+span*.16f),B*(y1-width*.38f),L*(end-span*.18f),B*(y2-width*.16f),L*end,B*y2);
+   p.AddBezier(L*end,B*y2,L*(end-span*.22f),B*(y2+width*.40f),L*(mid+span*.14f),B*(y1+width*.46f),L*mid,B*(y1+width*.81f-jag));
+   p.AddBezier(L*mid,B*(y1+width*.81f-jag),L*(start+span*.24f),B*(y1+width*.59f),L*(start+span*.11f),B*(y0+width*.39f),L*start,B*y0);
+   p.CloseFigure();
+   using(var brush=new LinearGradientBrush(new RectangleF(0,-B*1.15f,L,B*2.3f),light,shade,32f+variant%5*12f))g.FillPath(brush,p);
+  }
+ }
  static void Variegation(Graphics g,float L,float B,int variant,Color green){
   float side=variant%2==0?1f:-1f;
-  float start=.12f+(variant%3)*.075f,end=.82f+(variant%4)*.045f;
-  float depth=variant%4==1?.35f:variant%3==0?.78f:.58f;
-  Color ochre=Mix(Color.FromArgb(197,184,65),Color.FromArgb(155,166,49),variant%3*.25f);
-  using(var patch=new GraphicsPath()){
-   patch.AddBezier(L*start,side*B*.92f,L*(start+.06f),side*B*(1-depth),L*(start+.18f),side*B*.48f,L*(start+.25f),side*B*.38f);
-   patch.AddBezier(L*(start+.25f),side*B*.38f,L*(start+.32f),side*B*.24f,L*(start+.34f),side*B*(.55f-depth*.56f),L*(start+.43f),side*B*(.40f-depth*.36f));
-   patch.AddBezier(L*(start+.43f),side*B*(.40f-depth*.36f),L*.67f,side*B*.32f,L*(end-.09f),side*B*.53f,L*end,side*B*.53f);
-   patch.AddBezier(L*end,side*B*.53f,L*(end-.04f),side*B*1.18f,L*(start+.09f),side*B*1.25f,L*start,side*B*.92f);patch.CloseFigure();
-   using(var brush=new LinearGradientBrush(new RectangleF(0,-B*1.1f,L,B*2.2f),Mix(ochre,green,.16f),Mix(ochre,Color.FromArgb(118,129,37),.38f),side>0?55f:125f))
-    g.FillPath(brush,patch);
-  }
-  // A smaller discontinuous fleck on the opposite side prevents a uniform
-  // two-tone division. Some dark blades carry only a muted, narrow accent.
-  float pos=.26f+(variant%5)*.08f,span=variant%3==1?.21f:.30f;
-  using(var fleck=new GraphicsPath()){
-   fleck.AddBezier(L*pos,-side*B*.43f,L*(pos+.04f),-side*B*.78f,L*(pos+span*.6f),-side*B*.73f,L*(pos+span),-side*B*.37f);
-   fleck.AddBezier(L*(pos+span),-side*B*.37f,L*(pos+span*.72f),-side*B*.50f,L*(pos+.12f),-side*B*.23f,L*pos,-side*B*.43f);fleck.CloseFigure();
-   using(var brush=new SolidBrush(Mix(ochre,green,variant%3==1?.62f:.27f)))g.FillPath(brush,fleck);
-  }
-  // Slim, muted olive transition streak along the sector's interior margin.
-  using(var pen=new Pen(Color.FromArgb(115,Mix(green,ochre,.60f)),Math.Max(.6f,B*.092f))){
-   pen.StartCap=LineCap.Round;pen.EndCap=LineCap.Round;
-   g.DrawBezier(pen,L*(start+.08f),side*B*.56f,L*(start+.21f),side*B*.29f,L*.57f,side*B*.30f,L*(end-.07f),side*B*.41f);
-  }
+  float strength=variant%3==1?.59f:variant%3==0?.91f:1.02f;
+  Color gold=Mix(Color.FromArgb(217,201,71),Color.FromArgb(164,173,47),variant%3*.29f);
+  Color olive=Mix(green,gold,.58f),warm=Mix(gold,green,.11f),shaded=Mix(gold,green,.33f);
+  float start=variant%3==1?.13f:variant%2==0?-.05f:.035f;
+  float end=variant%3==1?.91f:1.02f;
+  // The primary irregular streak is continuous with the shoulder and
+  // tapers into the tip. Its muted halo gives it a natural marbled edge.
+  float y0=side*(.20f+variant%4*.13f),y1=side*(.29f+variant%4*.13f),y2=side*(.035f+variant%3*.08f);
+  MarbleRibbon(g,L,B,start,end,y0,y1,y2,.39f*strength,olive,Mix(olive,green,.16f),variant);
+  MarbleRibbon(g,L,B,start+.03f,end-.04f,y0,y1+side*.025f,y2,.24f*strength,warm,shaded,variant+1);
+  // A second, winding streak on the other side varies in length, width and
+  // trajectory. Both extend lengthwise rather than forming isolated spots.
+  float s2=.06f+variant%4*.055f,e2=.79f+variant%5*.035f;
+  float y20=-side*(.56f-variant%3*.1f),y21=-side*(.40f+variant%3*.095f),y22=-side*.07f;
+  MarbleRibbon(g,L,B,s2,e2,y20,y21,y22,.28f*strength,olive,Mix(olive,green,.22f),variant+2);
+  if(variant%3!=1)MarbleRibbon(g,L,B,s2+.02f,e2-.025f,y20,y21-side*.035f,y22,.16f*strength,Mix(warm,olive,.13f),shaded,variant+3);
+  // Fine interleaved veins of color break up the broad ribbons; avoid dots,
+  // same-width stripes or repeated circular islands.
+  MarbleRibbon(g,L,B,.17f+variant%3*.04f,.88f,side*.69f,side*.60f,side*.21f,.075f*strength,variant%3==1?olive:Mix(warm,olive,.24f),olive,variant+4);
+  MarbleRibbon(g,L,B,.10f+variant%5*.025f,.90f,-side*.22f,-side*.13f,-side*.035f,.075f*strength,Mix(olive,gold,.25f),Mix(olive,green,.16f),variant+5);
+  MarbleRibbon(g,L,B,start+.10f,end-.10f,y0+side*.045f,y1+side*.025f,y2,.055f*strength,Mix(green,olive,.24f),Mix(green,olive,.42f),variant+6);
  }
  // Broad ovate and soft heart-shaped silhouettes: the approved design uses
  // large blades with distinct shoulders rather than thin lanceolate leaves.
- static void Leaf(Graphics g,PointF stem,float angle,float length,float breadth,int variant){
+ internal static void Leaf(Graphics g,PointF stem,float angle,float length,float breadth,int variant){
   var state=g.Save();g.TranslateTransform(stem.X,stem.Y);g.RotateTransform(angle);
   float L=length,B=breadth*.5f, bend=((variant%5)-2)*B*.13f;
   float shoulder=variant%3==0?-.12f:-.045f;
