@@ -9,7 +9,7 @@ None.
 None approved.
 
 ## Planned
-None.
+- **0.9.0 (provisional) — Golden pothos vine palette refinement**: [#9](https://github.com/Useful-Quiet/Tempo/issues/9). Owner requested this as the next-release milestone on 2027-01-01 Central. Refine Rooted Canopy with deep forest/olive greens, natural leaf-to-leaf variation and restrained warm golden/yellow-green variegation; retain existing motion, placement, silhouettes, glass tint, readability and preferences. Proposed scope and acceptance criteria in #9 await explicit implementation approval.
 
 ## Backlog
 - [#5](https://github.com/Useful-Quiet/Tempo/issues/5): investigate brief widget flash during Show Desktop / Explorer recovery (cosmetic; owner deferred, not approved for implementation).
