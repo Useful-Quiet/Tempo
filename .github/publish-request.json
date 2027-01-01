@@ -1,13 +1,13 @@
 {
-  "version": "0.7.1",
+  "version": "0.8.0",
   "repository_id": 1495896171,
   "accepted": true,
   "accepted_by": "David Lee",
   "workflow_id": 453079954,
-  "source_sha": "bad8143fe01bb02336703c5a42f10b7b5243c51a",
-  "run_id": 50941196222,
-  "artifact_id": 17497756839,
-  "artifact_digest": "sha256:f7c3a3d21062e965627c0627bdbf608826f5db3640d0187123f349942a5e4ff8",
-  "package_digest": "sha256:d83d194ab2fd19863711e0dbd567d820bf309b71a65561795768c9efe9391088",
-  "notes": "Tempo 0.7.1 introduces optional Rooted Canopy exterior foliage with a gently moving, naturally attached vine, broad overlapping leaves and varied greens, and a muted simulated frosted-glass backing. Each widget has an independent glass color selector with presets, custom RGB/hex, and reset; the solid calendar face and layout stay unchanged. Motion honors existing animations and system preferences. This corrected candidate replaces the unpublished 0.7.0 visual preview. All 202 automated checks passed, and the owner accepted the corrected candidate and explicitly approved publication. The backplate is opaque simulated glass rather than wallpaper blur. Exterior foliage can be cropped at screen edges. The prior desktop recovery flash remains deferred. Unsigned development-preview Windows package."
+  "source_sha": "ed6fb1f6ee49cd1ee8357a039fae7940d22fa542",
+  "run_id": 53105833449,
+  "artifact_id": 18387054899,
+  "artifact_digest": "sha256:f2e28471f4587784bd66a4f9d4d37e65c7ffb1853fec4b04876364b7364530b7",
+  "package_digest": "sha256:984c44dc5e790781d6a7c3f676811bfcd537e4ade345c887f04086ad362f3513",
+  "notes": "Tempo 0.8.0 upgrades the standalone Month view with calendar-colored appointment rows, titles and times, direct event details, all-day and multi-day occurrences, overflow indicators and a scrollable daily appointment list. Enlarge the widget for detailed rows; smaller sizes use colored dots with day-list access. Month + agenda stays compact. Existing views, per-widget filters, calendar colors, encrypted settings, themes and decoration are preserved. All 222 automated checks passed, and the owner confirmed installed acceptance and authorized publication. Calendar providers remain read-only. Unsigned development-preview Windows package."
 }
