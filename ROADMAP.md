@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-None.
+- **0.8.1 — Stale Settings version label hotfix** ([#8](https://github.com/Useful-Quiet/Tempo/issues/8), [approved scope](docs/scope/0.8.1.md)); owner approved 2027-01-01 Central and authorized direct exact-artifact publication after successful CI without separate installed-acceptance pause for this hotfix only. Candidate requested.
 
 ## Up next
 None approved.

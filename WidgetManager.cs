@@ -64,7 +64,7 @@ internal sealed class WidgetContext : ApplicationContext {
   // Commit the legacy import before opening windows. Never overwrite unreadable storage.
   WidgetStore.Save(WidgetStore.DirectoryPath,profiles);
   Current=this;
-  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text="Tempo "+typeof(Tempo).Assembly.GetName().Version.ToString(3)+" (preview)",Visible=true,ContextMenuStrip=trayMenu};
+  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text=AppVersion.TrayLabel,Visible=true,ContextMenuStrip=trayMenu};
   trayMenu.Opening+=(s,e)=>BuildTrayMenu();
   tray.DoubleClick+=(s,e)=>{if(Widgets.Count==0)AddWidget();else foreach(var widget in Widgets.ToArray())widget.RevealWidget();};
   foreach(var p in profiles)Widgets.Add(new Tempo(p));

@@ -144,6 +144,7 @@ static class DesktopRegression {
   WidgetChecks();
   LayoutChecks();
   MonthChecks();
+  VersionChecks();
   Console.WriteLine("Passed "+count+" desktop placement, DPI and widget regression checks.");
  }
  static void LayoutChecks(){
@@ -173,6 +174,13 @@ static class DesktopRegression {
   Check(WidgetLayout.ClipHit(new Rectangle(20,100,300,39),viewport).IsEmpty,"no hit outside agenda pane");
  }
 
+ static void VersionChecks(){
+  string version=typeof(Tempo).Assembly.GetName().Version.ToString(3);
+  Check(AppVersion.Number==version,"display version is compiled assembly version");
+  Check(AppVersion.SettingsLabel=="Version "+version,"settings version label");
+  Check(AppVersion.MenuLabel=="Version "+version+" preview","context menu version label");
+  Check(AppVersion.TrayLabel=="Tempo "+version+" (preview)","tray version label");
+ }
  static void MonthChecks(){
   var january=new DateTime(2027,1,15);
   var grid=new MonthGrid(new Rectangle(12,51,736,470),january);

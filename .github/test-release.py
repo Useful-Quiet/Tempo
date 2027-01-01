@@ -71,5 +71,17 @@ class Checks(unittest.TestCase):
         for version in ("v0.6.0", "0.6", "../0.6.0"):
             with self.assertRaises(RuntimeError): c.candidate_package_name(version)
 
+    def test_version_display_has_no_stale_literals(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        for path in root.glob("*.cs"):
+            self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r'"(?:Version\s+|Tempo\s+)\d+\.\d+\.\d+', path.name)
+        tempo = (root / "Tempo.cs").read_text(encoding="utf-8-sig")
+        manager = (root / "WidgetManager.cs").read_text(encoding="utf-8-sig")
+        installer = (root / "Installer.cs").read_text(encoding="utf-8-sig")
+        self.assertIn("t.Txt(g,AppVersion.SettingsLabel", tempo)
+        self.assertIn("new ToolStripMenuItem(AppVersion.MenuLabel)", tempo)
+        self.assertIn("Text=AppVersion.TrayLabel", manager)
+        self.assertIn('k.SetValue("DisplayVersion",AppVersion.Number)', installer)
+
 if __name__ == "__main__":
     unittest.main()

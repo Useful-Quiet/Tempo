@@ -1,8 +1,11 @@
 # Tempo — current project context
 
 ## Current checkpoint — 2027-01-01 Central
-Source, owner-accepted installed candidate and latest published stable version: **0.8.0**. Owner confirmed all ten installed acceptance checks and explicitly authorized publication; exact accepted package promoted and verified with no rebuild. [Approved scope](docs/scope/0.8.0.md), [#6](https://github.com/Useful-Quiet/Tempo/issues/6). No active candidate, approved Up next scope or Planned milestone. Ask owner to choose the next priority; deferred shell recovery flash ([#5](https://github.com/Useful-Quiet/Tempo/issues/5)) and cross-cutting regression coverage ([#3](https://github.com/Useful-Quiet/Tempo/issues/3)) remain unresolved. See [ROADMAP.md](ROADMAP.md) and [STATUS.json](STATUS.json).
+Source milestone **0.8.1** — narrow version-label hotfix ([scope](docs/scope/0.8.1.md), [#8](https://github.com/Useful-Quiet/Tempo/issues/8)); published stable and last owner-accepted installed version remain 0.8.0. Owner explicitly approved hotfix scope and publication after successful automated checks on 2027-01-01 Central, waiving the separate installed-acceptance pause for 0.8.1 only. No installed 0.8.1 acceptance claimed. Candidate requested; Windows CI and reservation pending. Deferred shell recovery flash ([#5](https://github.com/Useful-Quiet/Tempo/issues/5)) and cross-cutting regression coverage ([#3](https://github.com/Useful-Quiet/Tempo/issues/3)) remain unresolved.
 
+
+## 0.8.1 implementation
+Settings panel retained a hardcoded 0.7.1 label in published 0.8.0. Centralized human-readable assembly version for Settings, context menu, tray and registered display version. Added runtime formatter assertions and source-contract checks for stale literals/call sites. No update security or app behavior changes; candidate CI pending.
 
 ## 0.8.0 implementation
 Standalone Month uses responsive date cells with calendar-colored appointment rows and timed labels, all-day/continuation handling, overflow and a scrollable day list with keyboard and pointer selection. Compact dots remain at small sizes; both event/overflow hits precede day hits. Existing filtered event snapshot and details are reused; Month + agenda stays compact. Month-grid geometry and synthetic event tests added to desktop regression suite. Calendar providers, cache, settings and release security remain unchanged. Version menu/tray labels derive from assembly version. No local Windows compiler available; Windows CI succeeded.
@@ -39,4 +42,4 @@ Owner explicitly approved the scope and acceptance criteria on 2026-12-16 Centra
 - [Validation archive through 0.5.0](docs/validation/through-0.5.0.md), [history through 0.4.1](docs/validation/through-0.4.1.md), [CHANGELOG.md](CHANGELOG.md). Historical dates/statuses are not current instructions.
 
 ## Next action
-No active or approved upcoming scope and no Planned milestone. Ask owner to select a priority or propose a narrowly scoped backlog milestone with acceptance criteria. Follow shared CONTEXT.md; do not infer approval from issue ordering.
+Verify candidate CI, artifact/digests and lightweight tag; then separate exact-artifact publication under the owner-authorized hotfix exception. No rebuild or claim of installed 0.8.1 acceptance.

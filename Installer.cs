@@ -25,7 +25,7 @@ static class Installer {
    if(File.Exists(Exe)){if(File.Exists(backup))File.Delete(backup);File.Replace(stage,Exe,backup);}else File.Move(stage,Exe);
   }
   using(var k=Registry.CurrentUser.CreateSubKey(Key)){
-   k.SetValue("DisplayName","Tempo");k.SetValue("DisplayVersion",Assembly.GetExecutingAssembly().GetName().Version.ToString(3));k.SetValue("Publisher","Useful Quiet");k.SetValue("InstallLocation",Dir);k.SetValue("DisplayIcon",Exe);k.SetValue("UninstallString",Quote(Exe)+" --uninstall");k.SetValue("NoModify",1);k.SetValue("NoRepair",1);
+   k.SetValue("DisplayName","Tempo");k.SetValue("DisplayVersion",AppVersion.Number);k.SetValue("Publisher","Useful Quiet");k.SetValue("InstallLocation",Dir);k.SetValue("DisplayIcon",Exe);k.SetValue("UninstallString",Quote(Exe)+" --uninstall");k.SetValue("NoModify",1);k.SetValue("NoRepair",1);
   }
   string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Tempo");
   Directory.CreateDirectory(menu);
