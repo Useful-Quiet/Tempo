@@ -2,15 +2,21 @@
   "schema_version": 1,
   "app": "Tempo",
   "recorded_date": "2027-01-01",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "candidate_building",
+  "active_version": "0.9.0",
   "installed_version": "0.8.1",
   "installed_evidence": "On 2027-01-01 Central, owner reported that the 0.8.1 update succeeded and the displayed version number is now correct. Owner-reported post-publication update and hotfix confirmation; no independent observation or broader manual checklist claimed. One-time direct-publication exception was recorded before release.",
-  "objective": "Golden pothos vine palette refinement (provisional 0.9.0)",
-  "next_action": "Present/confirm the proposed scope and acceptance criteria in issue #9 before implementation; owner requested this as the next planned milestone.",
-  "owner_action": "Approve proposed 0.9.0 palette-refinement scope and acceptance criteria",
+  "objective": "Golden pothos vine palette refinement",
+  "next_action": "Request one candidate-only GitHub Actions build; verify compilation, checks, artifact and tag before installed acceptance.",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null,
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.9.0",
+    "summary": "Golden pothos vine palette refinement",
+    "scope_ref": "docs/scope/0.9.0.md",
+    "acceptance_ref": "docs/scope/0.9.0.md#installed-acceptance-checklist",
+    "approval_evidence": "Owner explicitly approved proposed scope and acceptance criteria for 0.9.0 and authorized development on 2027-01-01 Central."
+  },
   "published_version": "0.8.1"
 }
