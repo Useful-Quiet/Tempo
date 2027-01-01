@@ -1,7 +1,10 @@
 # Tempo — current project context
 
 ## Current checkpoint — 2027-01-01 Central
-Source and latest published stable version: **0.8.1**, a narrow stale-version-label hotfix ([scope](docs/scope/0.8.1.md), [#8](https://github.com/Useful-Quiet/Tempo/issues/8)). All 227 automated checks passed; owner authorized direct exact-artifact publication without a separate installed-acceptance pause for this hotfix only. Owner subsequently confirmed successful 0.8.1 update and correct displayed version. Source, latest published and owner-reported installed version are 0.8.1. No active candidate or approved upcoming milestone; owner requested the golden pothos vine palette refinement as the next planned priority ([#9](https://github.com/Useful-Quiet/Tempo/issues/9), provisional 0.9.0). Deferred shell recovery flash ([#5](https://github.com/Useful-Quiet/Tempo/issues/5)) and cross-cutting regression coverage ([#3](https://github.com/Useful-Quiet/Tempo/issues/3)) remain unresolved.
+**0.9.0** owner-approved development cycle: golden pothos palette for Rooted Canopy ([approved scope](docs/scope/0.9.0.md), [#9](https://github.com/Useful-Quiet/Tempo/issues/9)). Owner explicitly approved scope and acceptance criteria on 2027-01-01 Central. Baseline 0.8.1 source matched its tag; 0.9.0 ref was absent before implementation. Last recorded stable and owner-reported installed version 0.8.1; live latest-release browser check unavailable, prior verified publication evidence below. 0.9.0 candidate not yet built or accepted. Deferred shell recovery flash ([#5](https://github.com/Useful-Quiet/Tempo/issues/5)) and cross-cutting regression coverage ([#3](https://github.com/Useful-Quiet/Tempo/issues/3)) remain unresolved.
+
+## 0.9.0 implementation
+Native BotanicalScene renderer uses darker rich green blades, asymmetric leaf-local golden/olive variegation with deterministic variant patterns, coordinated stem/vein shading. Existing leaf geometry, layering, wind, glass tint, calendar/desktop behavior and settings stay intact. Added eight pixel-render and independent tint checks at 96/144 DPI. Local Windows .NET Framework compilation passed (existing compiler warnings); 126 desktop/DPI/widget, 37 updater and 57 subscription checks passed. Inspected synthetic native-renderer preview; richer green and warm yellow sectors visible. No live installed interaction tested and no publication authorization.
 
 
 ## 0.8.1 implementation
@@ -47,4 +50,4 @@ Owner explicitly approved the scope and acceptance criteria on 2026-12-16 Centra
 - [Validation archive through 0.5.0](docs/validation/through-0.5.0.md), [history through 0.4.1](docs/validation/through-0.4.1.md), [CHANGELOG.md](CHANGELOG.md). Historical dates/statuses are not current instructions.
 
 ## Next action
-Next planned priority: **0.9.0 (provisional) — golden pothos vine palette refinement** ([#9](https://github.com/Useful-Quiet/Tempo/issues/9)). Owner requested this roadmap milestone on 2027-01-01 Central; present/confirm the proposed scope and acceptance criteria before implementation. Keep rendering behavior, calendar functionality, glass controls and saved settings intact. Compare installed visual output to the owner’s reference privately. Normal installed acceptance and separate exact-artifact publication gates remain in force; no new candidate authorized.
+Request one candidate-only build for 0.9.0 after source and scope records are committed. Verify exact package, run, digest and reservation; obtain installed acceptance and separate explicit publication approval.
