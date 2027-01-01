@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.9.0 — Golden pothos vine palette refinement** ([approved scope and acceptance](docs/scope/0.9.0.md), [#9](https://github.com/Useful-Quiet/Tempo/issues/9)). Owner explicitly approved scope and acceptance criteria on 2027-01-01 Central. Keep normal installed acceptance and separate publication gates.
+- **0.9.1 — Golden pothos variegation correction** ([approved correction](docs/scope/0.9.1.md), [#9](https://github.com/Useful-Quiet/Tempo/issues/9)). Owner reported 0.9.0 checks passed but requested correction of blotchy variegation on 2027-01-01 Central. Preserve reserved 0.9.0 candidate, do not publish; 0.9.1 requires visual acceptance and separate publication approval.
 
 ## Up next
 None approved.
