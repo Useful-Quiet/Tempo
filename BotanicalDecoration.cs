@@ -40,10 +40,40 @@ internal static class BotanicalScene {
  static PointF Pt(float x,float y){return new PointF(x,y);}
  static PointF Add(PointF p,float angle,float length){double a=angle*Math.PI/180;return Pt(p.X+(float)Math.Cos(a)*length,p.Y+(float)Math.Sin(a)*length);}
  static readonly Color[] Greens={
-  Color.FromArgb(132,165,73),Color.FromArgb(75,117,64),Color.FromArgb(173,189,99),
-  Color.FromArgb(101,144,64),Color.FromArgb(198,205,119),Color.FromArgb(63,105,63),
-  Color.FromArgb(153,178,104),Color.FromArgb(114,150,83),Color.FromArgb(104,133,58)
+  Color.FromArgb(55,91,22),Color.FromArgb(35,69,20),Color.FromArgb(74,105,24),
+  Color.FromArgb(48,84,18),Color.FromArgb(91,119,31),Color.FromArgb(31,62,20),
+  Color.FromArgb(63,96,25),Color.FromArgb(43,78,27),Color.FromArgb(81,108,27)
  };
+ // Golden pothos has irregular, asymmetric yellow-green sectors within
+ // predominantly dark blades. Curves are leaf-local and variant-stable, so
+ // the pattern bends with each blade without changing between animation ticks.
+ static void Variegation(Graphics g,float L,float B,int variant,Color green){
+  float side=variant%2==0?1f:-1f;
+  float start=.12f+(variant%3)*.075f,end=.82f+(variant%4)*.045f;
+  float depth=variant%4==1?.35f:variant%3==0?.78f:.58f;
+  Color ochre=Mix(Color.FromArgb(197,184,65),Color.FromArgb(155,166,49),variant%3*.25f);
+  using(var patch=new GraphicsPath()){
+   patch.AddBezier(L*start,side*B*.92f,L*(start+.06f),side*B*(1-depth),L*(start+.18f),side*B*.48f,L*(start+.25f),side*B*.38f);
+   patch.AddBezier(L*(start+.25f),side*B*.38f,L*(start+.32f),side*B*.24f,L*(start+.34f),side*B*(.55f-depth*.56f),L*(start+.43f),side*B*(.40f-depth*.36f));
+   patch.AddBezier(L*(start+.43f),side*B*(.40f-depth*.36f),L*.67f,side*B*.32f,L*(end-.09f),side*B*.53f,L*end,side*B*.53f);
+   patch.AddBezier(L*end,side*B*.53f,L*(end-.04f),side*B*1.18f,L*(start+.09f),side*B*1.25f,L*start,side*B*.92f);patch.CloseFigure();
+   using(var brush=new LinearGradientBrush(new RectangleF(0,-B*1.1f,L,B*2.2f),Mix(ochre,green,.16f),Mix(ochre,Color.FromArgb(118,129,37),.38f),side>0?55f:125f))
+    g.FillPath(brush,patch);
+  }
+  // A smaller discontinuous fleck on the opposite side prevents a uniform
+  // two-tone division. Some dark blades carry only a muted, narrow accent.
+  float pos=.26f+(variant%5)*.08f,span=variant%3==1?.21f:.30f;
+  using(var fleck=new GraphicsPath()){
+   fleck.AddBezier(L*pos,-side*B*.43f,L*(pos+.04f),-side*B*.78f,L*(pos+span*.6f),-side*B*.73f,L*(pos+span),-side*B*.37f);
+   fleck.AddBezier(L*(pos+span),-side*B*.37f,L*(pos+span*.72f),-side*B*.50f,L*(pos+.12f),-side*B*.23f,L*pos,-side*B*.43f);fleck.CloseFigure();
+   using(var brush=new SolidBrush(Mix(ochre,green,variant%3==1?.62f:.27f)))g.FillPath(brush,fleck);
+  }
+  // Slim, muted olive transition streak along the sector's interior margin.
+  using(var pen=new Pen(Color.FromArgb(115,Mix(green,ochre,.60f)),Math.Max(.6f,B*.092f))){
+   pen.StartCap=LineCap.Round;pen.EndCap=LineCap.Round;
+   g.DrawBezier(pen,L*(start+.08f),side*B*.56f,L*(start+.21f),side*B*.29f,L*.57f,side*B*.30f,L*(end-.07f),side*B*.41f);
+  }
+ }
  // Broad ovate and soft heart-shaped silhouettes: the approved design uses
  // large blades with distinct shoulders rather than thin lanceolate leaves.
  static void Leaf(Graphics g,PointF stem,float angle,float length,float breadth,int variant){
@@ -62,23 +92,24 @@ internal static class BotanicalScene {
    using(var b=new SolidBrush(Color.FromArgb(48,14,25,13)))g.FillPath(b,p);
    g.Restore(shadow);
    using(var br=new LinearGradientBrush(new RectangleF(-L*.16f,-B*1.1f,L*1.22f,B*2.25f),
-    Mix(c,Color.FromArgb(240,239,176),.32f),Mix(c,Color.FromArgb(32,62,38),.32f),38f+variant%4*10f)){
+    Mix(c,Color.FromArgb(160,181,74),.31f),Mix(c,Color.FromArgb(18,38,12),.33f),38f+variant%4*10f)){
     var blend=new ColorBlend(3);
-    blend.Colors=new[]{Mix(c,Color.FromArgb(244,240,184),.36f),c,Mix(c,Color.FromArgb(36,68,41),.30f)};
+    blend.Colors=new[]{Mix(c,Color.FromArgb(170,186,78),.30f),c,Mix(c,Color.FromArgb(17,37,14),.30f)};
     blend.Positions=new[]{0f,.48f,1f};br.InterpolationColors=blend;g.FillPath(br,p);
    }
    var clipped=g.Save();g.SetClip(p,CombineMode.Intersect);
+   Variegation(g,L,B,variant,c);
    using(var fold=new GraphicsPath()){
     fold.AddBezier(0,0,L*.30f,-B*.13f,L*.71f,B*.08f,L,bend);
     fold.AddBezier(L,bend,L*.79f,B*.29f+bend,L*.62f,B*1.02f,L*.32f,B*.87f);
     fold.AddBezier(L*.32f,B*.87f,L*.085f,B*1.02f,L*shoulder,B*.45f,0,0);fold.CloseFigure();
-    using(var brush=new LinearGradientBrush(new RectangleF(0,-B,L,B*2.1f),Color.FromArgb(8,19,44,20),Color.FromArgb(53,19,44,20),90f))g.FillPath(brush,fold);
+    using(var brush=new LinearGradientBrush(new RectangleF(0,-B,L,B*2.1f),Color.FromArgb(8,15,34,12),Color.FromArgb(56,15,34,12),90f))g.FillPath(brush,fold);
    }
-   using(var vein=new Pen(Color.FromArgb(127,Mix(c,Color.FromArgb(232,237,181),.42f)),.88f)){
+   using(var vein=new Pen(Color.FromArgb(119,Mix(c,Color.FromArgb(166,180,86),.46f)),.88f)){
     vein.StartCap=LineCap.Round;vein.EndCap=LineCap.Round;
     g.DrawBezier(vein,0,0,L*.28f,-B*.09f,L*.71f,B*.08f,L,bend);
    }
-   using(var vein=new Pen(Color.FromArgb(59,Mix(c,Color.FromArgb(224,231,169),.48f)),.56f)){
+   using(var vein=new Pen(Color.FromArgb(62,Mix(c,Color.FromArgb(154,171,73),.48f)),.56f)){
     for(int j=0;j<3;j++){
      float x=L*(.19f+j*.18f),r=B*(.71f-j*.15f);
      g.DrawBezier(vein,x,0,x+L*.10f,-r*.2f,x+L*.12f,-r*.72f,x+L*.18f,-r);
@@ -87,7 +118,7 @@ internal static class BotanicalScene {
    }
    g.Restore(clipped);
    // Deliberately no bright outline around the blade.
-   Stroke(g,p,Color.FromArgb(65,38,64,29),.45f);
+   Stroke(g,p,Color.FromArgb(65,23,47,13),.45f);
   }
   g.Restore(state);
  }
@@ -100,7 +131,7 @@ internal static class BotanicalScene {
   float sway=Sway(v,phase,moving)*.52f;PointF tip=Add(from,angle+sway,reach*scale);
   using(var p=new GraphicsPath()){
    p.AddBezier(from,Add(from,angle+27,reach*scale*.39f),Add(tip,angle+161,reach*scale*.30f),tip);
-   Stroke(g,p,Color.FromArgb(60,79,34),1.8f*scale);Stroke(g,p,Color.FromArgb(137,154,73),.87f*scale);
+   Stroke(g,p,Color.FromArgb(45,68,18),1.8f*scale);Stroke(g,p,Color.FromArgb(109,133,38),.87f*scale);
   }
   return tip;
  }
@@ -118,7 +149,7 @@ internal static class BotanicalScene {
     p.AddBezier(x,y,x+9,y-9*d,x+14,y-2*d,x+9,y+5*d);
     p.AddBezier(x+9,y+5*d,x+5,y+8*d,x+3,y+3*d,x+7,y+2*d);
    }
-   Stroke(g,p,Color.FromArgb(62,78,33),1.75f);Stroke(g,p,Color.FromArgb(153,169,85),.78f);
+   Stroke(g,p,Color.FromArgb(46,69,19),1.75f);Stroke(g,p,Color.FromArgb(125,143,48),.78f);
   }
  }
  static void Glass(Graphics g,float w,float h,Color tint){
@@ -234,7 +265,7 @@ internal static class BotanicalScene {
   using(var p=new GraphicsPath()){
    p.AddCurve(anchors.ToArray(),.39f);
    var shade=g.Save();g.TranslateTransform(1.7f,1.4f);Stroke(g,p,Color.FromArgb(105,20,32,16),5.1f);g.Restore(shade);
-   Stroke(g,p,Color.FromArgb(60,78,34),3.25f);Stroke(g,p,Color.FromArgb(129,150,66),1.65f);
+   Stroke(g,p,Color.FromArgb(44,69,17),3.25f);Stroke(g,p,Color.FromArgb(105,133,39),1.65f);
   }
   Tendril(g,a[2],false,0);Tendril(g,a[4],false,1);Tendril(g,a[6],false,2);Tendril(g,a[8],false,3);
   Tendril(g,b[0],true,0);Tendril(g,b[2],true,0);Tendril(g,b[4],true,0);Tendril(g,b[6],true,1);
