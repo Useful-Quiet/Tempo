@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 
 // Deterministic placement decisions only: interactive Explorer/Win+D is an
 // installed-app acceptance gate, not something the hosted runner can prove.
@@ -142,6 +143,7 @@ static class DesktopRegression {
   Check(DpiSupport.DialogDpi(new Size(388,660),new Rectangle(0,0,3840,2120),192)==192,"full dpi when room available");
   WidgetChecks();
   LayoutChecks();
+  MonthChecks();
   Console.WriteLine("Passed "+count+" desktop placement, DPI and widget regression checks.");
  }
  static void LayoutChecks(){
@@ -169,6 +171,63 @@ static class DesktopRegression {
   var viewport=new Rectangle(400,100,300,160);
   Check(WidgetLayout.ClipHit(new Rectangle(401,85,298,39),viewport)==new Rectangle(401,100,298,24),"partially visible row clipped");
   Check(WidgetLayout.ClipHit(new Rectangle(20,100,300,39),viewport).IsEmpty,"no hit outside agenda pane");
+ }
+
+ static void MonthChecks(){
+  var january=new DateTime(2027,1,15);
+  var grid=new MonthGrid(new Rectangle(12,51,736,470),january);
+  Check(grid.Start==new DateTime(2026,12,27),"month has preceding dates");
+  Check(grid.Start.AddDays(41)==new DateTime(2027,2,6),"six-week month includes following dates");
+  Check(new MonthGrid(new Rectangle(12,51,736,470),new DateTime(2028,2,1)).Start==new DateTime(2028,1,30),"leap month starts correctly");
+  Check(grid.Detailed,"wide month shows appointments");
+  Check(!new MonthGrid(new Rectangle(12,51,336,470),january).Detailed,"narrow month uses dots");
+  Check(!new MonthGrid(new Rectangle(12,51,736,230),january).Detailed,"short month uses dots");
+  var one=new MonthGrid(new Rectangle(12,51,576,330),january);
+  Check(one.Detailed&&MonthGrid.Capacity(one.Cell(0))==1,"wide short widget supports one event row");
+  Check(MonthGrid.VisibleCount(1,4)==1,"one-row day keeps first appointment");
+  var header=MonthGrid.Overflow(one.Cell(0),4);
+  Check(!header.IsEmpty&&!header.IntersectsWith(MonthGrid.Row(one.Cell(0),0)),"one-row overflow occupies date header");
+  Check(MonthGrid.VisibleCount(2,2)==2&&MonthGrid.VisibleCount(3,5)==2&&MonthGrid.VisibleCount(0,5)==0,"row capacity and overflow reservation");
+  Check(MonthGrid.Overflow(grid.Cell(0),0).IsEmpty,"empty day has no overflow target");
+  foreach(int w in new[]{180,296,336,576,736,1200})foreach(int h in new[]{125,230,330,470,900}){
+   var area=new Rectangle(12,51,w,h);var layout=new MonthGrid(area,january);
+   for(int i=0;i<42;i++){
+    var cell=layout.Cell(i);
+    if(!area.Contains(cell)||cell.Width<=0||cell.Height<=0)throw new Exception("bounded month cell");
+    for(int j=0;j<i;j++)if(cell.IntersectsWith(layout.Cell(j)))throw new Exception("month cells overlap");
+    if(layout.Detailed){
+     int capacity=MonthGrid.Capacity(cell);if(capacity<1)throw new Exception("detailed mode without usable row");
+     var last=Rectangle.Empty;
+     for(int j=0;j<capacity;j++){var row=MonthGrid.Row(cell,j);if(!cell.Contains(row)||row.Height<16||last.IntersectsWith(row))throw new Exception("event row geometry");last=row;}
+     var overflow=MonthGrid.Overflow(cell,capacity+3);
+     if(!cell.Contains(overflow)||overflow.IsEmpty)throw new Exception("bounded overflow hit");
+     for(int j=0;j<MonthGrid.VisibleCount(capacity,capacity+3);j++)if(overflow.IntersectsWith(MonthGrid.Row(cell,j)))throw new Exception("overflow overlaps visible appointment hit");
+    }
+   }
+  }
+  Check(true,"30 grid sizes and 1260 cells: bounded geometry and distinct hits");
+  var logical=WidgetLayout.Calculate("Month","Stacked",800,560).Month;
+  var scaled=WidgetLayout.Calculate("Month","Stacked",DpiSupport.Scale(1200,144,96),DpiSupport.Scale(840,144,96)).Month;
+  Check(new MonthGrid(logical,january).Cell(8)==new MonthGrid(scaled,january).Cell(8),"month grid DPI-independent");
+  var d=new DateTime(2027,1,9);
+  var allDay=new Entry(d.AddDays(-1),"Leave","Personal",Color.DarkSeaGreen){AllDay=true,End=d.AddDays(1),CalendarId="personal"};
+  var timed=new Entry(d.AddHours(9),"Meeting","Work",Color.Goldenrod){End=d.AddHours(10),CalendarId="work"};
+  var overnight=new Entry(d.AddDays(-1).AddHours(22),"Overnight","Work",Color.Goldenrod){End=d.AddHours(2),CalendarId="work"};
+  var midnight=new Entry(d.AddDays(-1).AddHours(23),"Ends at midnight","Work",Color.Goldenrod){End=d,CalendarId="work"};
+  var instant=new Entry(d.AddHours(14),"Reminder","Personal",Color.Salmon){CalendarId="personal"};
+  var nextDay=new Entry(d.AddDays(1),"Tomorrow","Personal",Color.Salmon);
+  var entries=new[]{nextDay,instant,midnight,timed,overnight,allDay};
+  var day=MonthGrid.ForDay(entries,d);
+  Check(day.SequenceEqual(new[]{allDay,overnight,timed,instant}),"all-day first, chronological, excludes midnight end and next day");
+  Check(!MonthGrid.Occurs(allDay,d.AddDays(1))&&MonthGrid.Occurs(allDay,d.AddDays(-1)),"all-day exclusive end");
+  Check(MonthGrid.Occurs(overnight,d.AddDays(-1))&&MonthGrid.Occurs(overnight,d),"overnight appears on both affected dates");
+  Check(MonthGrid.TimeLabel(allDay,d)=="All day"&&MonthGrid.TimeLabel(overnight,d)=="Continues","day list labels");
+  Check(MonthGrid.RowLabel(timed,d).Contains(timed.Title)&&MonthGrid.RowLabel(overnight,d).EndsWith(overnight.Title),"cell labels contain appointment title");
+  Check(day[2].Color==Color.Goldenrod&&day[2]==timed,"color and source entry preserved for details");
+  var profile=WidgetStore.Create("Synthetic");
+  profile.Visibility["work"]=false;
+  var visible=MonthGrid.ForDay(entries.Where(e=>profile.Visible(e.CalendarId,true)),d);
+  Check(visible.SequenceEqual(new[]{allDay,instant}),"filtered snapshot retains only visible calendars");
  }
  static void WidgetChecks(){
   string dir=Path.Combine(Path.GetTempPath(),"Tempo-Widgets-"+Guid.NewGuid().ToString("N"));

@@ -3,13 +3,13 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-None.
+- **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6), [approved scope and acceptance](docs/scope/0.8.0.md)); owner approved 2027-01-01 Central; candidate requested.
 
 ## Up next
 None approved.
 
 ## Planned
-1. **0.8.0 — Upgraded Month view with appointments in calendar cells** ([#6](https://github.com/Useful-Quiet/Tempo/issues/6)); provisional, scope not approved.
+None.
 
 ## Backlog
 - [#5](https://github.com/Useful-Quiet/Tempo/issues/5): investigate brief widget flash during Show Desktop / Explorer recovery (cosmetic; owner deferred, not approved for implementation).

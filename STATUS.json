@@ -1,16 +1,22 @@
 {
   "schema_version": 1,
   "app": "Tempo",
-  "recorded_date": "2026-12-21",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "recorded_date": "2027-01-01",
+  "stage": "candidate_building",
+  "active_version": "0.8.0",
   "installed_version": "0.7.0",
   "installed_evidence": "Last explicit installed screenshot was rejected 0.7.0. Owner accepted corrected 0.7.1 candidate after candidate handoff and explicitly approved publication on 2026-12-21 Central; no separate version display or itemized installed checks reported. Exact 0.7.1 release published.",
-  "objective": "Agree scope for proposed 0.8.0 upgraded Month view showing appointments in date cells",
-  "next_action": "Review issue #6 and propose narrow Month view scope and installed acceptance criteria in new release-cycle chat",
-  "owner_action": "Approve next release scope",
+  "objective": "Enhanced standalone Month with calendar-colored appointment rows, overflow and compact fallback",
+  "next_action": "Verify Windows CI, exact candidate package and reserved tag; hand off for installed acceptance",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null,
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.8.0",
+    "summary": "Enhanced standalone Month view; preserve other views, providers and settings",
+    "scope_ref": "docs/scope/0.8.0.md",
+    "acceptance_ref": "docs/scope/0.8.0.md#installed-acceptance",
+    "approval_evidence": "Owner explicitly approved proposed scope and acceptance criteria on 2027-01-01 Central."
+  },
   "published_version": "0.7.1"
 }

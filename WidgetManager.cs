@@ -64,7 +64,7 @@ internal sealed class WidgetContext : ApplicationContext {
   // Commit the legacy import before opening windows. Never overwrite unreadable storage.
   WidgetStore.Save(WidgetStore.DirectoryPath,profiles);
   Current=this;
-  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text="Tempo 0.6.0 (preview)",Visible=true,ContextMenuStrip=trayMenu};
+  tray=new NotifyIcon{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application,Text="Tempo "+typeof(Tempo).Assembly.GetName().Version.ToString(3)+" (preview)",Visible=true,ContextMenuStrip=trayMenu};
   trayMenu.Opening+=(s,e)=>BuildTrayMenu();
   tray.DoubleClick+=(s,e)=>{if(Widgets.Count==0)AddWidget();else foreach(var widget in Widgets.ToArray())widget.RevealWidget();};
   foreach(var p in profiles)Widgets.Add(new Tempo(p));
@@ -145,5 +145,48 @@ internal sealed class WidgetContext : ApplicationContext {
     int offset=Math.Min(h,cal+12);result.Agenda=new Rectangle(body.X,body.Y+offset,w,h-offset);
    }
    return result;
+  }
+ }
+
+ // Pure logical-coordinate geometry and ordering for the standalone Month
+ // renderer. Keep the legacy Month + agenda pane unchanged.
+ internal sealed class MonthGrid {
+  internal readonly DateTime Start;
+  internal readonly bool Detailed;
+  readonly Rectangle grid;
+  internal MonthGrid(Rectangle area,DateTime month){
+   var first=new DateTime(month.Year,month.Month,1);
+   Start=first.AddDays(-(int)first.DayOfWeek);
+   grid=new Rectangle(area.X+8,area.Y+61,Math.Max(0,area.Width-16),Math.Max(0,area.Height-65));
+   Detailed=grid.Width/7-2>=78&&grid.Height/6-2>=39;
+  }
+  internal Rectangle Cell(int index){
+   int col=index%7,row=index/7;
+   int left=grid.X+grid.Width*col/7,top=grid.Y+grid.Height*row/6;
+   int right=grid.X+grid.Width*(col+1)/7,bottom=grid.Y+grid.Height*(row+1)/6;
+   return new Rectangle(left,top,Math.Max(0,right-left-2),Math.Max(0,bottom-top-2));
+  }
+  internal static int Capacity(Rectangle cell){return Math.Max(0,(cell.Height-21)/18);}
+  internal static int VisibleCount(int capacity,int count){return capacity<=0?0:Math.Max(0,count>capacity?Math.Max(1,capacity-1):count);}
+  internal static Rectangle Row(Rectangle cell,int index){
+   if(index<0||index>=Capacity(cell))return Rectangle.Empty;
+   return new Rectangle(cell.X+2,cell.Y+19+index*18,Math.Max(0,cell.Width-4),16);
+  }
+  internal static Rectangle Overflow(Rectangle cell,int count){
+   int capacity=Capacity(cell);if(capacity==0||count<=capacity)return Rectangle.Empty;
+   if(capacity==1)return new Rectangle(cell.X+cell.Width/2,cell.Y+1,cell.Width-cell.Width/2-3,17);
+   return Row(cell,VisibleCount(capacity,count));
+  }
+  internal static bool Occurs(Entry e,DateTime d){return e.Start<d.Date.AddDays(1)&&(e.End>e.Start?e.End>d.Date:e.Start>=d.Date);}
+  internal static List<Entry> ForDay(IEnumerable<Entry> events,DateTime date){
+   return events.Where(e=>Occurs(e,date)).OrderBy(e=>e.AllDay?0:1).ThenBy(e=>e.Start).ThenBy(e=>e.Title,StringComparer.CurrentCultureIgnoreCase).ToList();
+  }
+  internal static string Title(Entry e){return String.IsNullOrWhiteSpace(e.Title)?"Untitled event":e.Title;}
+  internal static string TimeLabel(Entry e,DateTime date){return e.AllDay?"All day":e.Start.Date<date.Date?"Continues":e.Start.ToString("h:mm tt");}
+  internal static string RowLabel(Entry e,DateTime date){
+   string title=Title(e).Replace("\r"," ").Replace("\n"," ");
+   if(e.AllDay)return title;
+   if(e.Start.Date<date.Date)return "↪ "+title;
+   return e.Start.ToString(e.Start.Minute==0?"h tt":"h:mm tt")+" "+title;
   }
  }

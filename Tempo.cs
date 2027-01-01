@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 using System.Reflection;
-[assembly: AssemblyVersion("0.7.1.0")]
-[assembly: AssemblyFileVersion("0.7.1.0")]
+[assembly: AssemblyVersion("0.8.0.0")]
+[assembly: AssemblyFileVersion("0.8.0.0")]
 [assembly: AssemblyProduct("Tempo")]
 
 static class Program {
@@ -99,7 +99,7 @@ partial class Tempo : Form {
  }
  void QueueSave(){if(!ready)return;saveTimer.Stop();saveTimer.Start();}
  void Change(){ApplyTheme();BuildMenu();QueueSave();Invalidate();SyncDecoration();}
- void BuildMenu(){var old=menu;menu=new ContextMenuStrip();menu.Items.Add("Show widget",null,(s,e)=>RevealWidget());menu.Items.Add("New widget",null,(s,e)=>WidgetContext.Current.AddWidget());menu.Items.Add("Rename widget",null,(s,e)=>RenameWidget());menu.Items.Add("Remove widget",null,(s,e)=>RemoveWidget());var v=new ToolStripMenuItem("View");foreach(string item in new[]{"Month + agenda","Month","Agenda","Week"}){string value=item;v.DropDownItems.Add(new ToolStripMenuItem(value,null,(s,e)=>{view=value;scroll=0;Change();}){Checked=view==value});}menu.Items.Add(v);menu.Items.Add("Layout and density",null,(s,e)=>LayoutSettings());var t=new ToolStripMenuItem("Theme");foreach(string item in new[]{"System","Light","Dark"}){string value=item;t.DropDownItems.Add(new ToolStripMenuItem(value,null,(s,e)=>{theme=value;Change();}){Checked=theme==value});}menu.Items.Add(t);menu.Items.Add(new ToolStripMenuItem("Earth-tone palette",null,(s,e)=>{earth=!earth;Change();}){Checked=earth});menu.Items.Add(new ToolStripMenuItem("Animations",null,(s,e)=>{animations=!animations;Change();}){Checked=animations});menu.Items.Add("Exterior decoration",null,(s,e)=>DecorationSettings());menu.Items.Add(new ToolStripMenuItem("Sharper corners",null,(s,e)=>{sharp=!sharp;Change();}){Checked=sharp});menu.Items.Add(new ToolStripMenuItem("Lock position and size",null,(s,e)=>{locked=!locked;Change();}){Checked=locked});menu.Items.Add("Today",null,(s,e)=>Today());var placement=new ToolStripMenuItem("Placement");placement.DropDownItems.Add(new ToolStripMenuItem("Desktop mode",null,(s,e)=>SetDesktopMode(true)){Checked=desktopMode});placement.DropDownItems.Add(new ToolStripMenuItem("Floating mode",null,(s,e)=>SetDesktopMode(false)){Checked=!desktopMode});menu.Items.Add(placement);menu.Items.Add("Hide widget",null,(s,e)=>HideWidget());menu.Items.Add(new ToolStripSeparator());menu.Items.Add("Check for updates",null,async (s,e)=>await GitHubUpdater.CheckAsync(this));menu.Items.Add(new ToolStripMenuItem("Start with Windows",null,(s,e)=>{try{Installer.ToggleStartup();BuildMenu();}catch(Exception ex){MessageBox.Show(ex.Message,"Tempo");}}){Checked=Installer.Startup});menu.Items.Add("Connect iCloud",null,(s,e)=>Account());menu.Items.Add("Calendar subscriptions",null,(s,e)=>ManageSubscriptions());menu.Items.Add("Sync now",null,(s,e)=>Sync(true,true));menu.Items.Add("Disconnect iCloud",null,(s,e)=>DisconnectCloud());menu.Items.Add(new ToolStripMenuItem("Version 0.7.1 preview"){Enabled=false});menu.Items.Add("Exit Tempo",null,(s,e)=>Application.Exit());ContextMenuStrip=menu;if(old!=null){BeginInvokeIfReady(old);}}
+ void BuildMenu(){var old=menu;menu=new ContextMenuStrip();menu.Items.Add("Show widget",null,(s,e)=>RevealWidget());menu.Items.Add("New widget",null,(s,e)=>WidgetContext.Current.AddWidget());menu.Items.Add("Rename widget",null,(s,e)=>RenameWidget());menu.Items.Add("Remove widget",null,(s,e)=>RemoveWidget());var v=new ToolStripMenuItem("View");foreach(string item in new[]{"Month + agenda","Month","Agenda","Week"}){string value=item;v.DropDownItems.Add(new ToolStripMenuItem(value,null,(s,e)=>{view=value;scroll=0;Change();}){Checked=view==value});}menu.Items.Add(v);menu.Items.Add("Layout and density",null,(s,e)=>LayoutSettings());var t=new ToolStripMenuItem("Theme");foreach(string item in new[]{"System","Light","Dark"}){string value=item;t.DropDownItems.Add(new ToolStripMenuItem(value,null,(s,e)=>{theme=value;Change();}){Checked=theme==value});}menu.Items.Add(t);menu.Items.Add(new ToolStripMenuItem("Earth-tone palette",null,(s,e)=>{earth=!earth;Change();}){Checked=earth});menu.Items.Add(new ToolStripMenuItem("Animations",null,(s,e)=>{animations=!animations;Change();}){Checked=animations});menu.Items.Add("Exterior decoration",null,(s,e)=>DecorationSettings());menu.Items.Add(new ToolStripMenuItem("Sharper corners",null,(s,e)=>{sharp=!sharp;Change();}){Checked=sharp});menu.Items.Add(new ToolStripMenuItem("Lock position and size",null,(s,e)=>{locked=!locked;Change();}){Checked=locked});menu.Items.Add("Today",null,(s,e)=>Today());var placement=new ToolStripMenuItem("Placement");placement.DropDownItems.Add(new ToolStripMenuItem("Desktop mode",null,(s,e)=>SetDesktopMode(true)){Checked=desktopMode});placement.DropDownItems.Add(new ToolStripMenuItem("Floating mode",null,(s,e)=>SetDesktopMode(false)){Checked=!desktopMode});menu.Items.Add(placement);menu.Items.Add("Hide widget",null,(s,e)=>HideWidget());menu.Items.Add(new ToolStripSeparator());menu.Items.Add("Check for updates",null,async (s,e)=>await GitHubUpdater.CheckAsync(this));menu.Items.Add(new ToolStripMenuItem("Start with Windows",null,(s,e)=>{try{Installer.ToggleStartup();BuildMenu();}catch(Exception ex){MessageBox.Show(ex.Message,"Tempo");}}){Checked=Installer.Startup});menu.Items.Add("Connect iCloud",null,(s,e)=>Account());menu.Items.Add("Calendar subscriptions",null,(s,e)=>ManageSubscriptions());menu.Items.Add("Sync now",null,(s,e)=>Sync(true,true));menu.Items.Add("Disconnect iCloud",null,(s,e)=>DisconnectCloud());menu.Items.Add(new ToolStripMenuItem("Version "+typeof(Tempo).Assembly.GetName().Version.ToString(3)+" preview"){Enabled=false});menu.Items.Add("Exit Tempo",null,(s,e)=>Application.Exit());ContextMenuStrip=menu;if(old!=null){BeginInvokeIfReady(old);}}
 
 
  static List<Entry> synced=new List<Entry>(); static List<CloudCalendar> calendars=new List<CloudCalendar>(); static CloudPreferences sharedPrefs=new CloudPreferences(); CloudPreferences cloudPrefs {get{return sharedPrefs;}set{sharedPrefs=value;}} static bool syncing; static int generation; static DateTime rangeStart,rangeEnd,sharedNextSync,sharedLastSync,requestFrom,requestTo; DateTime nextSync {get{return sharedNextSync;}set{sharedNextSync=value;}} DateTime lastSync {get{return sharedLastSync;}set{sharedLastSync=value;}} static string syncStatus="iCloud not connected";
@@ -108,7 +108,7 @@ partial class Tempo : Form {
  internal async void Sync(bool force=false,bool forceSubscriptions=false){if(WidgetContext.Current==null)return;SyncSubscriptions(forceSubscriptions);if(syncing||!ICloud.Configured)return;var range=WidgetContext.Current.Horizon();var start=range.Item1;var end=range.Item2;if(!force&&DateTime.Now<nextSync&&WidgetStore.Covers(requestFrom,requestTo,range))return;requestFrom=start;requestTo=end;syncing=true;int g=generation;syncStatus="Syncing iCloud...";InvalidateWidgets();try{var credentials=ICloud.Load();var result=await System.Threading.Tasks.Task.Run(()=>ICloud.Fetch(credentials[0],credentials[1],start,end));if(WidgetContext.Current==null||g!=generation)return;ApplySnapshot(result);syncStatus="iCloud synced "+lastSync.ToString("h:mm tt");try{CloudStore.SaveCache(result);}catch{syncStatus="Synced | offline cache unavailable";}nextSync=DateTime.Now.AddMinutes(cloudPrefs.Interval);}catch(System.Net.WebException ex){if(g==generation){var response=ex.Response as System.Net.HttpWebResponse;bool auth=response!=null&&(response.StatusCode==System.Net.HttpStatusCode.Unauthorized||response.StatusCode==System.Net.HttpStatusCode.Forbidden);syncStatus=auth?"iCloud sign-in failed":lastSync==DateTime.MinValue?"Sync failed | retry in settings":"Offline | "+lastSync.ToString("MMM d, h:mm tt");nextSync=DateTime.Now.AddMinutes(cloudPrefs.Interval);if(response!=null)response.Dispose();}}catch(Exception){if(g==generation){syncStatus=lastSync==DateTime.MinValue?"Sync failed | retry in settings":"Cached | "+lastSync.ToString("MMM d, h:mm tt");nextSync=DateTime.Now.AddMinutes(cloudPrefs.Interval);}}finally{syncing=false;InvalidateWidgets();if(g!=generation&&ICloud.Configured&&WidgetContext.Current!=null&&WidgetContext.Current.Widgets.Count>0)WidgetContext.Current.Widgets[0].Sync(true);}}
  void SaveCloudPreferences(){try{CloudStore.SavePreferences(cloudPrefs);}catch(Exception){MessageBox.Show(this,"Calendar preferences could not be saved.","Tempo");}InvalidateWidgets();}
  void ManageCalendars(){var all=AllCalendars();using(var dialog=new StyledDialog(this,"Widget calendars (shared colors)",388,Math.Min(490,Math.Max(126,66+53*all.Count)))){var list=new FlowLayoutPanel{Bounds=new Rectangle(14,52,360,dialog.ClientSize.Height-66),FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,BackColor=panel};dialog.Controls.Add(list);foreach(var c in all.OrderBy(x=>x.Name)){var row=new Panel{Width=all.Count>8?340:360,Height=48,BackColor=card,Margin=new Padding(0,0,0,5)};var label=new Label{Text=c.Name+(c.Id.StartsWith("ics:")?" (link)":""),Left=9,Top=12,Width=170,Height=26,ForeColor=fg,AutoEllipsis=true};var sw=dialog.MakeButton("",182,9,34,30,CalendarColor(c.Id,Color.FromArgb(c.Argb)));var reset=dialog.MakeButton("Reset",222,9,58,30,line);var toggle=dialog.MakeToggle(CalendarVisible(c.Id),290,14);toggle.Click+=(a,b)=>{bool desired=!toggle.Checked;if(SetCalendarVisibility(c.Id,desired))toggle.Checked=desired;};sw.Click+=(a,b)=>{Color picked;if(PickColor(dialog,CalendarColor(c.Id,Color.FromArgb(c.Argb)),out picked)){if(SetCalendarColor(c.Id,picked)){sw.Tint=picked;sw.Invalidate();}}};reset.Click+=(a,b)=>{if(ResetCalendarColor(c.Id)){sw.Tint=CalendarColor(c.Id,Color.FromArgb(c.Argb));sw.Invalidate();}};row.Paint+=(a,b)=>{b.Graphics.SmoothingMode=SmoothingMode.AntiAlias;Fill(b.Graphics,row.ClientRectangle,card,10);};row.Controls.AddRange(new Control[]{label,sw,reset,toggle});label.BackColor=card;sw.BackColor=card;reset.BackColor=card;list.Controls.Add(row);}if(all.Count==0)list.Controls.Add(new Label{Text="No calendars yet. Connect iCloud or add a link.",AutoSize=true});dialog.ShowDialog(this);}}
- static bool Occurs(Entry e,DateTime d){return e.Start<d.Date.AddDays(1)&&(e.End>e.Start?e.End>d.Date:e.Start>=d.Date);}
+ static bool Occurs(Entry e,DateTime d){return MonthGrid.Occurs(e,d);}
  void Details(Entry e){
   string time=e.AllDay?e.Start.ToString("MMM d, yyyy")+(e.End.Date>e.Start.Date.AddDays(1)?" - "+e.End.AddDays(-1).ToString("MMM d, yyyy"):"")+" (all day)":e.Start.ToString("MMM d, yyyy h:mm tt")+(e.End>e.Start?" - "+e.End.ToString("MMM d, yyyy h:mm tt"):"");
   var sections=new List<KeyValuePair<string,string>>();sections.Add(new KeyValuePair<string,string>("Date and time",time));if(!string.IsNullOrWhiteSpace(e.Location))sections.Add(new KeyValuePair<string,string>("Location",e.Location));if(!string.IsNullOrWhiteSpace(e.Notes))sections.Add(new KeyValuePair<string,string>("Notes",e.Notes));
@@ -230,7 +230,7 @@ partial class Tempo : Form {
   base.OnPaint(e);var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;hits.Clear();int w=DpiSupport.Scale(ClientSize.Width,widgetDpi,96),h=DpiSupport.Scale(ClientSize.Height,widgetDpi,96);g.Clear(panel);g.ScaleTransform(widgetDpi/96f,widgetDpi/96f);
   Txt(g,Profile.Name,heading,fg,new Rectangle(15,8,w-135,35));if(w>=135){Button(g,"Today",new Rectangle(w-113,10,65,29),Today);Button(g,"...",new Rectangle(w-42,10,29,29),()=>ShowSettings());}
   var layout=WidgetLayout.Calculate(view,arrangement,w,h);
-  if(layout.Month.Width>=180&&layout.Month.Height>=125)DrawMonth(g,layout.Month);
+  if(layout.Month.Width>=180&&layout.Month.Height>=125){if(view=="Month")DrawDetailedMonth(g,layout.Month);else DrawMonth(g,layout.Month);}
   var a=layout.Agenda;
   if(a.Width>=180&&a.Height>=28){
    int y=a.Y;DateTime from=selected,to=selected.AddDays(6);var previous=g.Save();g.SetClip(a);
@@ -258,6 +258,72 @@ partial class Tempo : Form {
   for(int i=0;i<7;i++)Txt(g,days[i],small,dim,new Rectangle(left+i*cw,y+40,cw,19),true);
   for(int i=0;i<42;i++){DateTime d=start.AddDays(i);var r=new Rectangle(left+(i%7)*cw,y+61+(i/7)*ch,cw-2,ch-1);if(d==selected)Fill(g,r,accent,sharp?4:8);else if(d==DateTime.Today)Fill(g,r,line,8);Txt(g,d.Day.ToString(),small,d==selected?Color.FromArgb(24,30,28):d.Month==month.Month?fg:Mix(panel,dim,.55),new Rectangle(r.X,r.Y,r.Width,Math.Max(1,r.Height-5)),true);var ev=events.Where(a=>Occurs(a,d)).Take(3).ToList();for(int j=0;j<ev.Count;j++)using(var b=new SolidBrush(ev[j].Color))g.FillEllipse(b,r.X+r.Width/2-ev.Count*3+j*6,r.Bottom-5,4,4);DateTime date=d;Hit(r,()=>{selected=date;month=date;scroll=0;Invalidate();Sync();});}
   g.Restore(state);
+ }
+ // Standalone Month uses the existing per-widget, read-only event snapshot.
+ // Event and overflow hits are registered before the enclosing day hit.
+ void ChooseMonthDay(DateTime date){selected=month=date;scroll=0;Invalidate();Sync();}
+ void DrawDetailedMonth(Graphics g,Rectangle area){
+  var state=g.Save();g.SetClip(area);
+  Fill(g,area,card,sharp?5:14);
+  Txt(g,month.ToString("MMMM yyyy"),heading,fg,new Rectangle(area.X+10,area.Y+6,area.Width-106,33));
+  Button(g,"<",new Rectangle(area.Right-73,area.Y+8,29,28),()=>ChooseMonthDay(new DateTime(month.Year,month.Month,1).AddMonths(-1)));
+  Button(g,">",new Rectangle(area.Right-39,area.Y+8,29,28),()=>ChooseMonthDay(new DateTime(month.Year,month.Month,1).AddMonths(1)));
+  var grid=new MonthGrid(area,month);var events=Events(grid.Start,grid.Start.AddDays(41));
+  string[] names=System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.AbbreviatedDayNames;
+  for(int i=0;i<7;i++){var cell=grid.Cell(i);Txt(g,grid.Detailed?names[i]:names[i].Substring(0,1),small,dim,new Rectangle(cell.X,area.Y+40,cell.Width,19),true);}
+  for(int i=0;i<42;i++){
+   DateTime date=grid.Start.AddDays(i);Rectangle cell=grid.Cell(i);
+   var day=MonthGrid.ForDay(events,date);
+   if(grid.Detailed){
+    Color baseColor=date==selected?Mix(card,accent,.27):date==DateTime.Today?line:Mix(card,panel,.48);
+    Fill(g,cell,baseColor,sharp?3:5);
+    if(date==selected||date==DateTime.Today)using(var p=new Pen(accent))g.DrawRectangle(p,cell.X,cell.Y,cell.Width-1,cell.Height-1);
+    Txt(g,date.Day.ToString(),small,date.Month==month.Month||date==selected?fg:Mix(baseColor,fg,.64),new Rectangle(cell.X+4,cell.Y+1,cell.Width/2-4,17));
+    int slots=MonthGrid.Capacity(cell),visible=MonthGrid.VisibleCount(slots,day.Count);
+    for(int j=0;j<visible;j++){
+     var detail=day[j];var row=MonthGrid.Row(cell,j);
+     Fill(g,row,Mix(baseColor,detail.Color,.20),sharp?2:4);
+     Fill(g,new Rectangle(row.X+2,row.Y+2,3,row.Height-4),detail.Color,1);
+     Txt(g,MonthGrid.RowLabel(detail,date),small,fg,new Rectangle(row.X+8,row.Y,row.Width-10,row.Height));
+     Hit(row,()=>{ChooseMonthDay(date);Details(detail);});
+    }
+    if(visible<day.Count){
+     var more=MonthGrid.Overflow(cell,day.Count);
+     string label="+"+(day.Count-visible)+(slots>1?" more":"");
+     Txt(g,label,small,dim,new Rectangle(more.X+2,more.Y,more.Width-4,more.Height),slots==1);
+     Hit(more,()=>{ChooseMonthDay(date);DayAppointments(date,day);});
+    }
+   }else{
+    if(date==selected)Fill(g,cell,accent,sharp?4:8);else if(date==DateTime.Today)Fill(g,cell,line,8);
+    Txt(g,date.Day.ToString(),small,date==selected?Color.FromArgb(24,30,28):date.Month==month.Month?fg:Mix(panel,dim,.55),new Rectangle(cell.X,cell.Y,cell.Width,Math.Max(1,cell.Height-7)),true);
+    int count=Math.Min(3,day.Count);
+    for(int j=0;j<count;j++)using(var b=new SolidBrush(day[j].Color))g.FillEllipse(b,cell.X+cell.Width/2-count*3+j*6,cell.Bottom-6,4,4);
+   }
+   Hit(cell,()=>{ChooseMonthDay(date);if(day.Count>0)DayAppointments(date,day);});
+  }
+  g.Restore(state);
+ }
+ void DayAppointments(DateTime date,List<Entry> events){
+  // A native scrollable list gives every event a reachable keyboard and
+  // pointer target, even when the calendar can only display colored dots.
+  Entry chosen=null;
+  using(var dialog=new StyledDialog(this,date.ToString("ddd, MMM d, yyyy"),388,332)){
+   dialog.AddLabel(events.Count+(events.Count==1?" appointment":" appointments"),16,47,356);
+   var list=new ListBox{Bounds=new Rectangle(16,76,356,196),Font=normal,ForeColor=fg,BackColor=card,BorderStyle=BorderStyle.FixedSingle,IntegralHeight=false,HorizontalScrollbar=true,AccessibleName="Appointments for "+date.ToShortDateString()};
+   foreach(var ev in events){
+    string label=MonthGrid.TimeLabel(ev,date)+"  |  "+MonthGrid.Title(ev)+"  |  "+(ev.Calendar??"");
+    label=label.Replace("\r"," ").Replace("\n"," ");
+    list.Items.Add(label);
+   }
+   Action sizeList=()=>{int width=0;foreach(string label in list.Items)width=Math.Max(width,TextRenderer.MeasureText(label,list.Font).Width+12);list.HorizontalExtent=width;};
+   list.FontChanged+=(a,b)=>sizeList();sizeList();
+   var open=dialog.MakeButton("Open details",228,284,144,32,accent);open.Enabled=events.Count>0;
+   Action show=()=>{if(list.SelectedIndex<0)return;chosen=events[list.SelectedIndex];dialog.DialogResult=DialogResult.OK;};
+   open.Click+=(a,b)=>show();list.DoubleClick+=(a,b)=>show();dialog.AcceptButton=open;
+   dialog.Controls.AddRange(new Control[]{list,open});if(events.Count>0)list.SelectedIndex=0;
+   dialog.ShowDialog(this);
+  }
+  if(chosen!=null)Details(chosen);
  }
  void DrawAgenda(Graphics g,DateTime start,DateTime end,Rectangle area){
   int row=WidgetLayout.EventRow(density),dayHeight=WidgetLayout.DayRow(density),cardHeight=row-4;var events=Events(start,end);int total=0;for(var day=start.Date;day<=end.Date;day=day.AddDays(1))total+=dayHeight+events.Count(a=>Occurs(a,day))*row;scroll=Math.Max(0,Math.Min(scroll,Math.Max(0,total-area.Height)));
