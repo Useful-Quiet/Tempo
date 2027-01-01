@@ -66,6 +66,45 @@ static class DesktopRegression {
    }
   }
  }
+ // Render individual blades at diagnostic scale. Along-blade gold must
+ // have longitudinal connectivity instead of isolated, round color spots.
+ static void VariegationChecks(){
+  int longStreaks=0;
+  for(int variant=0;variant<9;variant++){
+   using(var blade=new Bitmap(140,100,System.Drawing.Imaging.PixelFormat.Format32bppPArgb)){
+    using(var g=Graphics.FromImage(blade)){
+     g.Clear(Color.Transparent);g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+     BotanicalScene.Leaf(g,new PointF(15,50),0,110,70,variant);
+    }
+    bool[,] gold=new bool[blade.Width,blade.Height],visited=new bool[blade.Width,blade.Height];
+    int totalGold=0,longGold=0,maxSpan=0;
+    for(int y=0;y<blade.Height;y++)for(int x=0;x<blade.Width;x++){
+     Color p=blade.GetPixel(x,y);
+     gold[x,y]=p.A>=245&&p.R>=p.G-8&&p.R>=115&&p.G>=95&&p.G>=p.B+38;
+     if(gold[x,y])totalGold++;
+    }
+    for(int y=0;y<blade.Height;y++)for(int x=0;x<blade.Width;x++){
+     if(!gold[x,y]||visited[x,y])continue;
+     var queue=new Queue<Point>();queue.Enqueue(new Point(x,y));visited[x,y]=true;
+     int xmin=x,xmax=x,ymin=y,ymax=y,count=0;
+     while(queue.Count>0){
+      Point p=queue.Dequeue();count++;xmin=Math.Min(xmin,p.X);xmax=Math.Max(xmax,p.X);ymin=Math.Min(ymin,p.Y);ymax=Math.Max(ymax,p.Y);
+      for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+       int nx=p.X+dx,ny=p.Y+dy;
+       if(nx<0||ny<0||nx>=blade.Width||ny>=blade.Height||visited[nx,ny]||!gold[nx,ny])continue;
+       visited[nx,ny]=true;queue.Enqueue(new Point(nx,ny));
+      }
+     }
+     int span=xmax-xmin+1,height=ymax-ymin+1;
+     maxSpan=Math.Max(maxSpan,span);
+     if(span>=38&&span>=height*2)longGold+=count;
+    }
+    Check(totalGold>15,"gold visible on blade variant "+variant);
+    if(maxSpan>=38&&longGold>=totalGold*.45f)longStreaks++;
+   }
+  }
+  Check(longStreaks>=7,"most leaf variants have contiguous elongated marbling, not isolated blotches");
+ }
  // CI-only diagnostic image of the actual GDI+ scene, with a synthetic
  // calendar silhouette for scale. Never uses installed calendar data.
  static void BotanicalVisualEvidence(){
@@ -112,6 +151,7 @@ static class DesktopRegression {
  }
  static void Main(){
   BotanicalChecks();
+  VariegationChecks();
   BotanicalVisualEvidence();
   Check(DesktopPlacement.ReadMode(null),"legacy default desktop");
   Check(DesktopPlacement.ReadMode("desktop"),"desktop preference");
