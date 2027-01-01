@@ -3,7 +3,7 @@
 Versions beyond the published release are provisional; roadmap entries are not scope approval. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json) for the current checkpoint.
 
 ## In development
-- **0.9.1 — Golden pothos variegation correction** ([approved correction](docs/scope/0.9.1.md), [#9](https://github.com/Useful-Quiet/Tempo/issues/9)). Owner reported 0.9.0 checks passed but requested correction of blotchy variegation on 2027-01-01 Central. Preserve reserved 0.9.0 candidate, do not publish; 0.9.1 requires visual acceptance and separate publication approval.
+None.
 
 ## Up next
 None approved.
@@ -20,6 +20,7 @@ None.
 - Maintain single explicit candidate trigger, immutable tags, exact-artifact promotion and owner acceptance. No builds for documentation alone.
 
 ## Completed
+- 0.9.1: golden pothos vine palette with tapered longitudinal marbling replacing the blotchy 0.9.0 preview. Owner accepted all installed checks and improved visuals; exact verified artifact published. 0.9.0 superseded and unpublished.
 - 0.8.1: correct stale Settings version label; centralized assembly-derived display labels and added five regression checks. Exact verified artifact published under one-time owner-authorized direct-publication exception; owner subsequently confirmed successful update and correct version display.
 - 0.8.0: enhanced standalone Month view with calendar-colored appointments, direct details, overflow/day list, responsive compact fallback and preserved per-widget filters. Owner accepted all checks and exact verified artifact published.
 - 0.7.1: optional Rooted Canopy exterior ambient vines, broad overlapping foliage and opaque independently tintable frosted glass backplate. Visual correction accepted by owner and exact verified artifact published; 0.7.0 preview rejected and unpublished.
