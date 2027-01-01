@@ -6,6 +6,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
+// Single source for all human-readable version displays; never hardcode a release label.
+internal static class AppVersion {
+ internal static readonly string Number=typeof(AppVersion).Assembly.GetName().Version.ToString(3);
+ internal static readonly string SettingsLabel="Version "+Number;
+ internal static readonly string MenuLabel=SettingsLabel+" preview";
+ internal static readonly string TrayLabel="Tempo "+Number+" (preview)";
+}
+
 static class Installer {
  public static string Dir {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Tempo");}}
  public static string Exe {get{return Path.Combine(Dir,"Tempo.exe");}}

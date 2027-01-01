@@ -15,13 +15,6 @@ using System.Reflection;
 static class Program {
  [STAThread] static void Main(string[] args){ DpiSupport.Enable(); Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false); try { int parent=0; int p=Array.IndexOf(args,"--parent"); if(p>=0&&p+1<args.Length)int.TryParse(args[p+1],out parent); if(args.Contains("--remove")){Installer.Remove(int.Parse(args[1]));return;} if(args.Contains("--uninstall")){Installer.BeginUninstall();return;} if(args.Contains("--install")||(!Installer.RunningInstalled&&!args.Contains("--run"))){if(args.Contains("--quiet")||MessageBox.Show("Install Tempo for your Windows account?","Tempo",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes){Installer.Install(args.Contains("--quiet"),parent);return;}return;} }catch(Exception ex){MessageBox.Show(ex.Message,"Tempo",MessageBoxButtons.OK,MessageBoxIcon.Error);return;} bool first; using(var mutex=new System.Threading.Mutex(true,"Local\\Tempo-Desktop",out first)){if(!first)return; try{using(var context=new WidgetContext())Application.Run(context);}catch(Exception ex){MessageBox.Show("Tempo could not start. Existing settings were kept.\n"+ex.Message,"Tempo",MessageBoxButtons.OK,MessageBoxIcon.Error);}} }
 }
-// Single source for all human-readable version displays; never hardcode a release label.
-internal static class AppVersion {
- internal static readonly string Number=typeof(AppVersion).Assembly.GetName().Version.ToString(3);
- internal static readonly string SettingsLabel="Version "+Number;
- internal static readonly string MenuLabel=SettingsLabel+" preview";
- internal static readonly string TrayLabel="Tempo "+Number+" (preview)";
-}
 class Entry { public bool AllDay; public DateTime Start, End; public string CalendarId="", EventId="", Location="", Notes=""; public string Title, Calendar; public Color Color; public Entry(DateTime t,string n,string c,Color color){Start=End=t;Title=n;Calendar=c;Color=color;} }
 partial class Tempo : Form {
  [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h,int a,ref int v,int s);
